@@ -16,6 +16,7 @@ import org.springframework.data.domain.Sort;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
+import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 
 class OrderAdminServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

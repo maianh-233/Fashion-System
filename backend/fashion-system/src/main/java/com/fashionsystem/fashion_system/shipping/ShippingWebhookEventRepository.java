@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.shipping;
 
-import com.fashionsystem.fashion_system.entity.ShippingWebhookEvent;
+import com.fashionsystem.fashion_system.shipping.ShippingWebhookEvent;
 import java.util.UUID;
 import com.fashionsystem.fashion_system.common.BaseRepository;
 

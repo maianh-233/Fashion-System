@@ -28,7 +28,7 @@ import com.fashionsystem.fashion_system.repository.OrderRepository;
 import com.fashionsystem.fashion_system.repository.PaymentRepository;
 import com.fashionsystem.fashion_system.repository.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.repository.PromotionRepository;
-import com.fashionsystem.fashion_system.repository.ShipmentRepository;
+import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import java.math.BigDecimal;
@@ -210,7 +210,7 @@ public class OrderAdminService {
      */
     public boolean hasFailedDelivery(Order order) {
         return shipmentRepository.findAllByOrderIdOrderByCreatedAtDesc(order.getId()).stream()
-                .anyMatch(s -> s.getStatus() == com.fashionsystem.fashion_system.entity.ShipmentStatus.FAILED);
+                .anyMatch(s -> s.getStatus() == com.fashionsystem.fashion_system.shipping.ShipmentStatus.FAILED);
     }
 
     /** Đơn (hoặc đơn tổng của đơn con) đã thanh toán qua VNPay/MoMo. */

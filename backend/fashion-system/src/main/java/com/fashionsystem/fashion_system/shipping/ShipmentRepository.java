@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.shipping;
 
-import com.fashionsystem.fashion_system.entity.Shipment;
+import com.fashionsystem.fashion_system.shipping.Shipment;
 import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;

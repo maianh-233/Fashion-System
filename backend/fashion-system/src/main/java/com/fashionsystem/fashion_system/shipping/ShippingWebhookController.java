@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.shipping;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
 import com.fashionsystem.fashion_system.service.OrderShippingService;

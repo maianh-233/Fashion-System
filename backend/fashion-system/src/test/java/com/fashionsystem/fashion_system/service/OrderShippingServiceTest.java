@@ -24,6 +24,10 @@ import org.springframework.context.ApplicationEventPublisher;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
+import com.fashionsystem.fashion_system.shipping.Shipment;
+import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
+import com.fashionsystem.fashion_system.shipping.ShipmentStatus;
+import com.fashionsystem.fashion_system.shipping.ShippingWebhookEventRepository;
 
 class OrderShippingServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

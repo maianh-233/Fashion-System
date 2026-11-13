@@ -29,7 +29,7 @@ import com.fashionsystem.fashion_system.repository.OrderItemRepository;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
 import com.fashionsystem.fashion_system.repository.OrderPromotionRepository;
 import com.fashionsystem.fashion_system.repository.PaymentRepository;
-import com.fashionsystem.fashion_system.repository.ShipmentRepository;
+import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.repository.PosCatalogRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
 import com.fashionsystem.fashion_system.service.OrderPricingCalculator.LineInput;
@@ -94,11 +94,11 @@ public class OnlineOrderService {
     private final FlashSaleService flashSales;
 
     /** Trạng thái chuyến giao hiển thị cho khách; chuyến thất bại/hủy/thay thế không hiện. */
-    private static final Map<com.fashionsystem.fashion_system.entity.ShipmentStatus, String> DELIVERY_LABELS = Map.of(
-            com.fashionsystem.fashion_system.entity.ShipmentStatus.ASSIGNING_DRIVER, "Đang tìm tài xế",
-            com.fashionsystem.fashion_system.entity.ShipmentStatus.DRIVER_ASSIGNED, "Tài xế đang đến lấy hàng",
-            com.fashionsystem.fashion_system.entity.ShipmentStatus.PICKED_UP, "Đang giao hàng",
-            com.fashionsystem.fashion_system.entity.ShipmentStatus.COMPLETED, "Đã giao hàng");
+    private static final Map<com.fashionsystem.fashion_system.shipping.ShipmentStatus, String> DELIVERY_LABELS = Map.of(
+            com.fashionsystem.fashion_system.shipping.ShipmentStatus.ASSIGNING_DRIVER, "Đang tìm tài xế",
+            com.fashionsystem.fashion_system.shipping.ShipmentStatus.DRIVER_ASSIGNED, "Tài xế đang đến lấy hàng",
+            com.fashionsystem.fashion_system.shipping.ShipmentStatus.PICKED_UP, "Đang giao hàng",
+            com.fashionsystem.fashion_system.shipping.ShipmentStatus.COMPLETED, "Đã giao hàng");
 
     public OnlineQuoteResponse quote(UUID customerId, OnlineCheckoutRequest request) {
         return toQuote(evaluate(customerId, request, false));

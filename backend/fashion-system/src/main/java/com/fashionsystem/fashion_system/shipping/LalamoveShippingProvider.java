@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.shipping;
 
-import com.fashionsystem.fashion_system.entity.ShipmentStatus;
+import com.fashionsystem.fashion_system.shipping.ShipmentStatus;
 import com.fashionsystem.fashion_system.shipping.ShippingModels.CreatedShipment;
 import com.fashionsystem.fashion_system.shipping.ShippingModels.Driver;
 import com.fashionsystem.fashion_system.shipping.ShippingModels.ProviderShipment;

@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.entity;
+package com.fashionsystem.fashion_system.shipping;
 
 /** Trạng thái nội bộ của một chuyến giao hàng (độc lập với mã trạng thái của từng hãng). */
 public enum ShipmentStatus {

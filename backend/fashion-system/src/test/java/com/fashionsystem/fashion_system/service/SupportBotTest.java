@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.service;
 
 import com.fashionsystem.fashion_system.entity.OrderStatus;
-import com.fashionsystem.fashion_system.entity.ShipmentStatus;
+import com.fashionsystem.fashion_system.shipping.ShipmentStatus;
 import com.fashionsystem.fashion_system.entity.SupportTopic;
 import java.util.List;
 import java.util.Map;

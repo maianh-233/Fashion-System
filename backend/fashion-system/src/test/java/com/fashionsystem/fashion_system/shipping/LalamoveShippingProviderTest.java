@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.shipping;
 
-import com.fashionsystem.fashion_system.entity.ShipmentStatus;
+import com.fashionsystem.fashion_system.shipping.ShipmentStatus;
 import com.fashionsystem.fashion_system.shipping.ShippingModels.ShipmentRequest;
 import com.fashionsystem.fashion_system.shipping.ShippingModels.Stop;
 import com.fashionsystem.fashion_system.shipping.ShippingModels.WebhookType;

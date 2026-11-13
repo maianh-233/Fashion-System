@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.entity;
+package com.fashionsystem.fashion_system.shipping;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
