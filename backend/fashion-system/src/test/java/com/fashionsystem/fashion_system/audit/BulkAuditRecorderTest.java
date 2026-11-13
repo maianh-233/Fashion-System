@@ -17,8 +17,8 @@ class BulkAuditRecorderTest {
         var collector = new AuditChangeCollector();
         var storeId = java.util.UUID.randomUUID();
         var variantId = java.util.UUID.randomUUID();
-        var repository = mock(com.fashionsystem.fashion_system.repository.InventoryBalanceRepository.class, CALLS_REAL_METHODS);
-        var row = com.fashionsystem.fashion_system.entity.InventoryBalance.builder()
+        var repository = mock(com.fashionsystem.fashion_system.inventory.InventoryBalanceRepository.class, CALLS_REAL_METHODS);
+        var row = com.fashionsystem.fashion_system.inventory.InventoryBalance.builder()
                 .storeId(storeId).productVariantId(variantId).availableQuantity(0)
                 .reservedQuantity(0).damagedQuantity(0).build();
         when(repository.initializeNative(storeId, variantId)).thenReturn(1, 0);

@@ -27,6 +27,7 @@ import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionStatus;
 import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;
+import com.fashionsystem.fashion_system.inventory.InventoryService;
 
 class OfflineOrderServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

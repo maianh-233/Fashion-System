@@ -57,6 +57,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import com.fashionsystem.fashion_system.security.Permissions;
+import com.fashionsystem.fashion_system.inventory.InventoryService;
 
 /**
  * Đổi / trả hàng. Khách gửi yêu cầu cho đơn đã hoàn thành trong {@value ReturnDtos#WINDOW_DAYS} ngày; cửa hàng

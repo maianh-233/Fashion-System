@@ -51,6 +51,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.inventory.InventoryService;
 
 /**
  * Bán hàng tại quầy: tra cứu biến thể còn hàng, gợi ý voucher, tính tiền realtime và tạo đơn offline.

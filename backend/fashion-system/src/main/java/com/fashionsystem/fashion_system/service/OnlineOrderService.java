@@ -11,7 +11,7 @@ import com.fashionsystem.fashion_system.dto.order.OrderDetailResponse;
 import com.fashionsystem.fashion_system.dto.order.PosVariantRow;
 import com.fashionsystem.fashion_system.promotion.VoucherOptionResponse;
 import com.fashionsystem.fashion_system.entity.CustomerAddress;
-import com.fashionsystem.fashion_system.entity.InventoryBalance;
+import com.fashionsystem.fashion_system.inventory.InventoryBalance;
 import com.fashionsystem.fashion_system.entity.Order;
 import com.fashionsystem.fashion_system.entity.OrderAddress;
 import com.fashionsystem.fashion_system.entity.OrderItem;
@@ -23,7 +23,7 @@ import com.fashionsystem.fashion_system.payment.PaymentGateway;
 import com.fashionsystem.fashion_system.payment.PaymentGatewayRegistry;
 import com.fashionsystem.fashion_system.payment.PaymentProperties;
 import com.fashionsystem.fashion_system.repository.CustomerAddressRepository;
-import com.fashionsystem.fashion_system.repository.InventoryBalanceRepository;
+import com.fashionsystem.fashion_system.inventory.InventoryBalanceRepository;
 import com.fashionsystem.fashion_system.repository.OrderAddressRepository;
 import com.fashionsystem.fashion_system.repository.OrderItemRepository;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
@@ -54,6 +54,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.promotion.FlashSaleService;
+import com.fashionsystem.fashion_system.inventory.InventoryService;
 
 /**
  * Đơn online phía khách: tính tiền, phân cửa hàng theo tọa độ, đặt đơn (trừ tồn online ngay), xem và hủy.

@@ -17,7 +17,7 @@ import com.fashionsystem.fashion_system.dto.EffectivePermissionDto;
 import com.fashionsystem.fashion_system.dto.RoleDto;
 import com.fashionsystem.fashion_system.dto.UserPermissionDto;
 import com.fashionsystem.fashion_system.dto.UserRoleDto;
-import com.fashionsystem.fashion_system.dto.WarehouseLookupDto;
+import com.fashionsystem.fashion_system.inventory.WarehouseLookupDto;
 import com.fashionsystem.fashion_system.entity.PermissionEffect;
 import com.fashionsystem.fashion_system.entity.PermissionScope;
 import java.time.LocalDateTime;
