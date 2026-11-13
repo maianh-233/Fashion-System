@@ -1,7 +1,7 @@
-package com.fashionsystem.fashion_system.mapper;
+package com.fashionsystem.fashion_system.notification;
 
-import com.fashionsystem.fashion_system.dto.NotificationLogDto;
-import com.fashionsystem.fashion_system.entity.NotificationLog;
+import com.fashionsystem.fashion_system.notification.NotificationLogDto;
+import com.fashionsystem.fashion_system.notification.NotificationLog;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Component;
 

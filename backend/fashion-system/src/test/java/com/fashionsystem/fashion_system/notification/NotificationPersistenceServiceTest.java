@@ -7,9 +7,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.entity.Notification;
+import com.fashionsystem.fashion_system.notification.Notification;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
-import com.fashionsystem.fashion_system.repository.NotificationRepository;
+import com.fashionsystem.fashion_system.notification.NotificationRepository;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;

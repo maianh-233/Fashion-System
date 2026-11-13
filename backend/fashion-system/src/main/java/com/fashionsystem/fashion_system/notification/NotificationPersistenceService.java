@@ -1,8 +1,8 @@
 package com.fashionsystem.fashion_system.notification;
 
-import com.fashionsystem.fashion_system.entity.Notification;
+import com.fashionsystem.fashion_system.notification.Notification;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
-import com.fashionsystem.fashion_system.repository.NotificationRepository;
+import com.fashionsystem.fashion_system.notification.NotificationRepository;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;

@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.notification;
 
-import com.fashionsystem.fashion_system.entity.NotificationTemplate;
+import com.fashionsystem.fashion_system.notification.NotificationTemplate;
 import java.util.UUID;
 import com.fashionsystem.fashion_system.common.BaseRepository;
 

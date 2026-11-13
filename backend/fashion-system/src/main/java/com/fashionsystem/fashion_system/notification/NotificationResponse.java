@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.notification;
 
-import com.fashionsystem.fashion_system.entity.Notification;
+import com.fashionsystem.fashion_system.notification.Notification;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Map;

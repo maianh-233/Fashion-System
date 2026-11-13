@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.notification;
 
-import com.fashionsystem.fashion_system.entity.Notification;
+import com.fashionsystem.fashion_system.notification.Notification;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

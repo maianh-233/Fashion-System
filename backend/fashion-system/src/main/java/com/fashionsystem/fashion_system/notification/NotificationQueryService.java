@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.notification;
 
 import java.util.UUID;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
-import com.fashionsystem.fashion_system.repository.NotificationRepository;
+import com.fashionsystem.fashion_system.notification.NotificationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

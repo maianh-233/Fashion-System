@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.dto;
+package com.fashionsystem.fashion_system.notification;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -8,19 +8,17 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * DTO dùng để truyền dữ liệu của NotificationTemplate giữa các tầng ứng dụng mà không làm lộ trực tiếp entity.
+ * DTO dùng để truyền dữ liệu của UserNotificationPreference giữa các tầng ứng dụng mà không làm lộ trực tiếp entity.
  */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class NotificationTemplateDto {
+public class UserNotificationPreferenceDto {
     private UUID id;
-    private String code;
-    private String titleTemplate;
-    private String contentTemplate;
+    private UUID userId;
     private String channel;
-    private Boolean active;
+    private Boolean enabled;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

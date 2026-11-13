@@ -6,9 +6,9 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.entity.Notification;
+import com.fashionsystem.fashion_system.notification.Notification;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
-import com.fashionsystem.fashion_system.repository.NotificationRepository;
+import com.fashionsystem.fashion_system.notification.NotificationRepository;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.List;

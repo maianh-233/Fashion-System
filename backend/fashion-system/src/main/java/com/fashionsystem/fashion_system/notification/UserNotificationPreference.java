@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.entity;
+package com.fashionsystem.fashion_system.notification;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -10,41 +10,33 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Entity đại diện cho bảng {@code notification_templates}, dùng để ánh xạ và thao tác dữ liệu của bảng này qua JPA.
+ * Entity đại diện cho bảng {@code user_notification_preferences}, dùng để ánh xạ và thao tác dữ liệu của bảng này qua JPA.
  */
 @Entity
-@Table(name = "notification_templates")
+@Table(name = "user_notification_preferences")
 @Getter
 @Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class NotificationTemplate {
+public class UserNotificationPreference {
     /** Lưu mã định danh duy nhất của bản ghi. */
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false)
     private UUID id;
 
-    /** Lưu mã nghiệp vụ của bản ghi. */
-    @Column(name = "code", nullable = false, unique = true, length = 100)
-    private String code;
-
-    /** Lưu giá trị title template của bản ghi. */
-    @Column(name = "title_template", length = 255)
-    private String titleTemplate;
-
-    /** Lưu giá trị content template của bản ghi. */
-    @Column(name = "content_template", nullable = false, columnDefinition = "TEXT")
-    private String contentTemplate;
+    /** Lưu mã người dùng của bản ghi. */
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
     /** Lưu giá trị channel của bản ghi. */
     @Column(name = "channel", nullable = false, length = 20)
     private String channel;
 
-    /** Lưu trạng thái kích hoạt của bản ghi. */
-    @Column(name = "active")
-    private Boolean active;
+    /** Lưu giá trị enabled của bản ghi. */
+    @Column(name = "enabled")
+    private Boolean enabled;
 
     /** Lưu thời điểm tạo của bản ghi. */
     @Column(name = "created_at")

@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.dto;
+package com.fashionsystem.fashion_system.notification;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
