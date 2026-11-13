@@ -20,6 +20,7 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Thông báo trong app: bảng lương chờ duyệt (người có quyền duyệt), phiếu lương đã phát hành (nhân viên). Gửi sau commit. */
 @Slf4j
@@ -42,7 +43,7 @@ public class PayrollNotifier {
     }
 
     void approvalRequested(UUID periodId, String code, UUID actor) {
-        List<UUID> approvers = recipients.findGlobalEligibleUserIds("PAYROLL_APPROVE");
+        List<UUID> approvers = recipients.findGlobalEligibleUserIds(Permissions.PAYROLL_APPROVE);
         send(approvers, actor, "Bảng lương chờ duyệt", "Kỳ lương " + code + " đã được gửi phê duyệt.", periodId,
                 "/admin/payroll/periods/" + periodId);
     }

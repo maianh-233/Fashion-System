@@ -43,6 +43,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Nghiệp vụ nhân sự có giới hạn dữ liệu theo cửa hàng ở phía server. */
 @Service
@@ -72,7 +73,7 @@ public class EmployeeAdministrationService {
     @Transactional(readOnly = true)
     public HierarchyImpactResponse getHierarchyImpact(UUID actorId, UUID id, UUID departmentId, UUID positionId) {
         User employee = requireEmployee(id);
-        requireTarget(actorId, "USER_UPDATE", employee.getId());
+        requireTarget(actorId, Permissions.USER_UPDATE, employee.getId());
         Position proposedPosition = validateOrganization(departmentId, positionId, true);
         return organizationHierarchyService.analyzeEmployeeChange(employee, proposedPosition).toResponse();
     }
@@ -80,7 +81,7 @@ public class EmployeeAdministrationService {
     @Transactional(readOnly = true)
     public List<EligibleSubordinateResponse> getEligibleSubordinates(UUID actorId, UUID managerId) {
         User manager = requireEmployee(managerId);
-        EmployeeDataScope scope = requireTarget(actorId, "USER_UPDATE", manager.getId());
+        EmployeeDataScope scope = requireTarget(actorId, Permissions.USER_UPDATE, manager.getId());
         if (!"FULL_TIME".equals(manager.getEmploymentType())) {
             throw BusinessException.conflict("Chỉ nhân viên toàn thời gian mới có thể có nhân viên dưới quyền");
         }
@@ -126,7 +127,7 @@ public class EmployeeAdministrationService {
     @Transactional(readOnly = true)
     public EmployeeResponse getById(UUID actorId, UUID id) {
         User employee = requireEmployee(id);
-        requireTarget(actorId, "USER_VIEW", employee.getId());
+        requireTarget(actorId, Permissions.USER_VIEW, employee.getId());
         return toResponse(employee);
     }
 
@@ -148,7 +149,7 @@ public class EmployeeAdministrationService {
 
     @Transactional
     public CreateEmployeeResponse create(UUID actorId, CreateEmployeeRequest request) {
-        EmployeeDataScope scope = employeeDataScopeService.resolve(actorId, "USER_CREATE");
+        EmployeeDataScope scope = employeeDataScopeService.resolve(actorId, Permissions.USER_CREATE);
         Set<String> roleCodes = normalizeRoles(request.roleCodes());
         ensureRolesAllowed(actorId, scope, roleCodes);
         boolean privilegedTarget = hasPrivilegedTargetRole(roleCodes);
@@ -192,7 +193,7 @@ public class EmployeeAdministrationService {
     @Transactional
     public EmployeeResponse update(UUID actorId, UUID id, UpdateEmployeeRequest request) {
         User employee = requireEmployee(id);
-        EmployeeDataScope scope = requireTarget(actorId, "USER_UPDATE", employee.getId());
+        EmployeeDataScope scope = requireTarget(actorId, Permissions.USER_UPDATE, employee.getId());
         EmployeeResponse oldData = toResponse(employee);
         Set<String> roleCodes = normalizeRoles(request.roleCodes());
         ensureRolesAllowed(actorId, scope, roleCodes);
@@ -243,7 +244,7 @@ public class EmployeeAdministrationService {
     @Transactional(readOnly = true)
     public List<EmployeeResponse> getSubordinates(UUID actorId, UUID managerId) {
         User manager = requireEmployee(managerId);
-        EmployeeDataScope scope = requireTarget(actorId, "USER_VIEW", manager.getId());
+        EmployeeDataScope scope = requireTarget(actorId, Permissions.USER_VIEW, manager.getId());
         return userRepository.findAllByManagerIdAndDeletedAtIsNullOrderByFullNameAsc(managerId).stream()
                 .peek(subordinate -> employeeDataScopeService.requireTarget(scope, subordinate.getId()))
                 .map(this::toResponse).toList();
@@ -252,7 +253,7 @@ public class EmployeeAdministrationService {
     @Transactional
     public EmployeeResponse assignSubordinate(UUID actorId, UUID managerId, String email) {
         User manager = requireEmployee(managerId);
-        EmployeeDataScope scope = requireTarget(actorId, "USER_UPDATE", manager.getId());
+        EmployeeDataScope scope = requireTarget(actorId, Permissions.USER_UPDATE, manager.getId());
         if (!"FULL_TIME".equals(manager.getEmploymentType())) {
             throw BusinessException.conflict("Chỉ nhân viên toàn thời gian mới có thể có nhân viên dưới quyền");
         }
@@ -286,7 +287,7 @@ public class EmployeeAdministrationService {
     public void removeSubordinate(UUID actorId, UUID managerId, UUID subordinateId) {
         User manager = requireEmployee(managerId);
         User subordinate = requireEmployee(subordinateId);
-        EmployeeDataScope scope = requireTarget(actorId, "USER_UPDATE", manager.getId());
+        EmployeeDataScope scope = requireTarget(actorId, Permissions.USER_UPDATE, manager.getId());
         employeeDataScopeService.requireTarget(scope, subordinate.getId());
         if (!managerId.equals(subordinate.getManagerId())) {
             throw BusinessException.notFound("Nhân viên không thuộc quyền quản lý của người được chọn");
@@ -299,7 +300,7 @@ public class EmployeeAdministrationService {
     @Transactional
     public EmployeeResponse setLocked(UUID actorId, UUID id, boolean locked) {
         User employee = requireEmployee(id);
-        requireTarget(actorId, "USER_UPDATE", employee.getId());
+        requireTarget(actorId, Permissions.USER_UPDATE, employee.getId());
         if (actorId.equals(id)) throw BusinessException.badRequest("Bạn không thể tự khóa tài khoản của mình");
         ensurePrivilegedTargetAllowed(actorId, id);
         employee.setLocked(locked);
@@ -314,7 +315,7 @@ public class EmployeeAdministrationService {
     @Transactional
     public void delete(UUID actorId, UUID id) {
         User employee = requireEmployee(id);
-        requireTarget(actorId, "USER_DELETE", employee.getId());
+        requireTarget(actorId, Permissions.USER_DELETE, employee.getId());
         if (actorId.equals(id)) throw BusinessException.badRequest("Bạn không thể tự xóa tài khoản của mình");
         ensurePrivilegedTargetAllowed(actorId, id);
         EmployeeResponse oldData = toResponse(employee);
@@ -329,7 +330,7 @@ public class EmployeeAdministrationService {
     public EmployeeResponse restore(UUID actorId, UUID id) {
         User employee = userRepository.findById(id)
                 .orElseThrow(() -> BusinessException.notFound("Nhân viên không tồn tại"));
-        requireTarget(actorId, "USER_UPDATE", employee.getId());
+        requireTarget(actorId, Permissions.USER_UPDATE, employee.getId());
         EmployeeResponse oldData = toResponse(employee);
         employee.setDeletedAt(null);
         employee.setActive(true);
@@ -339,7 +340,7 @@ public class EmployeeAdministrationService {
     }
 
     private EmployeeDataScope resolveReadScope(UUID actorId) {
-        return employeeDataScopeService.resolve(actorId, "USER_VIEW");
+        return employeeDataScopeService.resolve(actorId, Permissions.USER_VIEW);
     }
 
     private EmployeeResponse toResponse(User user) {
@@ -396,7 +397,7 @@ public class EmployeeAdministrationService {
         if (existing.size() != roles.size()) throw BusinessException.badRequest("Có vai trò không tồn tại");
         if (!scope.isGlobal() && hasPrivilegedTargetRole(roles))
             throw BusinessException.forbidden("Người dùng phạm vi cửa hàng không được cấp vai trò quản trị toàn hệ thống");
-        if (roles.contains("ADMIN") && !authorizationService.hasPermission(actorId, "USER_CREATE_ADMIN"))
+        if (roles.contains("ADMIN") && !authorizationService.hasPermission(actorId, Permissions.USER_CREATE_ADMIN))
             throw BusinessException.forbidden("Bạn không có quyền cấp vai trò quản trị viên");
         if (roles.contains("SUPER_ADMIN")
                 && !roleRepository.findCodesByUserId(actorId).contains("SUPER_ADMIN"))
@@ -445,7 +446,7 @@ public class EmployeeAdministrationService {
 
     private void ensurePrivilegedTargetAllowed(UUID actorId, UUID targetId) {
         Set<String> targetRoles = Set.copyOf(roleRepository.findCodesByUserId(targetId));
-        if (targetRoles.contains("ADMIN") && !authorizationService.hasPermission(actorId, "USER_CREATE_ADMIN")) {
+        if (targetRoles.contains("ADMIN") && !authorizationService.hasPermission(actorId, Permissions.USER_CREATE_ADMIN)) {
             throw BusinessException.forbidden("Bạn không được quản lý tài khoản quản trị viên");
         }
         if (targetRoles.contains("SUPER_ADMIN")

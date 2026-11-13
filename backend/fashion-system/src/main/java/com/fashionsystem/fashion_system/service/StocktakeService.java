@@ -36,6 +36,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.util.StringUtils;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Kiểm kê kho theo cửa hàng (toàn bộ hoặc một danh mục kể cả danh mục con). Tạo phiếu chụp lại tồn hệ thống
@@ -48,9 +49,9 @@ import org.springframework.util.StringUtils;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class StocktakeService {
-    static final String VIEW = "STOCKTAKE_VIEW";
-    static final String COUNT = "STOCKTAKE_COUNT";
-    static final String APPROVE = "STOCKTAKE_APPROVE";
+    static final String VIEW = Permissions.STOCKTAKE_VIEW;
+    static final String COUNT = Permissions.STOCKTAKE_COUNT;
+    static final String APPROVE = Permissions.STOCKTAKE_APPROVE;
     static final String IN_PROGRESS = "IN_PROGRESS";
     static final String SUBMITTED = "SUBMITTED";
     static final String APPROVED = "APPROVED";

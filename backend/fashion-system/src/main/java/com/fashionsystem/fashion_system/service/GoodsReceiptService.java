@@ -17,6 +17,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 @Service
 @com.fashionsystem.fashion_system.audit.BusinessAudit("GOODS_RECEIPT")
@@ -40,7 +41,7 @@ public class GoodsReceiptService {
     @Transactional
     public GoodsReceiptDto create(UUID actorId, GoodsReceiptRequest request) {
         if (request.getStoreId() == null) throw BusinessException.badRequest("Store is required");
-        UUID storeId = storeAccessService.require(actorId, request.getStoreId(), "IMPORT_RECEIPT_CREATE");
+        UUID storeId = storeAccessService.require(actorId, request.getStoreId(), Permissions.IMPORT_RECEIPT_CREATE);
         validateHeader(request);
         var document = new GoodsReceipt();
         document.setReceiptCode("IMP-" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE) + "-" + UUID.randomUUID().toString().replace("-", ""));
@@ -62,7 +63,7 @@ public class GoodsReceiptService {
     public Page<GoodsReceiptDto> getList(UUID actorId, String keyword, UUID requestedStoreId, UUID supplierId, String status,
             LocalDate fromDate, LocalDate toDate, Pageable pageable) {
         if (requestedStoreId == null) throw BusinessException.badRequest("Store is required");
-        UUID storeId = storeAccessService.require(actorId, requestedStoreId, "IMPORT_RECEIPT_VIEW");
+        UUID storeId = storeAccessService.require(actorId, requestedStoreId, Permissions.IMPORT_RECEIPT_VIEW);
         if (fromDate != null && toDate != null && fromDate.isAfter(toDate)) throw BusinessException.badRequest("Invalid date range");
         if (pageable.getPageSize() > 100) throw BusinessException.badRequest("Page size cannot exceed 100");
         if (pageable.getSort().stream().anyMatch(o -> !SORT_FIELDS.contains(o.getProperty()))) throw BusinessException.badRequest("Invalid sort field");
@@ -80,7 +81,7 @@ public class GoodsReceiptService {
     @Transactional
     public GoodsReceiptDto update(UUID actorId, UUID id, GoodsReceiptRequest request) {
         var document = requireEditable(actorId, id);
-        storeAccessService.require(actorId, request.getStoreId(), "IMPORT_RECEIPT_UPDATE");
+        storeAccessService.require(actorId, request.getStoreId(), Permissions.IMPORT_RECEIPT_UPDATE);
         if (!document.getStoreId().equals(request.getStoreId())) throw BusinessException.badRequest("Receipt store is immutable");
         validateHeader(request);
         applyHeader(document, request);

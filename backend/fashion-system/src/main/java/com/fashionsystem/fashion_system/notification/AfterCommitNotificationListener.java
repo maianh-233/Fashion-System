@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Báo cho người tạo phiếu và người duyệt mỗi khi phiếu nhập/xuất đổi trạng thái.
@@ -62,7 +63,7 @@ public class AfterCommitNotificationListener {
                 || (intent.action() == NotificationIntent.Action.CANCELLED
                         && "PENDING_CONFIRMATION".equals(intent.previousStatus()));
         if (!awaitingApproval) return new LinkedHashSet<>();
-        String permission = isImport(intent) ? "IMPORT_RECEIPT_CONFIRM" : "EXPORT_RECEIPT_CONFIRM";
+        String permission = isImport(intent) ? Permissions.IMPORT_RECEIPT_CONFIRM : Permissions.EXPORT_RECEIPT_CONFIRM;
         return new LinkedHashSet<>(recipientResolver.resolveUsers(permission, intent.storeId(), intent.actorUserId()));
     }
 

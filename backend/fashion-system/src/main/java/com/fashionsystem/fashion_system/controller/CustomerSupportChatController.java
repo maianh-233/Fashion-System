@@ -9,12 +9,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** Hội thoại hỗ trợ đơn hàng phía khách (giao diện khách nối sau). Tin realtime qua kênh SUPPORT_CHAT. */
 @RestController
 @RequestMapping("/api/customers/me/support")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('CUSTOMER')")
+@PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
 public class CustomerSupportChatController {
     private final SupportChatService service;
 

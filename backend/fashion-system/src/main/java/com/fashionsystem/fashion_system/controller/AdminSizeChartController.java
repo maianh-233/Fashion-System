@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Bảng size của danh mục (quyền danh mục). */
 @RestController
@@ -22,13 +23,13 @@ public class AdminSizeChartController {
     private final SizeAdvisorService sizes;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('CATEGORY_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_VIEW + "')")
     public SizeAdvisorDtos.Chart get(@PathVariable UUID categoryId) {
         return sizes.chart(categoryId);
     }
 
     @PutMapping
-    @PreAuthorize("hasAuthority('CATEGORY_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_UPDATE + "')")
     public SizeAdvisorDtos.Chart replace(@PathVariable UUID categoryId, @Valid @RequestBody SizeAdvisorDtos.ChartRequest request) {
         return sizes.replaceChart(categoryId, request);
     }

@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Cung cấp các API đăng ký, đăng nhập và đăng xuất. */
 @RestController
@@ -36,7 +37,7 @@ public class AuthController {
 
     /** Endpoint tương thích cũ không có Store; chỉ ALL scope được dùng để tránh bypass Employee API. */
     @PostMapping("/register/employee")
-    @PreAuthorize("hasAuthority('USER_CREATE') and @authorizationService.hasPermission(authentication, 'USER_CREATE', T(com.fashionsystem.fashion_system.entity.PermissionScope).ALL)")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_CREATE + "') and @authorizationService.hasPermission(authentication, '" + Permissions.USER_CREATE + "', T(com.fashionsystem.fashion_system.entity.PermissionScope).ALL)")
     public ResponseEntity<EmployeeRegistrationResponse> registerEmployee(
             @Valid @RequestBody RegisterEmployeeRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerEmployee(request));
@@ -49,7 +50,7 @@ public class AuthController {
      * @return JWT và thông tin admin với HTTP 201
      */
     @PostMapping("/register/admin")
-    @PreAuthorize("hasAuthority('USER_CREATE_ADMIN') and @authorizationService.hasPermission(authentication, 'USER_CREATE_ADMIN', T(com.fashionsystem.fashion_system.entity.PermissionScope).ALL)")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_CREATE_ADMIN + "') and @authorizationService.hasPermission(authentication, '" + Permissions.USER_CREATE_ADMIN + "', T(com.fashionsystem.fashion_system.entity.PermissionScope).ALL)")
     public ResponseEntity<AuthResponse> registerAdmin(
             @Valid @RequestBody RegisterAdminRequest request) {
         // Đây là thao tác quản trị tạo tài khoản khác, không thay refresh session của admin hiện tại.

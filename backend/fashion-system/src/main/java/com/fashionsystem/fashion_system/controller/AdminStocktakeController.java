@@ -23,16 +23,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Kiểm kê kho, phiếu điều chỉnh và báo cáo hao hụt; phạm vi cửa hàng kiểm tra trong service. */
 @RestController
 @RequestMapping("/api/admin/stocktakes")
 @RequiredArgsConstructor
 @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-        + " and hasAnyAuthority('STOCKTAKE_VIEW', 'STOCKTAKE_COUNT', 'STOCKTAKE_APPROVE')")
+        + " and hasAnyAuthority('" + Permissions.STOCKTAKE_VIEW + "', '" + Permissions.STOCKTAKE_COUNT + "', '" + Permissions.STOCKTAKE_APPROVE + "')")
 public class AdminStocktakeController {
-    private static final String COUNT = "hasAuthority('STOCKTAKE_COUNT')";
-    private static final String APPROVE = "hasAuthority('STOCKTAKE_APPROVE')";
+    private static final String COUNT = "hasAuthority('" + Permissions.STOCKTAKE_COUNT + "')";
+    private static final String APPROVE = "hasAuthority('" + Permissions.STOCKTAKE_APPROVE + "')";
 
     private final StocktakeService stocktakes;
 

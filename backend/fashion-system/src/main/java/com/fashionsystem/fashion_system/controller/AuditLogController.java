@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 @RestController
 @RequestMapping("/api/admin/audit-logs")
@@ -19,7 +20,7 @@ public class AuditLogController {
     private final SystemAuditLogQueryService service;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('LOG_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.LOG_VIEW + "')")
     public Page<SystemAuditLogDto> search(
             @RequestParam(required = false) java.util.UUID actorUserId,
             @RequestParam(required = false) String action,

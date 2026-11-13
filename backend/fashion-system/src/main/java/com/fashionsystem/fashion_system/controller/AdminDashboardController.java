@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API trang tổng quan quản trị; phạm vi cửa hàng luôn được backend xác định theo nhân viên. */
 @RestController
@@ -24,13 +25,13 @@ public class AdminDashboardController {
 
     /** Bỏ trống {@code storeId}: Global xem toàn hệ thống, nhân viên cửa hàng xem cửa hàng của mình. */
     @GetMapping
-    @PreAuthorize("hasAuthority('DASHBOARD_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.DASHBOARD_VIEW + "')")
     public DashboardResponse overview(Authentication auth, @RequestParam(required = false) UUID storeId) {
         return service.overview(userId(auth), storeId);
     }
 
     @GetMapping("/stores")
-    @PreAuthorize("hasAuthority('DASHBOARD_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.DASHBOARD_VIEW + "')")
     public List<StoreAccessService.StoreOption> stores(Authentication auth) {
         return service.stores(userId(auth));
     }

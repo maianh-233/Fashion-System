@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Product Tag catalog and Product-to-Tag mapping API. */
 @RestController
@@ -41,17 +42,17 @@ public class ProductTagController {
     /** Creates a global Product Tag. */
     @PostMapping("/tags")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('TAG_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.TAG_CREATE + "')")
     public ProductTagDto create(Authentication authentication, @Valid @RequestBody ProductTagDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "TAG_CREATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.TAG_CREATE);
         return tagService.create(request);
     }
 
     /** Reads one Product Tag. */
     @GetMapping("/tags/{id}")
-    @PreAuthorize("hasAuthority('TAG_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.TAG_VIEW + "')")
     public ProductTagDto getById(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "TAG_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.TAG_VIEW);
         ProductTagDto tag = tagService.getById(id);
         productAuthorizationService.requireActiveForStore(userId(authentication), Boolean.TRUE.equals(tag.getActive()));
         return tag;
@@ -59,80 +60,80 @@ public class ProductTagController {
 
     /** Searches global Product Tags with database pagination. */
     @GetMapping("/tags")
-    @PreAuthorize("hasAuthority('TAG_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.TAG_VIEW + "')")
     public Page<ProductTagDto> getList(Authentication authentication,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Boolean active,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) {
-        productAuthorizationService.requireRead(userId(authentication), "TAG_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.TAG_VIEW);
         return tagService.getList(keyword,
                 productAuthorizationService.visibleActive(userId(authentication), active), pageable);
     }
 
     /** Updates a global Product Tag. */
     @PutMapping("/tags/{id}")
-    @PreAuthorize("hasAuthority('TAG_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.TAG_UPDATE + "')")
     public ProductTagDto update(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody ProductTagDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "TAG_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.TAG_UPDATE);
         return tagService.update(id, request);
     }
 
     /** Deletes an unused global Product Tag. */
     @DeleteMapping("/tags/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('TAG_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.TAG_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "TAG_DELETE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.TAG_DELETE);
         tagService.delete(id);
     }
 
     @PatchMapping("/tags/{id}/restore")
-    @PreAuthorize("hasAuthority('TAG_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.TAG_UPDATE + "')")
     public ProductTagDto restore(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "TAG_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.TAG_UPDATE);
         return tagService.restore(id);
     }
 
     /** Links a Tag to a Product; this mutates the global Product master. */
     @PostMapping("/products/{productId}/tags/{tagId}")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('PRODUCT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_UPDATE + "')")
     public ProductTagMappingDto link(Authentication authentication, @PathVariable UUID productId,
             @PathVariable UUID tagId) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_UPDATE);
         return mappingService.link(productId, tagId);
     }
 
     /** Unlinks a Tag from a Product. */
     @DeleteMapping("/products/{productId}/tags/{tagId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('PRODUCT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_UPDATE + "')")
     public void unlink(Authentication authentication, @PathVariable UUID productId,
             @PathVariable UUID tagId) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_UPDATE);
         mappingService.unlink(productId, tagId);
     }
 
     /** Lists Tags attached to a readable Product. */
     @GetMapping("/products/{productId}/tags")
-    @PreAuthorize("hasAuthority('PRODUCT_VIEW') and hasAuthority('TAG_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VIEW + "') and hasAuthority('" + Permissions.TAG_VIEW + "')")
     public Page<ProductTagDto> getProductTags(Authentication authentication,
             @PathVariable UUID productId, @PageableDefault(size = 20, sort = "name") Pageable pageable) {
         UUID actorId = userId(authentication);
-        productAuthorizationService.requireRead(actorId, "PRODUCT_VIEW");
-        productAuthorizationService.requireRead(actorId, "TAG_VIEW");
+        productAuthorizationService.requireRead(actorId, Permissions.PRODUCT_VIEW);
+        productAuthorizationService.requireRead(actorId, Permissions.TAG_VIEW);
         return mappingService.getTags(productId, pageable);
     }
 
     /** Lists Products attached to a readable Tag. */
     @GetMapping("/tags/{tagId}/products")
-    @PreAuthorize("hasAuthority('PRODUCT_VIEW') and hasAuthority('TAG_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VIEW + "') and hasAuthority('" + Permissions.TAG_VIEW + "')")
     public Page<ProductDto> getTaggedProducts(Authentication authentication,
             @PathVariable UUID tagId, @PageableDefault(size = 20, sort = "name") Pageable pageable) {
         UUID actorId = userId(authentication);
-        productAuthorizationService.requireRead(actorId, "PRODUCT_VIEW");
-        productAuthorizationService.requireRead(actorId, "TAG_VIEW");
+        productAuthorizationService.requireRead(actorId, Permissions.PRODUCT_VIEW);
+        productAuthorizationService.requireRead(actorId, Permissions.TAG_VIEW);
         return mappingService.getProducts(tagId, pageable);
     }
 

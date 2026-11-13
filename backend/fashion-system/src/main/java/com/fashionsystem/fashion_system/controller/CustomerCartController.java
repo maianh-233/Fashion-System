@@ -17,12 +17,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** Giỏ hàng của khách đã đăng nhập. */
 @RestController
 @RequestMapping("/api/customers/me/cart")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('CUSTOMER')")
+@PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
 public class CustomerCartController {
     private final CustomerCartService cart;
 

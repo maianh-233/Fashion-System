@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Toàn bộ luật ai giao / xem / sửa được công việc. Người có TASK_ASSIGN giao trong phạm vi của mình (Global: mọi nhân viên,
@@ -23,8 +24,8 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 class WorkTaskAccess {
-    static final String VIEW = "TASK_VIEW";
-    static final String ASSIGN = "TASK_ASSIGN";
+    static final String VIEW = Permissions.TASK_VIEW;
+    static final String ASSIGN = Permissions.TASK_ASSIGN;
 
     private static final String ACTIVE_EMPLOYEES = """
             select u.id, coalesce(u.full_name, u.username) as full_name, u.username, u.job_title, st.store_id, s.name as store_name

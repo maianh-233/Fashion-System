@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.MediaType;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Internal Product master API with RBAC plus Global mutation scope. */
 @RestController
@@ -42,17 +43,17 @@ public class ProductController {
     /** Creates a chain-wide Product master record. */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('PRODUCT_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_CREATE + "')")
     public ProductDto create(Authentication authentication, @Valid @RequestBody ProductDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_CREATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_CREATE);
         return productService.create(request);
     }
 
     /** Returns Product detail to an authorized internal employee. */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('PRODUCT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VIEW + "')")
     public ProductDto getById(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "PRODUCT_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.PRODUCT_VIEW);
         ProductDto product = productService.getById(id);
         productAuthorizationService.requireActiveForStore(userId(authentication), "ACTIVE".equalsIgnoreCase(product.getStatus()));
         return product;
@@ -60,7 +61,7 @@ public class ProductController {
 
     /** Searches the global Product catalog with database pagination. */
     @GetMapping
-    @PreAuthorize("hasAuthority('PRODUCT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VIEW + "')")
     public Page<ProductDto> getList(
             Authentication authentication,
             @RequestParam(required = false) String keyword,
@@ -71,7 +72,7 @@ public class ProductController {
             @RequestParam(required = false) String gender,
             @RequestParam(required = false) String status,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) {
-        productAuthorizationService.requireRead(userId(authentication), "PRODUCT_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.PRODUCT_VIEW);
         return productService.getList(
                 keyword, brandId, collectionId, categoryId, tagId, gender,
                 productAuthorizationService.visibleStatus(userId(authentication), status), pageable);
@@ -79,41 +80,41 @@ public class ProductController {
 
     /** Updates a chain-wide Product master record. */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('PRODUCT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_UPDATE + "')")
     public ProductDto update(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody ProductDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_UPDATE);
         return productService.update(id, request);
     }
 
     /** Deletes a Product master record when existing business references permit deletion. */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('PRODUCT_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_DELETE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_DELETE);
         productService.delete(id);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('PRODUCT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_UPDATE + "')")
     public ProductDto restore(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_UPDATE);
         return productService.restore(id);
     }
 
     @GetMapping("/{id}/impact")
-    @PreAuthorize("hasAuthority('PRODUCT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VIEW + "')")
     public java.util.Map<String, Long> impact(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "PRODUCT_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.PRODUCT_VIEW);
         return java.util.Map.of("variants", productService.affectedVariants(id));
     }
 
     @PostMapping(path = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasAuthority('PRODUCT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_UPDATE + "')")
     public ProductDto uploadImage(Authentication authentication, @PathVariable UUID id,
             @RequestPart("file") MultipartFile file) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_UPDATE);
         return mediaService.uploadProductImage(id, file);
     }
 

@@ -40,6 +40,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Quản lý chấm công cho HR / quản lý cửa hàng. Quyền chức năng kiểm tra tại đây; phạm vi cửa hàng, không tự duyệt
@@ -48,11 +49,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/admin/attendance")
 @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-        + " and hasAnyAuthority('ATTENDANCE_VIEW', 'LEAVE_VIEW', 'ATTENDANCE_ADMIN')")
+        + " and hasAnyAuthority('" + Permissions.ATTENDANCE_VIEW + "', '" + Permissions.LEAVE_VIEW + "', '" + Permissions.ATTENDANCE_ADMIN + "')")
 public class AttendanceAdminController {
-    private static final String MANAGE = "hasAnyAuthority('ATTENDANCE_MANAGE', 'ATTENDANCE_ADMIN')";
-    private static final String APPROVE_LEAVE = "hasAnyAuthority('LEAVE_APPROVE', 'ATTENDANCE_ADMIN')";
-    private static final String ADMIN = "hasAuthority('ATTENDANCE_ADMIN')";
+    private static final String MANAGE = "hasAnyAuthority('" + Permissions.ATTENDANCE_MANAGE + "', '" + Permissions.ATTENDANCE_ADMIN + "')";
+    private static final String APPROVE_LEAVE = "hasAnyAuthority('" + Permissions.LEAVE_APPROVE + "', '" + Permissions.ATTENDANCE_ADMIN + "')";
+    private static final String ADMIN = "hasAuthority('" + Permissions.ATTENDANCE_ADMIN + "')";
 
     private final AttendanceAccess access;
     private final AttendanceAdminService admin;
@@ -122,7 +123,7 @@ public class AttendanceAdminController {
     }
 
     @GetMapping("/export")
-    @PreAuthorize("hasAnyAuthority('ATTENDANCE_EXPORT', 'ATTENDANCE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('" + Permissions.ATTENDANCE_EXPORT + "', '" + Permissions.ATTENDANCE_ADMIN + "')")
     public ResponseEntity<byte[]> export(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
                                          @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
                                          @RequestParam(required = false) UUID storeId,

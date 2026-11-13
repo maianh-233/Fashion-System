@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Chiến dịch voucher theo nhóm khách. Dùng quyền khuyến mãi: xem với PROMOTION_VIEW, tạo / gửi với PROMOTION_CREATE,
@@ -35,20 +36,20 @@ public class VoucherCampaignController {
     private final UserScopeService scopes;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('PROMOTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_VIEW + "')")
     public Page<VoucherCampaignDtos.Campaign> list(@PageableDefault(size = 20) Pageable pageable) {
         return campaigns.list(pageable);
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('PROMOTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_VIEW + "')")
     public VoucherCampaignDtos.Campaign detail(@PathVariable UUID id) {
         return campaigns.detail(id);
     }
 
     /** Số khách khớp nhóm lúc này và vài khách mẫu. */
     @PostMapping("/preview")
-    @PreAuthorize("hasAuthority('PROMOTION_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_CREATE + "')")
     public VoucherCampaignDtos.Preview preview(@AuthenticationPrincipal AuthenticatedUser user,
                                                @Valid @RequestBody VoucherCampaignDtos.Criteria criteria) {
         requireGlobal(user);
@@ -57,7 +58,7 @@ public class VoucherCampaignController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('PROMOTION_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_CREATE + "')")
     public VoucherCampaignDtos.Campaign create(@AuthenticationPrincipal AuthenticatedUser user,
                                                @Valid @RequestBody VoucherCampaignDtos.CreateRequest request) {
         requireGlobal(user);
@@ -65,7 +66,7 @@ public class VoucherCampaignController {
     }
 
     @PostMapping("/{id}/cancel")
-    @PreAuthorize("hasAuthority('PROMOTION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_UPDATE + "')")
     public VoucherCampaignDtos.Campaign cancel(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id) {
         requireGlobal(user);
         return campaigns.cancel(user.userId(), id);

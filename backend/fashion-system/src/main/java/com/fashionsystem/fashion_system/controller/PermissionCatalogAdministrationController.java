@@ -10,11 +10,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import com.fashionsystem.fashion_system.security.Permissions;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** CRUD catalog permission; toàn bộ business validation nằm ở service. */
 @RestController
 @RequestMapping("/api/admin/authorization")
-@PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_SUPER_ADMIN') and hasAuthority('SETTINGS_MANAGE')")
+@PreAuthorize("hasAnyAuthority('" + Roles.ROLE_ADMIN + "', '" + Roles.ROLE_SUPER_ADMIN + "') and hasAuthority('" + Permissions.SETTINGS_MANAGE + "')")
 @RequiredArgsConstructor
 public class PermissionCatalogAdministrationController {
     private final PermissionCatalogAdministrationService service;

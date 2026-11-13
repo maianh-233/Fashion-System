@@ -12,6 +12,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Phân quyền dữ liệu lương (kiểm tra ở backend, giao diện chỉ ẩn / hiện):
@@ -61,14 +62,14 @@ public class PayrollAccess {
         UUID userId = currentUserId();
         Set<String> codes = SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority).collect(Collectors.toSet());
-        boolean admin = codes.contains("PAYROLL_ADMIN");
-        if (!admin && !codes.contains("PAYROLL_VIEW") && !codes.contains("SALARY_VIEW") && !codes.contains("SALARY_MANAGE"))
+        boolean admin = codes.contains(Permissions.PAYROLL_ADMIN);
+        if (!admin && !codes.contains(Permissions.PAYROLL_VIEW) && !codes.contains(Permissions.SALARY_VIEW) && !codes.contains(Permissions.SALARY_MANAGE))
             throw BusinessException.forbidden("Bạn không có quyền truy cập dữ liệu lương");
         UserScope scope = scopes.resolve(userId);
         return new Actor(userId, scope.isGlobal() ? null : scope.storeId(), scope.isGlobal() ? null : scope.storeName(),
-                codes.contains("PAYROLL_VIEW"), codes.contains("PAYROLL_MANAGE"), codes.contains("PAYROLL_APPROVE"),
-                codes.contains("PAYROLL_PAY"), codes.contains("PAYROLL_EXPORT"), codes.contains("SALARY_VIEW"),
-                codes.contains("SALARY_MANAGE"), admin);
+                codes.contains(Permissions.PAYROLL_VIEW), codes.contains(Permissions.PAYROLL_MANAGE), codes.contains(Permissions.PAYROLL_APPROVE),
+                codes.contains(Permissions.PAYROLL_PAY), codes.contains(Permissions.PAYROLL_EXPORT), codes.contains(Permissions.SALARY_VIEW),
+                codes.contains(Permissions.SALARY_MANAGE), admin);
     }
 
     static void require(boolean permitted, String message) {

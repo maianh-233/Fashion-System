@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Quản trị đánh giá sản phẩm: xem (kể cả đã ẩn), ẩn/hiện có lý do và trả lời khách. */
 @RestController
@@ -29,7 +30,7 @@ public class AdminReviewController {
     private final ProductReviewService reviews;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('REVIEW_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.REVIEW_VIEW + "')")
     public Page<ReviewDtos.AdminReview> list(@RequestParam(required = false) String keyword,
                                              @RequestParam(required = false) Integer rating,
                                              @RequestParam(required = false) Boolean hidden,
@@ -38,14 +39,14 @@ public class AdminReviewController {
     }
 
     @PatchMapping("/{id}/visibility")
-    @PreAuthorize("hasAuthority('REVIEW_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.REVIEW_MANAGE + "')")
     public ReviewDtos.AdminReview visibility(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id,
                                              @Valid @RequestBody ReviewDtos.VisibilityRequest request) {
         return reviews.setVisibility(id, request, user.userId());
     }
 
     @PutMapping("/{id}/reply")
-    @PreAuthorize("hasAuthority('REVIEW_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.REVIEW_MANAGE + "')")
     public ReviewDtos.AdminReview reply(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id,
                                         @Valid @RequestBody ReviewDtos.ReplyRequest request) {
         return reviews.reply(id, request, user.userId());

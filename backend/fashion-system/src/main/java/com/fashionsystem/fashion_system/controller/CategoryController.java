@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API quản lý danh mục. */
 @RestController
@@ -39,9 +40,9 @@ public class CategoryController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('CATEGORY_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_CREATE + "')")
     public CategoryDto create(Authentication authentication, @Valid @RequestBody CategoryDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "CATEGORY_CREATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.CATEGORY_CREATE);
         return categoryService.create(request);
     }
 
@@ -49,9 +50,9 @@ public class CategoryController {
      * Lấy chi tiết danh mục theo ID.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('CATEGORY_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_VIEW + "')")
     public CategoryDto getById(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "CATEGORY_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.CATEGORY_VIEW);
         CategoryDto category = categoryService.getById(id);
         productAuthorizationService.requireActiveForStore(userId(authentication), Boolean.TRUE.equals(category.getActive()));
         return category;
@@ -61,14 +62,14 @@ public class CategoryController {
      * Lấy danh sách danh mục với tìm kiếm, lọc, sắp xếp và phân trang.
      */
     @GetMapping
-    @PreAuthorize("hasAuthority('CATEGORY_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_VIEW + "')")
     public Page<CategoryDto> getList(
             Authentication authentication,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) UUID parentId,
             @RequestParam(required = false) Boolean active,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) {
-        productAuthorizationService.requireRead(userId(authentication), "CATEGORY_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.CATEGORY_VIEW);
         return categoryService.getList(keyword, parentId,
                 productAuthorizationService.visibleActive(userId(authentication), active), pageable);
     }
@@ -77,10 +78,10 @@ public class CategoryController {
      * Cập nhật danh mục theo ID.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('CATEGORY_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_UPDATE + "')")
     public CategoryDto update(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody CategoryDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "CATEGORY_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.CATEGORY_UPDATE);
         return categoryService.update(id, request);
     }
 
@@ -89,23 +90,23 @@ public class CategoryController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('CATEGORY_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "CATEGORY_DELETE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.CATEGORY_DELETE);
         categoryService.delete(id);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('CATEGORY_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_UPDATE + "')")
     public CategoryDto restore(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "CATEGORY_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.CATEGORY_UPDATE);
         return categoryService.restore(id);
     }
 
     @GetMapping("/{id}/impact")
-    @PreAuthorize("hasAuthority('CATEGORY_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.CATEGORY_VIEW + "')")
     public java.util.Map<String, Long> impact(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "CATEGORY_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.CATEGORY_VIEW);
         return java.util.Map.of("products", categoryService.affectedProducts(id),
                 "categories", categoryService.affectedChildren(id));
     }

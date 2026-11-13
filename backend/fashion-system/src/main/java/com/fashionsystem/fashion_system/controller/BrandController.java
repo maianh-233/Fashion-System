@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.MediaType;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API quản lý thương hiệu. */
 @RestController
@@ -44,9 +45,9 @@ public class BrandController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('BRAND_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_CREATE + "')")
     public BrandDto create(Authentication authentication, @Valid @RequestBody BrandDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "BRAND_CREATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.BRAND_CREATE);
         return brandService.create(request);
     }
 
@@ -54,9 +55,9 @@ public class BrandController {
      * Lấy chi tiết thương hiệu theo ID.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('BRAND_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_VIEW + "')")
     public BrandDto getById(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "BRAND_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.BRAND_VIEW);
         BrandDto brand = brandService.getById(id);
         productAuthorizationService.requireActiveForStore(userId(authentication), "ACTIVE".equalsIgnoreCase(brand.getStatus()));
         return brand;
@@ -66,13 +67,13 @@ public class BrandController {
      * Lấy danh sách thương hiệu với tìm kiếm, lọc, sắp xếp và phân trang.
      */
     @GetMapping
-    @PreAuthorize("hasAuthority('BRAND_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_VIEW + "')")
     public Page<BrandDto> getList(
             Authentication authentication,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String status,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) {
-        productAuthorizationService.requireRead(userId(authentication), "BRAND_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.BRAND_VIEW);
         return brandService.getList(keyword, productAuthorizationService.visibleStatus(userId(authentication), status), pageable);
     }
 
@@ -80,10 +81,10 @@ public class BrandController {
      * Cập nhật thương hiệu theo ID.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('BRAND_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_UPDATE + "')")
     public BrandDto update(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody BrandDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "BRAND_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.BRAND_UPDATE);
         return brandService.update(id, request);
     }
 
@@ -92,31 +93,31 @@ public class BrandController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('BRAND_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "BRAND_DELETE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.BRAND_DELETE);
         brandService.delete(id);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('BRAND_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_UPDATE + "')")
     public BrandDto restore(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "BRAND_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.BRAND_UPDATE);
         return brandService.restore(id);
     }
 
     @GetMapping("/{id}/impact")
-    @PreAuthorize("hasAuthority('BRAND_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_VIEW + "')")
     public java.util.Map<String, Long> impact(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "BRAND_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.BRAND_VIEW);
         return java.util.Map.of("products", brandService.affectedProducts(id));
     }
 
     @PostMapping(path = "/{id}/logo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasAuthority('BRAND_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.BRAND_UPDATE + "')")
     public BrandDto uploadLogo(Authentication authentication, @PathVariable UUID id,
             @RequestPart("file") MultipartFile file) {
-        productAuthorizationService.requireMutation(userId(authentication), "BRAND_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.BRAND_UPDATE);
         return mediaService.uploadBrandLogo(id, file);
     }
 

@@ -35,6 +35,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Hồ sơ ứng tuyển: danh sách, chi tiết (tiến độ từng vòng + lịch sử), đổi trạng thái, chuyển vòng, phân công đánh giá. */
 @Service
@@ -359,7 +360,7 @@ public class ApplicationService {
             access.requireAssignable(userId, store, "Người đánh giá");
             Set<String> codes = new java.util.HashSet<>();
             for (GrantedAuthority a : rbac.loadAuthorities(userId)) codes.add(a.getAuthority());
-            if (!codes.contains("RECRUITMENT_EVALUATE") && !codes.contains("RECRUITMENT_ADMIN"))
+            if (!codes.contains(Permissions.RECRUITMENT_EVALUATE) && !codes.contains(Permissions.RECRUITMENT_ADMIN))
                 throw BusinessException.badRequest("Nhân viên được chọn chưa có quyền đánh giá ứng viên (vai trò Người phỏng vấn / Hiring Manager)");
         }
         List<UUID> before = jdbc.queryForList("select user_id from application_stage_evaluators where application_id = :a and stage_id = :s",

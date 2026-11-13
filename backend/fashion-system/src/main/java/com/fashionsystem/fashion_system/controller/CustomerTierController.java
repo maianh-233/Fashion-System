@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API cấu hình hạng khách hàng. */
 @RestController
@@ -38,7 +39,7 @@ public class CustomerTierController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('CUSTOMER_TIER_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CUSTOMER_TIER_MANAGE + "')")
     public CustomerTierDto create(@AuthenticationPrincipal AuthenticatedUser actor,
                                   @Valid @RequestBody CustomerTierDto request) {
         return tierService.create(actor.userId(), request);
@@ -71,7 +72,7 @@ public class CustomerTierController {
      * Cập nhật cấu hình hạng khách hàng.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('CUSTOMER_TIER_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CUSTOMER_TIER_MANAGE + "')")
     public CustomerTierDto update(@AuthenticationPrincipal AuthenticatedUser actor,
             @PathVariable UUID id, @Valid @RequestBody CustomerTierDto request) {
         return tierService.update(actor.userId(), id, request);
@@ -82,7 +83,7 @@ public class CustomerTierController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('CUSTOMER_TIER_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.CUSTOMER_TIER_MANAGE + "')")
     public void delete(@AuthenticationPrincipal AuthenticatedUser actor, @PathVariable UUID id) {
         tierService.delete(actor.userId(), id);
     }

@@ -55,15 +55,16 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Tuyển dụng – nghiệp vụ: ứng viên & tài liệu, hồ sơ ứng tuyển, phiếu đánh giá, lịch phỏng vấn, offer, tuyển dụng. */
 @RestController
 @RequestMapping("/api/admin/recruitment")
 @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-        + " and hasAnyAuthority('RECRUITMENT_VIEW', 'RECRUITMENT_ADMIN')")
+        + " and hasAnyAuthority('" + Permissions.RECRUITMENT_VIEW + "', '" + Permissions.RECRUITMENT_ADMIN + "')")
 public class RecruitmentApplicationController {
-    private static final String MANAGE = "hasAnyAuthority('RECRUITMENT_MANAGE', 'RECRUITMENT_ADMIN')";
-    private static final String EVALUATE = "hasAnyAuthority('RECRUITMENT_EVALUATE', 'RECRUITMENT_ADMIN')";
+    private static final String MANAGE = "hasAnyAuthority('" + Permissions.RECRUITMENT_MANAGE + "', '" + Permissions.RECRUITMENT_ADMIN + "')";
+    private static final String EVALUATE = "hasAnyAuthority('" + Permissions.RECRUITMENT_EVALUATE + "', '" + Permissions.RECRUITMENT_ADMIN + "')";
 
     private final RecruitmentAccess access;
     private final CandidateService candidates;
@@ -129,7 +130,7 @@ public class RecruitmentApplicationController {
 
     @DeleteMapping("/candidates/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('RECRUITMENT_ADMIN')")
+    @PreAuthorize("hasAuthority('" + Permissions.RECRUITMENT_ADMIN + "')")
     public void deleteCandidate(@PathVariable UUID id) {
         candidates.delete(access.current(), id);
     }
@@ -211,7 +212,7 @@ public class RecruitmentApplicationController {
     }
 
     @PostMapping("/applications/{id}/stages/{stageId}/decision")
-    @PreAuthorize("hasAnyAuthority('RECRUITMENT_MANAGE', 'RECRUITMENT_APPROVE', 'RECRUITMENT_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('" + Permissions.RECRUITMENT_MANAGE + "', '" + Permissions.RECRUITMENT_APPROVE + "', '" + Permissions.RECRUITMENT_ADMIN + "')")
     public ApplicationDetail decideStage(@PathVariable UUID id, @PathVariable UUID stageId,
                                          @Valid @RequestBody StageDecision request) {
         return applications.decideStage(access.current(), id, stageId, request.decision(), request.note());
@@ -303,13 +304,13 @@ public class RecruitmentApplicationController {
     }
 
     @PostMapping("/offers/{id}/approve")
-    @PreAuthorize("hasAnyAuthority('RECRUITMENT_APPROVE', 'RECRUITMENT_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('" + Permissions.RECRUITMENT_APPROVE + "', '" + Permissions.RECRUITMENT_ADMIN + "')")
     public Offer approveOffer(@PathVariable UUID id) {
         return offers.approve(access.current(), id);
     }
 
     @PostMapping("/offers/{id}/reject-approval")
-    @PreAuthorize("hasAnyAuthority('RECRUITMENT_APPROVE', 'RECRUITMENT_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('" + Permissions.RECRUITMENT_APPROVE + "', '" + Permissions.RECRUITMENT_ADMIN + "')")
     public Offer rejectOfferApproval(@PathVariable UUID id, @Valid @RequestBody Reason request) {
         return offers.rejectApproval(access.current(), id, request.reason());
     }
@@ -369,7 +370,7 @@ public class RecruitmentApplicationController {
     }
 
     @PutMapping("/email-templates/{code}")
-    @PreAuthorize("hasAuthority('RECRUITMENT_ADMIN')")
+    @PreAuthorize("hasAuthority('" + Permissions.RECRUITMENT_ADMIN + "')")
     public EmailTemplate updateEmailTemplate(@PathVariable String code, @Valid @RequestBody EmailTemplateUpdate request) {
         return mailer.updateTemplate(access.current(), code, request.subject(), request.body(), request.enabled());
     }
@@ -384,7 +385,7 @@ public class RecruitmentApplicationController {
 
     /** Chuyển ứng viên đã nhận offer thành nhân viên (cần thêm quyền tạo nhân viên của module Nhân sự). */
     @PostMapping("/applications/{id}/hire")
-    @PreAuthorize(MANAGE + " and hasAuthority('USER_CREATE')")
+    @PreAuthorize(MANAGE + " and hasAuthority('" + Permissions.USER_CREATE + "')")
     public HireResult hire(@PathVariable UUID id, @Valid @RequestBody HireRequest request) {
         return offers.hire(access.current(), id, request);
     }

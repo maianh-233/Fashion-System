@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 @RestController
 @RequestMapping("/api/positions")
@@ -36,7 +37,7 @@ public class PositionController {
     private final PositionService service;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('POSITION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.POSITION_VIEW + "')")
     public Page<PositionDto> getList(@RequestParam(required = false) String keyword,
             @RequestParam(required = false) UUID departmentId,
             @RequestParam(required = false) Boolean active,
@@ -44,20 +45,20 @@ public class PositionController {
         return service.getList(keyword, departmentId, active, pageable);
     }
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('POSITION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.POSITION_VIEW + "')")
     public PositionDto getById(@PathVariable UUID id) { return service.getById(id); }
     @GetMapping("/{id}/hierarchy-impact")
-    @PreAuthorize("hasAuthority('POSITION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.POSITION_UPDATE + "')")
     public HierarchyImpactResponse getHierarchyImpact(@PathVariable UUID id,
             @RequestParam UUID departmentId, @RequestParam @Positive Integer hierarchyLevel) {
         return service.getHierarchyImpact(id, departmentId, hierarchyLevel);
     }
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('POSITION_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.POSITION_CREATE + "')")
     public PositionDto create(@Valid @RequestBody CreatePositionRequest request) { return service.create(request); }
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('POSITION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.POSITION_UPDATE + "')")
     public PositionDto update(@PathVariable UUID id, @Valid @RequestBody UpdatePositionRequest request) {
         return service.update(id, request);
     }
@@ -67,9 +68,9 @@ public class PositionController {
     }
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('POSITION_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.POSITION_DELETE + "')")
     public void delete(@PathVariable UUID id) { service.delete(id); }
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('POSITION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.POSITION_UPDATE + "')")
     public PositionDto restore(@PathVariable UUID id) { return service.restore(id); }
 }

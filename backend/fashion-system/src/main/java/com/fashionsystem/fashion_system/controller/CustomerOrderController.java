@@ -27,6 +27,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /**
  * Đơn online của khách: tính tiền, đặt hàng, thanh toán qua cổng (VNPay/MoMo), xem và hủy. Giao diện phía khách
@@ -35,7 +36,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/customers/me/orders")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('CUSTOMER')")
+@PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
 public class CustomerOrderController {
     private final OnlineOrderService service;
     private final OrderPaymentFacade payments;

@@ -15,12 +15,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** Số đo của khách và gợi ý size có xét lịch sử mua. */
 @RestController
 @RequestMapping("/api/customers/me")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('CUSTOMER')")
+@PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
 public class CustomerSizeProfileController {
     private final SizeAdvisorService sizes;
 

@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Chiến dịch marketing. Mã quyền kiểm tra ở đây; phạm vi Global, trạng thái và luật tự duyệt kiểm tra trong service
@@ -37,9 +38,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)")
 public class MarketingCampaignController {
-    private static final String READ = "hasAnyAuthority('MARKETING_CAMPAIGN_VIEW', 'MARKETING_CAMPAIGN_MANAGE', 'MARKETING_CAMPAIGN_APPROVE')";
-    private static final String MANAGE = "hasAuthority('MARKETING_CAMPAIGN_MANAGE')";
-    private static final String APPROVE = "hasAuthority('MARKETING_CAMPAIGN_APPROVE')";
+    private static final String READ = "hasAnyAuthority('" + Permissions.MARKETING_CAMPAIGN_VIEW + "', '" + Permissions.MARKETING_CAMPAIGN_MANAGE + "', '" + Permissions.MARKETING_CAMPAIGN_APPROVE + "')";
+    private static final String MANAGE = "hasAuthority('" + Permissions.MARKETING_CAMPAIGN_MANAGE + "')";
+    private static final String APPROVE = "hasAuthority('" + Permissions.MARKETING_CAMPAIGN_APPROVE + "')";
 
     private static final MediaType XLSX = MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
@@ -168,7 +169,7 @@ public class MarketingCampaignController {
     }
 
     @GetMapping("/offer-candidates")
-    @PreAuthorize(MANAGE + " and hasAuthority('PROMOTION_VIEW')")
+    @PreAuthorize(MANAGE + " and hasAuthority('" + Permissions.PROMOTION_VIEW + "')")
     public Page<MarketingCampaignDtos.Candidate> candidates(@AuthenticationPrincipal AuthenticatedUser user,
                                                             @RequestParam String type,
                                                             @RequestParam(required = false) String q,
@@ -239,7 +240,7 @@ public class MarketingCampaignController {
 
     @PostMapping("/{id}/offers")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize(MANAGE + " and hasAuthority('PROMOTION_VIEW')")
+    @PreAuthorize(MANAGE + " and hasAuthority('" + Permissions.PROMOTION_VIEW + "')")
     public MarketingCampaignDtos.Detail link(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id,
                                              @Valid @RequestBody MarketingCampaignDtos.LinkRequest request) {
         return campaigns.link(user.userId(), id, request);

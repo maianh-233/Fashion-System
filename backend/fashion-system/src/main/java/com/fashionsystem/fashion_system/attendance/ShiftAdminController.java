@@ -31,6 +31,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Xếp ca cho quản lý cửa hàng / HR. Quyền chức năng (xem / xếp ca) kiểm tra tại đây; phạm vi cửa hàng và không tự
@@ -39,9 +40,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/admin/shifts")
 @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-        + " and hasAnyAuthority('SHIFT_VIEW', 'SHIFT_MANAGE', 'ATTENDANCE_ADMIN')")
+        + " and hasAnyAuthority('" + Permissions.SHIFT_VIEW + "', '" + Permissions.SHIFT_MANAGE + "', '" + Permissions.ATTENDANCE_ADMIN + "')")
 public class ShiftAdminController {
-    private static final String MANAGE = "hasAnyAuthority('SHIFT_MANAGE', 'ATTENDANCE_ADMIN')";
+    private static final String MANAGE = "hasAnyAuthority('" + Permissions.SHIFT_MANAGE + "', '" + Permissions.ATTENDANCE_ADMIN + "')";
 
     private final AttendanceAccess access;
     private final ShiftTemplateService templates;

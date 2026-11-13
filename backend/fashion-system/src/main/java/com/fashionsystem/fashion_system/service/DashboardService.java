@@ -14,13 +14,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Trang tổng quan quản trị: chỉ số tháng, biểu đồ doanh thu và các danh sách gần đây theo phạm vi nhân viên. */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class DashboardService {
-    static final String VIEW = "DASHBOARD_VIEW";
+    static final String VIEW = Permissions.DASHBOARD_VIEW;
     /** Ngưỡng "sắp hết hàng" (tồn tại quầy + online), dùng chung với gợi ý điều chuyển hàng. */
     public static final int LOW_STOCK_THRESHOLD = 5;
     private static final int LIST_SIZE = 5;
@@ -49,11 +50,11 @@ public class DashboardService {
                 queries.bestSellers(scope.all(), scope.id(), monthStart, tomorrow, top),
                 access.allowsScope(actor, store, OrderPermissions.VIEW)
                         ? queries.recentOrders(scope.all(), scope.id(), top) : null,
-                access.allowsScope(actor, store, "INVENTORY_VIEW")
+                access.allowsScope(actor, store, Permissions.INVENTORY_VIEW)
                         ? queries.lowStock(scope.all(), scope.id(), LOW_STOCK_THRESHOLD, top) : null,
-                access.allowsScope(actor, store, "IMPORT_RECEIPT_VIEW")
+                access.allowsScope(actor, store, Permissions.IMPORT_RECEIPT_VIEW)
                         ? queries.recentImports(scope.all(), scope.id(), top) : null,
-                access.allowsScope(actor, store, "EXPORT_RECEIPT_VIEW")
+                access.allowsScope(actor, store, Permissions.EXPORT_RECEIPT_VIEW)
                         ? queries.recentExports(scope.all(), scope.id(), top) : null);
     }
 

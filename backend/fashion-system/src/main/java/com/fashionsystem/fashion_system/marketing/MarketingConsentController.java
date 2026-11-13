@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /**
  * Tùy chọn nhận tin marketing: khách tự quản lý trong hồ sơ, và trang hủy đăng ký công khai (xác thực bằng token trong
@@ -23,13 +24,13 @@ public class MarketingConsentController {
     private final MarketingConsentService consents;
 
     @GetMapping("/api/customers/me/marketing-preferences")
-    @PreAuthorize("hasRole('CUSTOMER')")
+    @PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
     public MarketingConsentService.Preferences preferences(@AuthenticationPrincipal AuthenticatedCustomer customer) {
         return consents.preferences(customer.customerId());
     }
 
     @PutMapping("/api/customers/me/marketing-preferences")
-    @PreAuthorize("hasRole('CUSTOMER')")
+    @PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
     public MarketingConsentService.Preferences update(@AuthenticationPrincipal AuthenticatedCustomer customer,
                                                       @RequestBody MarketingConsentService.PreferencesRequest request) {
         // Audit nghiệp vụ chỉ có tác nhân nhân viên / hệ thống: thao tác tự phục vụ của khách ghi như tác vụ hệ thống.

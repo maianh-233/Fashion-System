@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API báo cáo thống kê; phạm vi cửa hàng luôn được backend xác định theo nhân viên. */
 @RestController
@@ -26,7 +27,7 @@ public class AdminStatisticsController {
 
     /** Bỏ trống {@code storeId}: Global xem toàn hệ thống; bỏ trống {@code orderType}: mọi loại đơn. */
     @GetMapping
-    @PreAuthorize("hasAuthority('STATISTICS_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.STATISTICS_VIEW + "')")
     public StatisticsResponse report(Authentication auth,
                                      @RequestParam(required = false) UUID storeId,
                                      @RequestParam(defaultValue = "LAST_30_DAYS") StatisticsPeriod period,
@@ -35,7 +36,7 @@ public class AdminStatisticsController {
     }
 
     @GetMapping("/stores")
-    @PreAuthorize("hasAuthority('STATISTICS_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.STATISTICS_VIEW + "')")
     public List<StoreAccessService.StoreOption> stores(Authentication auth) {
         return service.stores(userId(auth));
     }

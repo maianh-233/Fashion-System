@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API quản lý nhà cung cấp. */
 @RestController
@@ -35,19 +36,19 @@ public class SupplierController {
     private final ProductAuthorizationService authorizationService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('SUPPLIER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.SUPPLIER_VIEW + "')")
     public Page<SupplierDto> getList(Authentication authentication,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String status,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) {
-        authorizationService.requireRead(userId(authentication), "SUPPLIER_VIEW");
+        authorizationService.requireRead(userId(authentication), Permissions.SUPPLIER_VIEW);
         return service.getList(keyword, authorizationService.visibleStatus(userId(authentication), status), pageable);
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('SUPPLIER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.SUPPLIER_VIEW + "')")
     public SupplierDto getById(Authentication authentication, @PathVariable UUID id) {
-        authorizationService.requireRead(userId(authentication), "SUPPLIER_VIEW");
+        authorizationService.requireRead(userId(authentication), Permissions.SUPPLIER_VIEW);
         SupplierDto supplier = service.getById(id);
         authorizationService.requireActiveForStore(userId(authentication),
                 "ACTIVE".equalsIgnoreCase(supplier.getStatus()));
@@ -56,32 +57,32 @@ public class SupplierController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('SUPPLIER_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.SUPPLIER_CREATE + "')")
     public SupplierDto create(Authentication authentication, @Valid @RequestBody SupplierDto request) {
-        authorizationService.requireMutation(userId(authentication), "SUPPLIER_CREATE");
+        authorizationService.requireMutation(userId(authentication), Permissions.SUPPLIER_CREATE);
         return service.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('SUPPLIER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.SUPPLIER_UPDATE + "')")
     public SupplierDto update(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody SupplierDto request) {
-        authorizationService.requireMutation(userId(authentication), "SUPPLIER_UPDATE");
+        authorizationService.requireMutation(userId(authentication), Permissions.SUPPLIER_UPDATE);
         return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('SUPPLIER_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.SUPPLIER_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID id) {
-        authorizationService.requireMutation(userId(authentication), "SUPPLIER_DELETE");
+        authorizationService.requireMutation(userId(authentication), Permissions.SUPPLIER_DELETE);
         service.delete(id);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('SUPPLIER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.SUPPLIER_UPDATE + "')")
     public SupplierDto restore(Authentication authentication, @PathVariable UUID id) {
-        authorizationService.requireMutation(userId(authentication), "SUPPLIER_UPDATE");
+        authorizationService.requireMutation(userId(authentication), Permissions.SUPPLIER_UPDATE);
         return service.restore(id);
     }
 

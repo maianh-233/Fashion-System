@@ -7,6 +7,7 @@ import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Kết hợp RBAC hiện tại với Global/Store identity scope cho Customer. */
 @Service
@@ -18,7 +19,7 @@ public class CustomerAccessService {
     public record QueryScope(UUID storeId, boolean noStore) {}
 
     public QueryScope resolveList(UUID actor, UUID requestedStore, boolean noStore) {
-        UserScope identity = requirePermission(actor, "CUSTOMER_VIEW");
+        UserScope identity = requirePermission(actor, Permissions.CUSTOMER_VIEW);
         if (identity.isGlobal()) return new QueryScope(requestedStore, noStore);
         if (noStore || requestedStore != null && !requestedStore.equals(identity.storeId())) {
             throw BusinessException.forbidden("Bạn không có quyền xem khách hàng ngoài cửa hàng của mình");
@@ -27,7 +28,7 @@ public class CustomerAccessService {
     }
 
     public UUID resolveCreateStore(UUID actor, UUID requestedStore) {
-        UserScope identity = requirePermission(actor, "CUSTOMER_CREATE");
+        UserScope identity = requirePermission(actor, Permissions.CUSTOMER_CREATE);
         if (!identity.isGlobal()) {
             if (requestedStore != null && !requestedStore.equals(identity.storeId())) {
                 throw BusinessException.forbidden("Bạn không có quyền tạo khách hàng cho cửa hàng khác");
@@ -39,17 +40,17 @@ public class CustomerAccessService {
     }
 
     public void requireView(UUID actor, Customer customer) {
-        UserScope identity = requirePermission(actor, "CUSTOMER_VIEW");
+        UserScope identity = requirePermission(actor, Permissions.CUSTOMER_VIEW);
         requireOwned(identity, customer, "xem");
     }
 
     public void requireEdit(UUID actor, Customer customer) {
-        UserScope identity = requirePermission(actor, "CUSTOMER_UPDATE");
+        UserScope identity = requirePermission(actor, Permissions.CUSTOMER_UPDATE);
         requireOwned(identity, customer, "sửa");
     }
 
     public void requireStatus(UUID actor, Customer customer) {
-        UserScope identity = requirePermission(actor, "CUSTOMER_STATUS_MANAGE");
+        UserScope identity = requirePermission(actor, Permissions.CUSTOMER_STATUS_MANAGE);
         requireOwned(identity, customer, "đổi trạng thái");
     }
 
@@ -59,14 +60,14 @@ public class CustomerAccessService {
 
     /** Hạng khách hàng áp dụng toàn chuỗi nên chỉ nhân viên cấp chuỗi được cấu hình hoặc gán. */
     public void requireTierManager(UUID actor) {
-        UserScope identity = requirePermission(actor, "CUSTOMER_TIER_MANAGE");
+        UserScope identity = requirePermission(actor, Permissions.CUSTOMER_TIER_MANAGE);
         if (!identity.isGlobal()) {
             throw BusinessException.forbidden("Chỉ nhân viên cấp chuỗi được thay đổi hạng khách hàng");
         }
     }
 
     public UserScope requireLookup(UUID actor) {
-        return requirePermission(actor, "CUSTOMER_VIEW");
+        return requirePermission(actor, Permissions.CUSTOMER_VIEW);
     }
 
     private UserScope requirePermission(UUID actor, String code) {

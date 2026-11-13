@@ -31,6 +31,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Lịch phỏng vấn: tạo lịch, phân công người phỏng vấn (tự thành người đánh giá của vòng), dời lịch, ghi kết quả.
@@ -239,7 +240,7 @@ public class InterviewService {
             access.requireAssignable(userId, store, "Người phỏng vấn");
             Set<String> codes = new HashSet<>();
             for (GrantedAuthority a : rbac.loadAuthorities(userId)) codes.add(a.getAuthority());
-            if (!codes.contains("RECRUITMENT_EVALUATE") && !codes.contains("RECRUITMENT_ADMIN"))
+            if (!codes.contains(Permissions.RECRUITMENT_EVALUATE) && !codes.contains(Permissions.RECRUITMENT_ADMIN))
                 throw BusinessException.badRequest("Nhân viên được chọn chưa có quyền đánh giá ứng viên (vai trò Người phỏng vấn)");
         }
         // Trùng lịch của người phỏng vấn.

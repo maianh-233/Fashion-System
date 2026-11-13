@@ -21,13 +21,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Báo cáo thống kê theo kỳ, cửa hàng và loại đơn; phạm vi cửa hàng do backend xác định theo nhân viên. */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class StatisticsService {
-    static final String VIEW = "STATISTICS_VIEW";
+    static final String VIEW = Permissions.STATISTICS_VIEW;
     private static final int TOP_PRODUCTS = 10;
     private static final int VIP_CUSTOMERS = 10;
     private static final int LOW_STOCK_ROWS = 50;

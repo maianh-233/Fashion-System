@@ -17,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Job vòng đời khuyến mãi (giờ Asia/Ho_Chi_Minh):
@@ -26,7 +27,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class PromotionLifecycleScheduler {
-    static final String REMINDER_PERMISSION = "PROMOTION_UPDATE";
+    static final String REMINDER_PERMISSION = Permissions.PROMOTION_UPDATE;
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy");
 
     private final PromotionService promotionService;

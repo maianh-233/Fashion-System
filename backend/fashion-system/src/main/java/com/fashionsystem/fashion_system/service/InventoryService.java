@@ -12,6 +12,7 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 @Service
 @com.fashionsystem.fashion_system.audit.BusinessAudit("INVENTORY")
@@ -32,7 +33,7 @@ public class InventoryService {
     private final WarehouseDisplayNames displayNames;
 
     public InventoryBalanceDto getBalance(UUID actor, UUID store, UUID variant) {
-        store = storeAccess.requireAny(actor,store,List.of("INVENTORY_VIEW","EXPORT_RECEIPT_VIEW","EXPORT_RECEIPT_CREATE","EXPORT_RECEIPT_UPDATE"));
+        store = storeAccess.requireAny(actor,store,List.of(Permissions.INVENTORY_VIEW,Permissions.EXPORT_RECEIPT_VIEW,Permissions.EXPORT_RECEIPT_CREATE,Permissions.EXPORT_RECEIPT_UPDATE));
         requireReferences(store,variant);
         InventoryBalance b = balanceRepository.findById(new InventoryBalanceId(store,variant)).orElse(null);
         if(b == null) b = InventoryBalance.builder().storeId(store).productVariantId(variant)
@@ -43,7 +44,7 @@ public class InventoryService {
         return getBalances(actor,store,variant,threshold,"",null,"ALL",page);
     }
     public Page<InventoryBalanceDto> getBalances(UUID actor,UUID store,UUID variant,Integer threshold,String keyword,UUID category,String status,Pageable page) {
-        store = storeAccess.require(actor,store,"INVENTORY_VIEW");
+        store = storeAccess.require(actor,store,Permissions.INVENTORY_VIEW);
         validatePage(page,BALANCE_SORT);
         if(threshold != null && threshold < 0) throw BusinessException.badRequest("Invalid stock threshold");
         String stock = status == null ? "ALL" : status.toUpperCase(Locale.ROOT);
@@ -51,14 +52,14 @@ public class InventoryService {
         return balanceRepository.searchWarehouse(store,variant,threshold,keyword == null ? "" : keyword.trim(),category,stock,page).map(this::describe);
     }
     public Page<InventoryTransactionDto> getTransactions(UUID actor,UUID store,UUID variant,String type,String referenceType,UUID reference,Pageable page) {
-        store = storeAccess.require(actor,store,"INVENTORY_VIEW");
+        store = storeAccess.require(actor,store,Permissions.INVENTORY_VIEW);
         validatePage(page,MOVEMENT_SORT);
         var rows = transactionRepository.search(store,variant,normalize(type),normalize(referenceType),reference,page).map(transactionMapper::toDto);
         displayNames.fillTransactions(rows.getContent());
         return rows;
     }
     public InventoryStatisticsDto getStatistics(UUID actor,UUID store,int threshold) {
-        store = storeAccess.require(actor,store,"INVENTORY_VIEW");
+        store = storeAccess.require(actor,store,Permissions.INVENTORY_VIEW);
         if(threshold<0) throw BusinessException.badRequest("Invalid stock threshold");
         var total = balanceRepository.summarize(store,threshold);
         var scope = userScopeService.resolve(actor);
@@ -66,21 +67,21 @@ public class InventoryService {
     }
     @Transactional
     public InventoryBalanceDto adjust(UUID actor,UUID store,UUID variant,int delta) {
-        store = storeAccess.require(actor,store,"INVENTORY_ADJUST");
+        store = storeAccess.require(actor,store,Permissions.INVENTORY_ADJUST);
         if(delta==0) throw BusinessException.badRequest("Quantity must be nonzero");
         var b=lockBalance(store,variant);
         return mutate(b,delta,0,"ADJUST","MANUAL_ADJUSTMENT",null,actor,delta<0?"OFFLINE":null,delta>0?"OFFLINE":null);
     }
     @Transactional
     public InventoryBalanceDto receiveChannel(UUID store,UUID variant,int qty,String channel,UUID receipt,UUID actor) {
-        storeAccess.require(actor,store,"IMPORT_RECEIPT_COMPLETE");
+        storeAccess.require(actor,store,Permissions.IMPORT_RECEIPT_COMPLETE);
         positive(qty); channel(channel);
         var b=lockBalance(store,variant);
         return mutate(b,"OFFLINE".equals(channel)?qty:0,"ONLINE".equals(channel)?qty:0,"IMPORT","GOODS_RECEIPT",receipt,actor,null,channel);
     }
     @Transactional
     public InventoryBalanceDto exportChannel(UUID store,UUID variant,int qty,String channel,String type,UUID receipt,UUID actor) {
-        storeAccess.require(actor,store,"EXPORT_RECEIPT_COMPLETE");
+        storeAccess.require(actor,store,Permissions.EXPORT_RECEIPT_COMPLETE);
         positive(qty); channel(channel);
         if(!Set.of("ONLINE_TO_OFFLINE","OFFLINE_TO_ONLINE","DAMAGED","RETURN_TO_SUPPLIER","OTHER").contains(type))
             throw BusinessException.badRequest("Invalid export type");
@@ -104,7 +105,7 @@ public class InventoryService {
     }
     /** Existing reservations use the legacy OFFLINE bucket; no historical reservations are reclassified. */
     @Transactional public InventoryBalanceDto reserve(UUID store,UUID variant,int qty,UUID ref,UUID actor) {
-        storeAccess.require(actor,store,"INVENTORY_ADJUST"); positive(qty);
+        storeAccess.require(actor,store,Permissions.INVENTORY_ADJUST); positive(qty);
         var b=lockBalance(store,variant);
         int reserved=checked((long)b.getReservedQuantity()+qty);
         if(b.getOfflineQuantity()<qty) throw BusinessException.invalidState("Insufficient offline stock");
@@ -112,14 +113,14 @@ public class InventoryService {
         return mutate(b,-qty,0,"RESERVE","STOCK_RESERVATION",ref,actor,"OFFLINE",null);
     }
     @Transactional public InventoryBalanceDto release(UUID store,UUID variant,int qty,UUID ref,UUID actor) {
-        storeAccess.require(actor,store,"INVENTORY_ADJUST"); positive(qty);
+        storeAccess.require(actor,store,Permissions.INVENTORY_ADJUST); positive(qty);
         var b=lockBalance(store,variant);
         if(b.getReservedQuantity()<qty) throw BusinessException.invalidState("Insufficient reserved stock");
         b.setReservedQuantity(b.getReservedQuantity()-qty);
         return mutate(b,qty,0,"RELEASE","STOCK_RESERVATION",ref,actor,null,"OFFLINE");
     }
     @Transactional public InventoryBalanceDto consumeReservation(UUID store,UUID variant,int qty,UUID ref,UUID actor) {
-        storeAccess.require(actor,store,"INVENTORY_ADJUST"); positive(qty);
+        storeAccess.require(actor,store,Permissions.INVENTORY_ADJUST); positive(qty);
         var b=lockBalance(store,variant);
         if(b.getReservedQuantity()<qty) throw BusinessException.invalidState("Insufficient reserved stock");
         b.setReservedQuantity(b.getReservedQuantity()-qty);

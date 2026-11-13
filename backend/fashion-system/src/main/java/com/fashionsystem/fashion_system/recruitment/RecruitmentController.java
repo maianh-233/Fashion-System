@@ -36,6 +36,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Tuyển dụng – cấu hình: dashboard, chiến dịch, vị trí, quy trình / tiêu chí, mẫu quy trình. Quyền theo vai trò ở đây;
@@ -44,9 +45,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/admin/recruitment")
 @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-        + " and hasAnyAuthority('RECRUITMENT_VIEW', 'RECRUITMENT_ADMIN')")
+        + " and hasAnyAuthority('" + Permissions.RECRUITMENT_VIEW + "', '" + Permissions.RECRUITMENT_ADMIN + "')")
 public class RecruitmentController {
-    private static final String MANAGE = "hasAnyAuthority('RECRUITMENT_MANAGE', 'RECRUITMENT_ADMIN')";
+    private static final String MANAGE = "hasAnyAuthority('" + Permissions.RECRUITMENT_MANAGE + "', '" + Permissions.RECRUITMENT_ADMIN + "')";
 
     private final RecruitmentAccess access;
     private final RecruitmentLookupService lookups;

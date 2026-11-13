@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API quản lý lịch sử và hạng hiện hành của khách hàng. */
 @RestController
@@ -53,7 +54,7 @@ public class CustomerTierAssignmentController {
      */
     @GetMapping("/customer-tier-assignments/{id}")
     @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-            + " and hasAuthority('CUSTOMER_VIEW')")
+            + " and hasAuthority('" + Permissions.CUSTOMER_VIEW + "')")
     public CustomerTierAssignmentDto getById(@PathVariable UUID id) {
         return assignmentService.getById(id);
     }
@@ -63,7 +64,7 @@ public class CustomerTierAssignmentController {
      */
     @GetMapping("/customer-tier-assignments")
     @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-            + " and hasAuthority('CUSTOMER_VIEW')")
+            + " and hasAuthority('" + Permissions.CUSTOMER_VIEW + "')")
     public Page<CustomerTierAssignmentDto> getList(
             @RequestParam(required = false) UUID customerId,
             @RequestParam(required = false) UUID tierId,
@@ -151,7 +152,7 @@ public class CustomerTierAssignmentController {
      */
     @GetMapping("/customer-tiers/{tierId}/customers")
     @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-            + " and hasAuthority('CUSTOMER_VIEW')")
+            + " and hasAuthority('" + Permissions.CUSTOMER_VIEW + "')")
     public Page<CustomerDto> getCustomersByTier(
             @PathVariable UUID tierId,
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable) {

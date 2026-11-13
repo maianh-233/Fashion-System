@@ -18,12 +18,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** Lịch sử điểm tích lũy của khách: tích theo đơn, trừ khi hoàn tiền, đổi voucher. */
 @RestController
 @RequestMapping("/api/customers/me/loyalty")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('CUSTOMER')")
+@PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
 public class CustomerLoyaltyController {
     private final LoyaltyTransactionRepository ledger;
     private final com.fashionsystem.fashion_system.service.LoyaltyExpiryService expiry;

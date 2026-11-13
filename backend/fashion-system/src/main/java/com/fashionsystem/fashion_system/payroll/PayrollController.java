@@ -45,6 +45,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Tính lương cho HR. Quyền chức năng ở đây; phạm vi cửa hàng, hồ sơ bảo mật, không tự sửa lương của mình và trạng thái
@@ -53,15 +54,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/admin/payroll")
 @PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser)"
-        + " and hasAnyAuthority('PAYROLL_VIEW', 'SALARY_VIEW', 'SALARY_MANAGE', 'PAYROLL_ADMIN')")
+        + " and hasAnyAuthority('" + Permissions.PAYROLL_VIEW + "', '" + Permissions.SALARY_VIEW + "', '" + Permissions.SALARY_MANAGE + "', '" + Permissions.PAYROLL_ADMIN + "')")
 public class PayrollController {
-    private static final String VIEW = "hasAnyAuthority('PAYROLL_VIEW', 'PAYROLL_ADMIN')";
-    private static final String MANAGE = "hasAnyAuthority('PAYROLL_MANAGE', 'PAYROLL_ADMIN')";
-    private static final String APPROVE = "hasAnyAuthority('PAYROLL_APPROVE', 'PAYROLL_ADMIN')";
-    private static final String EXPORT = "hasAnyAuthority('PAYROLL_EXPORT', 'PAYROLL_ADMIN')";
-    private static final String SALARY_VIEW = "hasAnyAuthority('SALARY_VIEW', 'SALARY_MANAGE', 'PAYROLL_ADMIN')";
-    private static final String SALARY_MANAGE = "hasAnyAuthority('SALARY_MANAGE', 'PAYROLL_ADMIN')";
-    private static final String ADMIN = "hasAuthority('PAYROLL_ADMIN')";
+    private static final String VIEW = "hasAnyAuthority('" + Permissions.PAYROLL_VIEW + "', '" + Permissions.PAYROLL_ADMIN + "')";
+    private static final String MANAGE = "hasAnyAuthority('" + Permissions.PAYROLL_MANAGE + "', '" + Permissions.PAYROLL_ADMIN + "')";
+    private static final String APPROVE = "hasAnyAuthority('" + Permissions.PAYROLL_APPROVE + "', '" + Permissions.PAYROLL_ADMIN + "')";
+    private static final String EXPORT = "hasAnyAuthority('" + Permissions.PAYROLL_EXPORT + "', '" + Permissions.PAYROLL_ADMIN + "')";
+    private static final String SALARY_VIEW = "hasAnyAuthority('" + Permissions.SALARY_VIEW + "', '" + Permissions.SALARY_MANAGE + "', '" + Permissions.PAYROLL_ADMIN + "')";
+    private static final String SALARY_MANAGE = "hasAnyAuthority('" + Permissions.SALARY_MANAGE + "', '" + Permissions.PAYROLL_ADMIN + "')";
+    private static final String ADMIN = "hasAuthority('" + Permissions.PAYROLL_ADMIN + "')";
     private static final MediaType XLSX = MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
     private final PayrollAccess access;
@@ -210,7 +211,7 @@ public class PayrollController {
     }
 
     @PostMapping("/periods/{id}/pay")
-    @PreAuthorize("hasAnyAuthority('PAYROLL_PAY', 'PAYROLL_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('" + Permissions.PAYROLL_PAY + "', '" + Permissions.PAYROLL_ADMIN + "')")
     public PaymentResult pay(@PathVariable UUID id, @Valid @RequestBody(required = false) PaymentRequest request) {
         return periods.pay(access.current(), id, request);
     }

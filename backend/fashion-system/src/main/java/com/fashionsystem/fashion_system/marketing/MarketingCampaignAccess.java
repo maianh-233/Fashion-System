@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Toàn bộ luật ai xem / quản lý / duyệt được chiến dịch. Quyền hiệu lực = mã quyền (RBAC) và phạm vi nhân viên:
@@ -23,10 +24,10 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 class MarketingCampaignAccess {
-    static final String VIEW = "MARKETING_CAMPAIGN_VIEW";
-    static final String MANAGE = "MARKETING_CAMPAIGN_MANAGE";
-    static final String APPROVE = "MARKETING_CAMPAIGN_APPROVE";
-    static final String PROMOTION_VIEW = "PROMOTION_VIEW";
+    static final String VIEW = Permissions.MARKETING_CAMPAIGN_VIEW;
+    static final String MANAGE = Permissions.MARKETING_CAMPAIGN_MANAGE;
+    static final String APPROVE = Permissions.MARKETING_CAMPAIGN_APPROVE;
+    static final String PROMOTION_VIEW = Permissions.PROMOTION_VIEW;
 
     private final NamedParameterJdbcTemplate jdbc;
     private final StoreAccessService storeAccess;

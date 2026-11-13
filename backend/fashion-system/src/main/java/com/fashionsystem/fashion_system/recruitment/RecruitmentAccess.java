@@ -14,6 +14,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Phân quyền dữ liệu tuyển dụng (kiểm tra ở backend, frontend chỉ ẩn / hiện). Hai lớp:
@@ -75,11 +76,11 @@ public class RecruitmentAccess {
         if (auth == null || !(auth.getPrincipal() instanceof AuthenticatedUser user))
             throw BusinessException.unauthorized("Chưa đăng nhập");
         Set<String> codes = auth.getAuthorities().stream().map(GrantedAuthority::getAuthority).collect(Collectors.toSet());
-        if (!codes.contains("RECRUITMENT_VIEW") && !codes.contains("RECRUITMENT_ADMIN"))
+        if (!codes.contains(Permissions.RECRUITMENT_VIEW) && !codes.contains(Permissions.RECRUITMENT_ADMIN))
             throw BusinessException.forbidden("Bạn không có quyền truy cập module tuyển dụng");
         UserScope scope = scopes.resolve(user.userId());
-        return new Actor(user.userId(), codes.contains("RECRUITMENT_ADMIN"), codes.contains("RECRUITMENT_MANAGE"),
-                codes.contains("RECRUITMENT_EVALUATE"), codes.contains("RECRUITMENT_APPROVE"),
+        return new Actor(user.userId(), codes.contains(Permissions.RECRUITMENT_ADMIN), codes.contains(Permissions.RECRUITMENT_MANAGE),
+                codes.contains(Permissions.RECRUITMENT_EVALUATE), codes.contains(Permissions.RECRUITMENT_APPROVE),
                 scope.isGlobal() ? null : scope.storeId(), scope.isGlobal() ? null : scope.storeName());
     }
 

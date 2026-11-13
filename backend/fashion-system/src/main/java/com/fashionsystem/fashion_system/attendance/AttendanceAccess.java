@@ -13,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Phân quyền dữ liệu chấm công (kiểm tra ở backend). Phạm vi lấy từ phân công cửa hàng ({@link UserScopeService}):
@@ -62,13 +63,13 @@ public class AttendanceAccess {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UUID userId = currentUserId();
         Set<String> codes = auth.getAuthorities().stream().map(GrantedAuthority::getAuthority).collect(Collectors.toSet());
-        boolean admin = codes.contains("ATTENDANCE_ADMIN");
-        boolean view = codes.contains("ATTENDANCE_VIEW") || codes.contains("LEAVE_VIEW") || codes.contains("SHIFT_VIEW")
-                || codes.contains("SHIFT_MANAGE");
+        boolean admin = codes.contains(Permissions.ATTENDANCE_ADMIN);
+        boolean view = codes.contains(Permissions.ATTENDANCE_VIEW) || codes.contains(Permissions.LEAVE_VIEW) || codes.contains(Permissions.SHIFT_VIEW)
+                || codes.contains(Permissions.SHIFT_MANAGE);
         if (!view && !admin) throw BusinessException.forbidden("Bạn không có quyền truy cập dữ liệu chấm công");
         UserScope scope = scopes.resolve(userId);
         return new Actor(userId, scope.isGlobal() ? null : scope.storeId(), scope.isGlobal() ? null : scope.storeName(),
-                view, codes.contains("ATTENDANCE_MANAGE"), codes.contains("LEAVE_APPROVE"), codes.contains("ATTENDANCE_EXPORT"),
+                view, codes.contains(Permissions.ATTENDANCE_MANAGE), codes.contains(Permissions.LEAVE_APPROVE), codes.contains(Permissions.ATTENDANCE_EXPORT),
                 admin);
     }
 

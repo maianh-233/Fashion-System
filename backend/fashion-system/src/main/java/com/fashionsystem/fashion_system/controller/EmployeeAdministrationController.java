@@ -36,6 +36,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API quản trị nhân viên; phạm vi cửa hàng luôn được suy ra từ principal. */
 @RestController
@@ -45,7 +46,7 @@ public class EmployeeAdministrationController {
     private final EmployeeAdministrationService service;
 
     @GetMapping("/{id}/hierarchy-impact")
-    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_UPDATE + "')")
     public HierarchyImpactResponse getHierarchyImpact(
             Authentication authentication, @PathVariable UUID id,
             @RequestParam UUID departmentId, @RequestParam UUID positionId) {
@@ -53,7 +54,7 @@ public class EmployeeAdministrationController {
     }
 
     @GetMapping("/{id}/eligible-subordinates")
-    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_UPDATE + "')")
     public List<EligibleSubordinateResponse> getEligibleSubordinates(
             Authentication authentication, @PathVariable UUID id) {
         return service.getEligibleSubordinates(userId(authentication), id);
@@ -65,13 +66,13 @@ public class EmployeeAdministrationController {
     }
 
     @GetMapping("/available-stores")
-    @PreAuthorize("hasAuthority('USER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_VIEW + "')")
     public List<StoreDto> getAvailableStores(Authentication authentication) {
         return service.getAvailableStores(userId(authentication));
     }
 
     @GetMapping
-    @PreAuthorize("hasAuthority('USER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_VIEW + "')")
     public Page<EmployeeResponse> getList(Authentication authentication,
             @RequestParam(required = false) UUID storeId,
             @RequestParam(required = false) String keyword,
@@ -83,39 +84,39 @@ public class EmployeeAdministrationController {
     }
 
     @GetMapping("/summary")
-    @PreAuthorize("hasAuthority('USER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_VIEW + "')")
     public EmployeeSummaryResponse getSummary(Authentication authentication,
             @RequestParam(required = false) UUID storeId) {
         return service.getSummary(userId(authentication), storeId);
     }
 
     @GetMapping("/scope")
-    @PreAuthorize("hasAuthority('USER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_VIEW + "')")
     public EmployeeScopeResponse getScope(Authentication authentication) {
         return service.getScope(userId(authentication));
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('USER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_VIEW + "')")
     public EmployeeResponse getById(Authentication authentication, @PathVariable UUID id) {
         return service.getById(userId(authentication), id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('USER_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_CREATE + "')")
     public CreateEmployeeResponse create(Authentication authentication, @Valid @RequestBody CreateEmployeeRequest request) {
         return service.create(userId(authentication), request);
     }
 
     @GetMapping("/{id}/subordinates")
-    @PreAuthorize("hasAuthority('USER_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_VIEW + "')")
     public List<EmployeeResponse> getSubordinates(Authentication authentication, @PathVariable UUID id) {
         return service.getSubordinates(userId(authentication), id);
     }
 
     @PostMapping("/{id}/subordinates")
-    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_UPDATE + "')")
     public EmployeeResponse assignSubordinate(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody SubordinateAssignmentRequest request) {
         return service.assignSubordinate(userId(authentication), id, request.email());
@@ -123,35 +124,35 @@ public class EmployeeAdministrationController {
 
     @DeleteMapping("/{id}/subordinates/{subordinateId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_UPDATE + "')")
     public void removeSubordinate(Authentication authentication, @PathVariable UUID id,
             @PathVariable UUID subordinateId) {
         service.removeSubordinate(userId(authentication), id, subordinateId);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_UPDATE + "')")
     public EmployeeResponse update(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody UpdateEmployeeRequest request) {
         return service.update(userId(authentication), id, request);
     }
 
     @PatchMapping("/{id}/lock")
-    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_UPDATE + "')")
     public EmployeeResponse setLocked(Authentication authentication, @PathVariable UUID id,
             @RequestParam boolean locked) {
         return service.setLocked(userId(authentication), id, locked);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_UPDATE + "')")
     public EmployeeResponse restore(Authentication authentication, @PathVariable UUID id) {
         return service.restore(userId(authentication), id);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('USER_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.USER_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID id) {
         service.delete(userId(authentication), id);
     }

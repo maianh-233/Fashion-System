@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Nested Product Variant API; Store employees are read-only regardless of RBAC mutation grants. */
 @RestController
@@ -38,19 +39,19 @@ public class ProductVariantController {
     /** Creates a Variant under the global Product. */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_CREATE + "')")
     public ProductVariantDto create(Authentication authentication, @PathVariable UUID productId,
             @Valid @RequestBody ProductVariantDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_VARIANT_CREATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_VARIANT_CREATE);
         return variantService.create(productId, request);
     }
 
     /** Returns one Variant belonging to the supplied Product. */
     @GetMapping("/{variantId}")
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_VIEW + "')")
     public ProductVariantDto getById(Authentication authentication, @PathVariable UUID productId,
             @PathVariable UUID variantId) {
-        productAuthorizationService.requireRead(userId(authentication), "PRODUCT_VARIANT_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.PRODUCT_VARIANT_VIEW);
         ProductVariantDto variant = variantService.getById(productId, variantId);
         productAuthorizationService.requireActiveForStore(userId(authentication), Boolean.TRUE.equals(variant.getActive()));
         return variant;
@@ -58,7 +59,7 @@ public class ProductVariantController {
 
     /** Searches Variants inside one Product with database pagination. */
     @GetMapping
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_VIEW + "')")
     public Page<ProductVariantDto> getList(
             Authentication authentication,
             @PathVariable UUID productId,
@@ -69,7 +70,7 @@ public class ProductVariantController {
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
             @PageableDefault(size = 20, sort = "sku") Pageable pageable) {
-        productAuthorizationService.requireRead(userId(authentication), "PRODUCT_VARIANT_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.PRODUCT_VARIANT_VIEW);
         return variantService.getList(
                 productId, keyword, color, variantSize,
                 productAuthorizationService.visibleActive(userId(authentication), active), minPrice, maxPrice, pageable);
@@ -77,38 +78,38 @@ public class ProductVariantController {
 
     /** Updates SKU, barcode, pricing, and shared Variant metadata. */
     @PutMapping("/{variantId}")
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_UPDATE + "')")
     public ProductVariantDto update(Authentication authentication, @PathVariable UUID productId,
             @PathVariable UUID variantId, @Valid @RequestBody ProductVariantDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_VARIANT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_VARIANT_UPDATE);
         return variantService.update(productId, variantId, request);
     }
 
     /** Deletes an unused Variant. */
     @DeleteMapping("/{variantId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID productId,
             @PathVariable UUID variantId) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_VARIANT_DELETE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_VARIANT_DELETE);
         variantService.delete(productId, variantId);
     }
 
     /** Activates a Variant; this remains a Global Product mutation. */
     @PatchMapping("/{variantId}/activate")
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_UPDATE + "')")
     public ProductVariantDto activate(Authentication authentication, @PathVariable UUID productId,
             @PathVariable UUID variantId) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_VARIANT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_VARIANT_UPDATE);
         return variantService.activate(productId, variantId);
     }
 
     /** Deactivates a Variant; this remains a Global Product mutation. */
     @PatchMapping("/{variantId}/deactivate")
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_UPDATE + "')")
     public ProductVariantDto deactivate(Authentication authentication, @PathVariable UUID productId,
             @PathVariable UUID variantId) {
-        productAuthorizationService.requireMutation(userId(authentication), "PRODUCT_VARIANT_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.PRODUCT_VARIANT_UPDATE);
         return variantService.deactivate(productId, variantId);
     }
 

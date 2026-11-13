@@ -15,12 +15,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** "Báo khi có hàng" của khách đã đăng nhập, theo biến thể (màu + size). */
 @RestController
 @RequestMapping("/api/customers/me/stock-alerts")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('CUSTOMER')")
+@PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
 public class CustomerStockAlertController {
     private final StockAlertService alerts;
 

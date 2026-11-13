@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Nhân viên cửa hàng duyệt, nhận hàng và hoàn tất yêu cầu đổi / trả; phạm vi theo cửa hàng của nhân viên. */
 @RestController
@@ -36,7 +37,7 @@ public class AdminReturnController {
     private final StoreAccessService storeAccess;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('RETURN_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_VIEW + "')")
     public Page<ReturnDtos.ReturnRequestView> list(@AuthenticationPrincipal AuthenticatedUser user,
                                                    @RequestParam(required = false) UUID storeId,
                                                    @RequestParam(required = false) String status,
@@ -47,7 +48,7 @@ public class AdminReturnController {
 
     /** Tỷ lệ đổi / trả theo sản phẩm và size; bỏ trống cửa hàng (nhân viên Global) là toàn chuỗi, mặc định 90 ngày. */
     @GetMapping("/size-report")
-    @PreAuthorize("hasAuthority('RETURN_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_VIEW + "')")
     public ReturnSizeReportDtos.Report sizeReport(@AuthenticationPrincipal AuthenticatedUser user,
                                                   @RequestParam(required = false) UUID storeId,
                                                   @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
@@ -57,39 +58,39 @@ public class AdminReturnController {
 
     /** Cửa hàng được chọn trong báo cáo: Global thấy mọi cửa hàng, nhân viên cửa hàng chỉ thấy cửa hàng mình. */
     @GetMapping("/stores")
-    @PreAuthorize("hasAuthority('RETURN_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_VIEW + "')")
     public List<StoreAccessService.StoreOption> stores(@AuthenticationPrincipal AuthenticatedUser user) {
-        return storeAccess.accessibleStores(user.userId(), List.of("RETURN_VIEW"), "Bạn không có quyền xem đổi trả");
+        return storeAccess.accessibleStores(user.userId(), List.of(Permissions.RETURN_VIEW), "Bạn không có quyền xem đổi trả");
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('RETURN_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_VIEW + "')")
     public ReturnDtos.ReturnRequestView detail(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id) {
         return returns.detail(user.userId(), id);
     }
 
     @PostMapping("/{id}/approve")
-    @PreAuthorize("hasAuthority('RETURN_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_MANAGE + "')")
     public ReturnDtos.ReturnRequestView approve(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id) {
         return returns.approve(user.userId(), id);
     }
 
     @PostMapping("/{id}/reject")
-    @PreAuthorize("hasAuthority('RETURN_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_MANAGE + "')")
     public ReturnDtos.ReturnRequestView reject(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id,
                                                @Valid @RequestBody ReturnDtos.RejectRequest request) {
         return returns.reject(user.userId(), id, request.reason());
     }
 
     @PostMapping("/{id}/complete")
-    @PreAuthorize("hasAuthority('RETURN_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_MANAGE + "')")
     public ReturnDtos.ReturnRequestView complete(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id,
                                                  @Valid @RequestBody ReturnDtos.CompleteRequest request) {
         return returns.complete(user.userId(), id, request);
     }
 
     @PostMapping("/{id}/confirm-refund")
-    @PreAuthorize("hasAuthority('RETURN_MANAGE')")
+    @PreAuthorize("hasAuthority('" + Permissions.RETURN_MANAGE + "')")
     public ReturnDtos.ReturnRequestView confirmRefund(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable UUID id,
                                                       @Valid @RequestBody ReturnDtos.ConfirmRefundRequest request) {
         return returns.confirmRefund(user.userId(), id, request.transactionCode());

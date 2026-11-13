@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Store-scoped Inventory balances, ledger, adjustments, and statistics API. */
 @RestController
@@ -34,7 +35,7 @@ public class InventoryController {
 
     /** Lists balances using a server-resolved Store filter and database pagination. */
     @GetMapping("/balances")
-    @PreAuthorize("hasAuthority('INVENTORY_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.INVENTORY_VIEW + "')")
     public Page<InventoryBalanceDto> getBalances(Authentication authentication,
             @RequestParam(required = false) UUID storeId,
             @RequestParam(required = false) UUID variantId,
@@ -49,7 +50,7 @@ public class InventoryController {
 
     /** Returns one balance only after checking its Store against the principal. */
     @GetMapping("/balances/{storeId}/{variantId}")
-    @PreAuthorize("hasAnyAuthority('INVENTORY_VIEW','EXPORT_RECEIPT_VIEW','EXPORT_RECEIPT_CREATE','EXPORT_RECEIPT_UPDATE')")
+    @PreAuthorize("hasAnyAuthority('" + Permissions.INVENTORY_VIEW + "','" + Permissions.EXPORT_RECEIPT_VIEW + "','" + Permissions.EXPORT_RECEIPT_CREATE + "','" + Permissions.EXPORT_RECEIPT_UPDATE + "')")
     public InventoryBalanceDto getBalance(Authentication authentication,
             @PathVariable UUID storeId, @PathVariable UUID variantId) {
         return inventoryService.getBalance(userId(authentication), storeId, variantId);
@@ -57,7 +58,7 @@ public class InventoryController {
 
     /** Lists the append-only stock ledger within the effective Store scope. */
     @GetMapping("/transactions")
-    @PreAuthorize("hasAuthority('INVENTORY_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.INVENTORY_VIEW + "')")
     public Page<InventoryTransactionDto> getTransactions(Authentication authentication,
             @RequestParam(required = false) UUID storeId,
             @RequestParam(required = false) UUID variantId,
@@ -72,7 +73,7 @@ public class InventoryController {
     /** Applies a validated stock delta; actor and resulting balance are never client-owned. */
     @PostMapping("/adjustments")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('INVENTORY_ADJUST')")
+    @PreAuthorize("hasAuthority('" + Permissions.INVENTORY_ADJUST + "')")
     public InventoryBalanceDto adjust(Authentication authentication,
             @Valid @RequestBody InventoryAdjustmentRequest request) {
         return inventoryService.adjust(userId(authentication), request.storeId(),
@@ -81,7 +82,7 @@ public class InventoryController {
 
     /** Returns Store-scoped or chain-wide database aggregates according to identity and RBAC. */
     @GetMapping("/statistics")
-    @PreAuthorize("hasAuthority('INVENTORY_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.INVENTORY_VIEW + "')")
     public InventoryStatisticsDto getStatistics(Authentication authentication,
             @RequestParam(required = false) UUID storeId,
             @RequestParam(defaultValue = "5") int lowStockThreshold) {

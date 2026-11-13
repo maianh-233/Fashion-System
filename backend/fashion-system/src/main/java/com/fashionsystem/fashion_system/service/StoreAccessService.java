@@ -7,6 +7,7 @@ import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Intersection of trusted employee assignment and the effective scope of each RBAC action. */
 @Service
@@ -51,7 +52,7 @@ public class StoreAccessService {
     }
 
     public List<StoreOption> accessibleStores(UUID actor) {
-        return accessibleStores(actor, List.of("INVENTORY_VIEW", "IMPORT_RECEIPT_VIEW", "EXPORT_RECEIPT_VIEW"),
+        return accessibleStores(actor, List.of(Permissions.INVENTORY_VIEW, Permissions.IMPORT_RECEIPT_VIEW, Permissions.EXPORT_RECEIPT_VIEW),
                 "Bạn không có quyền xem kho");
     }
 

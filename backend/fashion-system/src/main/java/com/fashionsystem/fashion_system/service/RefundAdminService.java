@@ -33,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.util.StringUtils;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Kế toán xử lý các khoản hoàn tiền phát sinh từ thanh toán online: tiền về sau khi đơn đã hủy, khách trả trùng, hủy đơn sau
@@ -43,7 +44,7 @@ import org.springframework.util.StringUtils;
 @com.fashionsystem.fashion_system.audit.BusinessAudit("REFUND")
 @Transactional(readOnly = true)
 public class RefundAdminService {
-    static final String MANAGE = "REFUND_MANAGE";
+    static final String MANAGE = Permissions.REFUND_MANAGE;
     private static final Set<String> STATUSES = Set.of("PENDING", "COMPLETED", "REJECTED");
     private static final String FROM = """
              from refunds f

@@ -41,6 +41,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Điều chuyển tồn tại quầy giữa cửa hàng: cửa hàng nhận tạo yêu cầu → cửa hàng gửi duyệt và xuất (trừ tồn, hàng
@@ -52,8 +53,8 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class StockTransferService {
-    static final String VIEW = "TRANSFER_VIEW";
-    static final String MANAGE = "TRANSFER_MANAGE";
+    static final String VIEW = Permissions.TRANSFER_VIEW;
+    static final String MANAGE = Permissions.TRANSFER_MANAGE;
     private static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final DateTimeFormatter CODE_DATE = DateTimeFormatter.ofPattern("yyMMdd");
 

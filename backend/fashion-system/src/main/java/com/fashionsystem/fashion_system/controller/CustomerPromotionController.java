@@ -20,12 +20,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** Khách hàng xem khuyến mãi đổi điểm, đổi điểm lấy khuyến mãi và xem các khuyến mãi đã đổi. */
 @RestController
 @RequestMapping("/api/customers/me/promotions")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('CUSTOMER')")
+@PreAuthorize("hasRole('" + Roles.CUSTOMER + "')")
 public class CustomerPromotionController {
     private final PromotionRedemptionService redemptionService;
 

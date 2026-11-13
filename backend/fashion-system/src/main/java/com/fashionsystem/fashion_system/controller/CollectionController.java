@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.MediaType;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API quản lý bộ sưu tập. */
 @RestController
@@ -44,9 +45,9 @@ public class CollectionController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('COLLECTION_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_CREATE + "')")
     public CollectionDto create(Authentication authentication, @Valid @RequestBody CollectionDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "COLLECTION_CREATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.COLLECTION_CREATE);
         return collectionService.create(request);
     }
 
@@ -54,9 +55,9 @@ public class CollectionController {
      * Lấy chi tiết bộ sưu tập theo ID.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('COLLECTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_VIEW + "')")
     public CollectionDto getById(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "COLLECTION_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.COLLECTION_VIEW);
         CollectionDto collection = collectionService.getById(id);
         productAuthorizationService.requireActiveForStore(userId(authentication), "ACTIVE".equalsIgnoreCase(collection.getStatus()));
         return collection;
@@ -66,7 +67,7 @@ public class CollectionController {
      * Lấy danh sách bộ sưu tập với tìm kiếm, lọc, sắp xếp và phân trang.
      */
     @GetMapping
-    @PreAuthorize("hasAuthority('COLLECTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_VIEW + "')")
     public Page<CollectionDto> getList(
             Authentication authentication,
             @RequestParam(required = false) String keyword,
@@ -75,7 +76,7 @@ public class CollectionController {
             @RequestParam(required = false) Integer year,
             @RequestParam(required = false) String status,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) {
-        productAuthorizationService.requireRead(userId(authentication), "COLLECTION_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.COLLECTION_VIEW);
         return collectionService.getList(keyword, brandId, season, year,
                 productAuthorizationService.visibleStatus(userId(authentication), status), pageable);
     }
@@ -84,10 +85,10 @@ public class CollectionController {
      * Cập nhật bộ sưu tập theo ID.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('COLLECTION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_UPDATE + "')")
     public CollectionDto update(Authentication authentication, @PathVariable UUID id,
             @Valid @RequestBody CollectionDto request) {
-        productAuthorizationService.requireMutation(userId(authentication), "COLLECTION_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.COLLECTION_UPDATE);
         return collectionService.update(id, request);
     }
 
@@ -96,31 +97,31 @@ public class CollectionController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('COLLECTION_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_DELETE + "')")
     public void delete(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "COLLECTION_DELETE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.COLLECTION_DELETE);
         collectionService.delete(id);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('COLLECTION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_UPDATE + "')")
     public CollectionDto restore(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireMutation(userId(authentication), "COLLECTION_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.COLLECTION_UPDATE);
         return collectionService.restore(id);
     }
 
     @GetMapping("/{id}/impact")
-    @PreAuthorize("hasAuthority('COLLECTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_VIEW + "')")
     public java.util.Map<String, Long> impact(Authentication authentication, @PathVariable UUID id) {
-        productAuthorizationService.requireRead(userId(authentication), "COLLECTION_VIEW");
+        productAuthorizationService.requireRead(userId(authentication), Permissions.COLLECTION_VIEW);
         return java.util.Map.of("products", collectionService.affectedProducts(id));
     }
 
     @PostMapping(path = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasAuthority('COLLECTION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.COLLECTION_UPDATE + "')")
     public CollectionDto uploadImage(Authentication authentication, @PathVariable UUID id,
             @RequestPart("file") MultipartFile file) {
-        productAuthorizationService.requireMutation(userId(authentication), "COLLECTION_UPDATE");
+        productAuthorizationService.requireMutation(userId(authentication), Permissions.COLLECTION_UPDATE);
         return mediaService.uploadCollectionImage(id, file);
     }
 

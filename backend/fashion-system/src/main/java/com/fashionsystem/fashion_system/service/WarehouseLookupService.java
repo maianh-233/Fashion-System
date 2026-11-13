@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Minimal catalog projections for warehouse operators; never grants catalog editing privileges. */
 @Service
@@ -24,7 +25,7 @@ public class WarehouseLookupService {
     private final SupplierRepository suppliers;
     private final CategoryRepository categories;
     private final CatalogReadCacheService cacheReads;
-    private static final List<String> LOOKUP_PERMISSIONS = List.of("INVENTORY_VIEW", "IMPORT_RECEIPT_VIEW", "IMPORT_RECEIPT_CREATE", "IMPORT_RECEIPT_UPDATE", "EXPORT_RECEIPT_VIEW", "EXPORT_RECEIPT_CREATE", "EXPORT_RECEIPT_UPDATE");
+    private static final List<String> LOOKUP_PERMISSIONS = List.of(Permissions.INVENTORY_VIEW, Permissions.IMPORT_RECEIPT_VIEW, Permissions.IMPORT_RECEIPT_CREATE, Permissions.IMPORT_RECEIPT_UPDATE, Permissions.EXPORT_RECEIPT_VIEW, Permissions.EXPORT_RECEIPT_CREATE, Permissions.EXPORT_RECEIPT_UPDATE);
 
     public Page<ProductOption> products(UUID actor, UUID store, String keyword, Pageable page) {
         UUID resolvedStore = access.requireAny(actor,store,LOOKUP_PERMISSIONS);
@@ -52,7 +53,7 @@ public class WarehouseLookupService {
                 .toPage();
     }
     public List<CategoryOption> categories(UUID actor, UUID store) {
-        UUID resolvedStore = access.require(actor,store,"INVENTORY_VIEW");
+        UUID resolvedStore = access.require(actor,store,Permissions.INVENTORY_VIEW);
         return cacheReads.warehouseCategories(CacheKeys.of(resolvedStore),
                 () -> categories.search("",null,true,Pageable.unpaged()).stream()
                         .map(c -> new CategoryOption(c.getId(),c.getName())).toList());

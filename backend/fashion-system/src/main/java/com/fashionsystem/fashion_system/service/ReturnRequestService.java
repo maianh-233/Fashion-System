@@ -56,6 +56,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Đổi / trả hàng. Khách gửi yêu cầu cho đơn đã hoàn thành trong {@value ReturnDtos#WINDOW_DAYS} ngày; cửa hàng
@@ -68,8 +69,8 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ReturnRequestService {
-    static final String VIEW = "RETURN_VIEW";
-    static final String MANAGE = "RETURN_MANAGE";
+    static final String VIEW = Permissions.RETURN_VIEW;
+    static final String MANAGE = Permissions.RETURN_MANAGE;
     private static final Set<String> COUNTER_REFUND_METHODS = Set.of("CASH", "COD");
     private static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final DateTimeFormatter CODE_DATE = DateTimeFormatter.ofPattern("yyMMdd");

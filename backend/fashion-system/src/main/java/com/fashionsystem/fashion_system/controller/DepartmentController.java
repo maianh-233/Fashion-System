@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** API quản lý phòng ban. */
 @RestController
@@ -36,7 +37,7 @@ public class DepartmentController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('DEPARTMENT_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.DEPARTMENT_CREATE + "')")
     public DepartmentDto create(@Valid @RequestBody DepartmentDto request) {
         return departmentService.create(request);
     }
@@ -45,7 +46,7 @@ public class DepartmentController {
      * Lấy chi tiết phòng ban theo ID.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('DEPARTMENT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.DEPARTMENT_VIEW + "')")
     public DepartmentDto getById(@PathVariable UUID id) {
         DepartmentDto detail = departmentService.getById(id);
         detail.setPositions(positionService.getByDepartment(id));
@@ -56,7 +57,7 @@ public class DepartmentController {
      * Lấy danh sách phòng ban với tìm kiếm, lọc, sắp xếp và phân trang.
      */
     @GetMapping
-    @PreAuthorize("hasAuthority('DEPARTMENT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.DEPARTMENT_VIEW + "')")
     public Page<DepartmentDto> getList(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Boolean active,
@@ -68,7 +69,7 @@ public class DepartmentController {
      * Cập nhật phòng ban theo ID.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('DEPARTMENT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.DEPARTMENT_UPDATE + "')")
     public DepartmentDto update(@PathVariable UUID id, @Valid @RequestBody DepartmentDto request) {
         return departmentService.update(id, request);
     }
@@ -78,13 +79,13 @@ public class DepartmentController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('DEPARTMENT_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.DEPARTMENT_DELETE + "')")
     public void delete(@PathVariable UUID id) {
         departmentService.delete(id);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('DEPARTMENT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.DEPARTMENT_UPDATE + "')")
     public DepartmentDto restore(@PathVariable UUID id) {
         return departmentService.restore(id);
     }

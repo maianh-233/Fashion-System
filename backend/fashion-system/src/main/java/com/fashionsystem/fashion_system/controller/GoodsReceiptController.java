@@ -19,6 +19,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Store-scoped import receipt API. Actor and effective Store always come from the backend. */
 @RestController
@@ -30,13 +31,13 @@ public class GoodsReceiptController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_CREATE + "')")
     public GoodsReceiptDto create(Authentication auth, @Valid @RequestBody GoodsReceiptRequest request) {
         return service.create(userId(auth), request);
     }
 
     @GetMapping
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_VIEW + "')")
     public Page<GoodsReceiptDto> list(Authentication auth,
             @RequestParam(required = false) String keyword,
             @RequestParam UUID storeId,
@@ -49,13 +50,13 @@ public class GoodsReceiptController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_VIEW + "')")
     public GoodsReceiptDto detail(Authentication auth, @PathVariable UUID id) {
         return service.getById(userId(auth), id);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_UPDATE + "')")
     public GoodsReceiptDto update(Authentication auth, @PathVariable UUID id,
             @Valid @RequestBody GoodsReceiptRequest request) {
         return service.update(userId(auth), id, request);
@@ -63,27 +64,27 @@ public class GoodsReceiptController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_CANCEL')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_CANCEL + "')")
     public void delete(Authentication auth, @PathVariable UUID id) {
         service.delete(userId(auth), id);
     }
 
     @GetMapping("/{id}/items")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_VIEW + "')")
     public List<GoodsReceiptItemDto> items(Authentication auth, @PathVariable UUID id) {
         return service.getItems(userId(auth), id);
     }
 
     @PostMapping("/{id}/items")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_UPDATE + "')")
     public GoodsReceiptItemDto addItem(Authentication auth, @PathVariable UUID id,
             @Valid @RequestBody GoodsReceiptItemRequest request) {
         return service.addItem(userId(auth), id, request);
     }
 
     @PutMapping("/{id}/items/{itemId}")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_UPDATE + "')")
     public GoodsReceiptItemDto updateItem(Authentication auth, @PathVariable UUID id,
             @PathVariable UUID itemId, @Valid @RequestBody GoodsReceiptItemRequest request) {
         return service.updateItem(userId(auth), id, itemId, request);
@@ -91,31 +92,31 @@ public class GoodsReceiptController {
 
     @DeleteMapping("/{id}/items/{itemId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_UPDATE + "')")
     public void deleteItem(Authentication auth, @PathVariable UUID id, @PathVariable UUID itemId) {
         service.removeItem(userId(auth), id, itemId);
     }
 
     @PostMapping("/{id}/approve")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_CONFIRM')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_CONFIRM + "')")
     public GoodsReceiptDto approve(Authentication auth, @PathVariable UUID id) {
         return service.approve(userId(auth), id);
     }
 
     @PostMapping("/{id}/submit")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_UPDATE + "')")
     public GoodsReceiptDto submit(Authentication auth, @PathVariable UUID id) {
         return service.submit(userId(auth), id);
     }
 
     @PostMapping("/{id}/confirm")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_CONFIRM')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_CONFIRM + "')")
     public GoodsReceiptDto confirm(Authentication auth, @PathVariable UUID id) {
         return service.confirm(userId(auth), id);
     }
 
     @PostMapping("/{id}/complete")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_COMPLETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_COMPLETE + "')")
     public GoodsReceiptDto complete(Authentication auth, @PathVariable UUID id,
                                     @RequestBody(required = false) CompleteRequest request) {
         return service.complete(userId(auth), id, request == null ? null : request.received());
@@ -128,7 +129,7 @@ public class GoodsReceiptController {
     public record CancelRequest(@jakarta.validation.constraints.Size(max = 500) String reason) {}
 
     @PostMapping("/{id}/cancel")
-    @PreAuthorize("hasAuthority('IMPORT_RECEIPT_CANCEL')")
+    @PreAuthorize("hasAuthority('" + Permissions.IMPORT_RECEIPT_CANCEL + "')")
     public GoodsReceiptDto cancel(Authentication auth, @PathVariable UUID id,
                                   @jakarta.validation.Valid @RequestBody(required = false) CancelRequest request) {
         return service.cancel(userId(auth), id, request == null ? null : request.reason());

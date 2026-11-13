@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Paginated variant catalog across Products, optionally restricted to one Product. */
 @RestController
@@ -26,7 +27,7 @@ public class ProductVariantCatalogController {
     private final ProductAuthorizationService authorizationService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('PRODUCT_VARIANT_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PRODUCT_VARIANT_VIEW + "')")
     public Page<ProductVariantDto> list(Authentication authentication,
             @RequestParam(required = false) UUID productId,
             @RequestParam(required = false) String keyword,
@@ -35,7 +36,7 @@ public class ProductVariantCatalogController {
             @RequestParam(required = false) Boolean active,
             @PageableDefault(size = 20, sort = "productId") Pageable pageable) {
         authorizationService.requireRead(((AuthenticatedUser) authentication.getPrincipal()).userId(),
-                "PRODUCT_VARIANT_VIEW");
+                Permissions.PRODUCT_VARIANT_VIEW);
         return variantService.getAll(productId, keyword, color, variantSize,
                 authorizationService.visibleActive(((AuthenticatedUser) authentication.getPrincipal()).userId(), active), pageable);
     }

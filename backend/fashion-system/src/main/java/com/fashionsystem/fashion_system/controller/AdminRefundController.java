@@ -21,12 +21,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /** Khoản hoàn tiền từ thanh toán online; phạm vi cửa hàng kiểm tra trong service. */
 @RestController
 @RequestMapping("/api/admin/refunds")
 @RequiredArgsConstructor
-@PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser) and hasAuthority('REFUND_MANAGE')")
+@PreAuthorize("principal instanceof T(com.fashionsystem.fashion_system.security.AuthenticatedUser) and hasAuthority('" + Permissions.REFUND_MANAGE + "')")
 public class AdminRefundController {
     private final RefundAdminService refunds;
 

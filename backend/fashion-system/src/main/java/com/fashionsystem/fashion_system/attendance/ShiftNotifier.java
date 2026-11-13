@@ -16,6 +16,7 @@ import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Thông báo trong app của xếp ca: lịch được công bố / thay đổi (nhân viên), yêu cầu đổi ca (đồng nghiệp, quản lý cửa
@@ -49,8 +50,8 @@ public class ShiftNotifier {
 
     /** Người được xếp ca / duyệt đổi ca tại cửa hàng (quản lý cửa hàng; nếu không có thì HR cấp chuỗi). */
     void toStoreManagers(UUID storeId, UUID actor, String title, String message, UUID swapId) {
-        List<UUID> managers = recipients.findStoreOnlyUserIds("SHIFT_MANAGE", storeId);
-        if (managers.isEmpty()) managers = recipients.findGlobalEligibleUserIds("SHIFT_MANAGE");
+        List<UUID> managers = recipients.findStoreOnlyUserIds(Permissions.SHIFT_MANAGE, storeId);
+        if (managers.isEmpty()) managers = recipients.findGlobalEligibleUserIds(Permissions.SHIFT_MANAGE);
         send(managers, actor, title, message, "SHIFT_SWAP", swapId, SWAP_ADMIN);
     }
 

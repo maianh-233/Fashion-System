@@ -32,11 +32,13 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
+import com.fashionsystem.fashion_system.security.Roles;
 
 /** API cửa hàng chỉ dành cho ADMIN và SUPER_ADMIN. */
 @RestController
 @RequestMapping("/api/admin/stores")
-@PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
+@PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "')")
 public class StoreController {
     private final StoreService service;
     private final EmployeeAdministrationService employeeService;
@@ -56,7 +58,7 @@ public class StoreController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_VIEW')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_VIEW + "')")
     public Page<StoreDto> getList(@RequestParam(required = false) String keyword,
             @RequestParam(required = false) Boolean active,
             @PageableDefault(size = 10, sort = "name") Pageable pageable) {
@@ -64,11 +66,11 @@ public class StoreController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_VIEW')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_VIEW + "')")
     public StoreDto getById(@PathVariable UUID id) { return service.getById(id); }
 
     @GetMapping("/{id}/employees/export")
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('USER_VIEW')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.USER_VIEW + "')")
     public ResponseEntity<byte[]> exportEmployees(Authentication authentication, @PathVariable UUID id) {
         StoreDto store = service.getById(id);
         var employees = employeeService.getList(((AuthenticatedUser) authentication.getPrincipal()).userId(),
@@ -83,7 +85,7 @@ public class StoreController {
     }
 
     @GetMapping("/coordinate-availability")
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_VIEW')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_VIEW + "')")
     public Map<String, Boolean> getCoordinateAvailability(
             @RequestParam BigDecimal latitude,
             @RequestParam BigDecimal longitude,
@@ -93,27 +95,27 @@ public class StoreController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_CREATE')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_CREATE + "')")
     public StoreDto create(@Valid @RequestBody StoreDto request) { return service.create(request); }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_UPDATE')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_UPDATE + "')")
     public StoreDto update(@PathVariable UUID id, @Valid @RequestBody StoreDto request) {
         return service.update(id, request);
     }
 
     @PostMapping(path = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_UPDATE')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_UPDATE + "')")
     public StoreDto uploadImage(@PathVariable UUID id, @RequestPart("file") MultipartFile file) {
         return service.uploadImage(id, file);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_DELETE')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_DELETE + "')")
     public void delete(@PathVariable UUID id) { service.delete(id); }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') and hasAuthority('STORE_UPDATE')")
+    @PreAuthorize("hasAnyRole('" + Roles.ADMIN + "', '" + Roles.SUPER_ADMIN + "') and hasAuthority('" + Permissions.STORE_UPDATE + "')")
     public StoreDto restore(@PathVariable UUID id) { return service.restore(id); }
 }

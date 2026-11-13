@@ -32,6 +32,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.fashionsystem.fashion_system.security.Permissions;
 
 /**
  * Quản lý khuyến mãi toàn hệ thống. Nhân viên global được tạo, sửa, xóa mềm và khôi phục; nhân viên store chỉ
@@ -47,7 +48,7 @@ public class PromotionController {
     private final UserScopeService userScopeService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('PROMOTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_VIEW + "')")
     public Page<PromotionDto> getList(
             Authentication authentication,
             @RequestParam(required = false) String keyword,
@@ -57,54 +58,54 @@ public class PromotionController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         UUID actor = userId(authentication);
-        authorization.requireRead(actor, "PROMOTION_VIEW");
+        authorization.requireRead(actor, Permissions.PROMOTION_VIEW);
         return promotionService.getList(keyword, promotionType, status, isGlobal(actor), dateFrom, dateTo, pageable);
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('PROMOTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_VIEW + "')")
     public PromotionDto getById(Authentication authentication, @PathVariable UUID id) {
         UUID actor = userId(authentication);
-        authorization.requireRead(actor, "PROMOTION_VIEW");
+        authorization.requireRead(actor, Permissions.PROMOTION_VIEW);
         return visible(actor, promotionService.getById(id));
     }
 
     @GetMapping("/code/{code}")
-    @PreAuthorize("hasAuthority('PROMOTION_VIEW')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_VIEW + "')")
     public PromotionDto getByCode(Authentication authentication, @PathVariable String code) {
         UUID actor = userId(authentication);
-        authorization.requireRead(actor, "PROMOTION_VIEW");
+        authorization.requireRead(actor, Permissions.PROMOTION_VIEW);
         return visible(actor, promotionService.getByCode(code));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('PROMOTION_CREATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_CREATE + "')")
     public PromotionDto create(Authentication authentication, @Valid @RequestBody PromotionRequest request) {
-        requireMutation(authentication, "PROMOTION_CREATE");
+        requireMutation(authentication, Permissions.PROMOTION_CREATE);
         return promotionService.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('PROMOTION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_UPDATE + "')")
     public PromotionDto update(
             Authentication authentication, @PathVariable UUID id, @Valid @RequestBody PromotionRequest request) {
-        requireMutation(authentication, "PROMOTION_UPDATE");
+        requireMutation(authentication, Permissions.PROMOTION_UPDATE);
         return promotionService.update(id, request);
     }
 
     /** Xóa mềm: chuyển trạng thái về INACTIVE. */
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('PROMOTION_DELETE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_DELETE + "')")
     public PromotionDto delete(Authentication authentication, @PathVariable UUID id) {
-        requireMutation(authentication, "PROMOTION_DELETE");
+        requireMutation(authentication, Permissions.PROMOTION_DELETE);
         return promotionService.delete(id);
     }
 
     @PatchMapping("/{id}/restore")
-    @PreAuthorize("hasAuthority('PROMOTION_UPDATE')")
+    @PreAuthorize("hasAuthority('" + Permissions.PROMOTION_UPDATE + "')")
     public PromotionDto restore(Authentication authentication, @PathVariable UUID id) {
-        requireMutation(authentication, "PROMOTION_UPDATE");
+        requireMutation(authentication, Permissions.PROMOTION_UPDATE);
         return promotionService.restore(id);
     }
 
