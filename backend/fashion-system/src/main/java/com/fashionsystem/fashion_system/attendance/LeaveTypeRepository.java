@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.attendance;
 
-import com.fashionsystem.fashion_system.entity.LeaveType;
+import com.fashionsystem.fashion_system.attendance.LeaveType;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 

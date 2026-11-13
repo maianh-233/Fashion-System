@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.attendance;
 
-import com.fashionsystem.fashion_system.entity.AttendanceRecord;
+import com.fashionsystem.fashion_system.attendance.AttendanceRecord;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.UUID;

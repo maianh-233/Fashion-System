@@ -9,10 +9,10 @@ import com.fashionsystem.fashion_system.attendance.AttendanceDtos.LeaveType;
 import com.fashionsystem.fashion_system.attendance.AttendanceDtos.LeaveTypeRequest;
 import com.fashionsystem.fashion_system.attendance.AttendanceDtos.Rejection;
 import com.fashionsystem.fashion_system.audit.BusinessAudit;
-import com.fashionsystem.fashion_system.entity.LeaveRequest;
+import com.fashionsystem.fashion_system.attendance.LeaveRequest;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.LeaveRequestRepository;
-import com.fashionsystem.fashion_system.repository.LeaveTypeRepository;
+import com.fashionsystem.fashion_system.attendance.LeaveRequestRepository;
+import com.fashionsystem.fashion_system.attendance.LeaveTypeRepository;
 import com.fashionsystem.fashion_system.util.DbTimes;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
@@ -68,10 +68,10 @@ public class LeaveRequestService {
     public LeaveType saveType(Actor actor, UUID id, LeaveTypeRequest request) {
         if (!actor.globalAdmin()) throw BusinessException.forbidden("Chỉ quản trị chấm công cấp chuỗi được cấu hình loại nghỉ");
         String code = request.code().trim().toUpperCase();
-        com.fashionsystem.fashion_system.entity.LeaveType type;
+        com.fashionsystem.fashion_system.attendance.LeaveType type;
         if (id == null) {
             if (types.existsByCodeIgnoreCase(code)) throw BusinessException.conflict("Mã loại nghỉ đã tồn tại");
-            type = new com.fashionsystem.fashion_system.entity.LeaveType();
+            type = new com.fashionsystem.fashion_system.attendance.LeaveType();
             type.setCode(code);
             type.setRequiresApproval(true);
             type.setCreatedBy(actor.userId());
@@ -96,7 +96,7 @@ public class LeaveRequestService {
     @Transactional
     @BusinessAudit("ATTENDANCE")
     public Leave create(UUID userId, LeaveCreate request) {
-        com.fashionsystem.fashion_system.entity.LeaveType type = types.findById(request.leaveTypeId())
+        com.fashionsystem.fashion_system.attendance.LeaveType type = types.findById(request.leaveTypeId())
                 .filter(t -> Boolean.TRUE.equals(t.getActive()))
                 .orElseThrow(() -> BusinessException.badRequest("Loại nghỉ không tồn tại hoặc đã ngừng sử dụng"));
         LocalDate start = request.startDate();
@@ -146,7 +146,7 @@ public class LeaveRequestService {
         access.requireDecide(actor, actor.approveLeave(), leave.getUserId(), leave.getStoreId());
         locks.requireUnlocked(leave.getUserId(), leave.getStartDate(), leave.getEndDate());
         requireNoOverlap(leave.getUserId(), leave.getStartDate(), leave.getEndDate(), leave.getId());
-        com.fashionsystem.fashion_system.entity.LeaveType type = types.findById(leave.getLeaveTypeId()).orElseThrow();
+        com.fashionsystem.fashion_system.attendance.LeaveType type = types.findById(leave.getLeaveTypeId()).orElseThrow();
         requireQuota(leave.getUserId(), type, leave.getStartDate(), leave.getEndDate(), leave.getIsHalfDayStart(),
                 leave.getIsHalfDayEnd(), false, leave.getId());
         leave.setStatus("APPROVED");
@@ -205,7 +205,7 @@ public class LeaveRequestService {
     }
 
     /** Hạn mức tính theo từng năm dương lịch mà đơn đi qua. */
-    private void requireQuota(UUID userId, com.fashionsystem.fashion_system.entity.LeaveType type, LocalDate start, LocalDate end,
+    private void requireQuota(UUID userId, com.fashionsystem.fashion_system.attendance.LeaveType type, LocalDate start, LocalDate end,
                               boolean halfStart, boolean halfEnd, boolean countPending, UUID except) {
         if (type.getAnnualQuota() == null) return;
         for (int year = start.getYear(); year <= end.getYear(); year++) {

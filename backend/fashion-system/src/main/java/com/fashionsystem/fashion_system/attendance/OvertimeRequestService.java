@@ -6,9 +6,9 @@ import com.fashionsystem.fashion_system.attendance.AttendanceDtos.OvertimeApprov
 import com.fashionsystem.fashion_system.attendance.AttendanceDtos.OvertimeCreate;
 import com.fashionsystem.fashion_system.attendance.AttendanceDtos.Rejection;
 import com.fashionsystem.fashion_system.audit.BusinessAudit;
-import com.fashionsystem.fashion_system.entity.OvertimeRequest;
+import com.fashionsystem.fashion_system.attendance.OvertimeRequest;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.OvertimeRequestRepository;
+import com.fashionsystem.fashion_system.attendance.OvertimeRequestRepository;
 import com.fashionsystem.fashion_system.util.DbTimes;
 import java.math.BigDecimal;
 import java.sql.ResultSet;

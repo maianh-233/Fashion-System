@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.attendance;
 
-import com.fashionsystem.fashion_system.entity.AttendanceAuditLog;
+import com.fashionsystem.fashion_system.attendance.AttendanceAuditLog;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 

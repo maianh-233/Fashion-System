@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.entity;
+package com.fashionsystem.fashion_system.attendance;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
@@ -11,15 +11,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "employee_shifts", uniqueConstraints = {
-    @UniqueConstraint(name = "uq_employee_shifts_dates", columnNames = {"user_id", "shift_id", "start_date"})
-})
+@Table(name = "attendance_reminders")
 @Getter
 @Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class EmployeeShift {
+public class AttendanceReminder {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false)
@@ -28,21 +26,15 @@ public class EmployeeShift {
     @Column(name = "user_id", nullable = false)
     private UUID userId;
 
-    @Column(name = "shift_id", nullable = false)
-    private UUID shiftId;
+    @Column(name = "reminder_type", nullable = false, length = 30)
+    private String reminderType;
 
-    @Column(name = "start_date", nullable = false)
-    private LocalDate startDate;
+    @Column(name = "reminder_date", nullable = false)
+    private LocalDate reminderDate;
 
-    @Column(name = "end_date")
-    private LocalDate endDate;
-
-    @Column(name = "created_by")
-    private UUID createdBy;
+    @Column(name = "sent_at")
+    private LocalDateTime sentAt;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
-
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
 }
