@@ -128,7 +128,7 @@ public class RedisCacheConfig implements CachingConfigurer {
 
     private RedisCacheConfiguration baseConfiguration(Duration ttl) {
         var typeValidator = BasicPolymorphicTypeValidator.builder()
-                .allowIfSubType("com.fashionsystem.fashion_system.dto.")
+                .allowIfSubType("com.fashionsystem.fashion_system.")
                 .allowIfSubType("java.time.")
                 .allowIfSubType("java.math.")
                 .allowIfSubType("java.util.")

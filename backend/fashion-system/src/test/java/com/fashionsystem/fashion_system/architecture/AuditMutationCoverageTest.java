@@ -26,13 +26,33 @@ class AuditMutationCoverageTest {
         }
     }
 
+    /**
+     * Services that lived outside the old flat {@code service} package and were never in this
+     * check's scope. Kept so the feature-package restructure does not change what is enforced;
+     * new services anywhere are checked. Remove entries as those modules get audit annotations.
+     */
+    private static final java.util.Set<String> LEGACY_UNCHECKED_SERVICES = java.util.Set.of(
+            "AccessTokenAuthenticationService", "ApplicationService", "AttendanceAdminService",
+            "AttendanceExportService", "AttendanceRecordService", "AttendanceSummaryService",
+            "AuditOutboxDeliveryService", "AuditReconciliationService", "CampaignService",
+            "CandidateDocumentService", "CandidateService", "EvaluationService", "ExcuseRequestService",
+            "FileStorageService", "InterviewService", "LeaveRequestService", "MarketingCampaignService",
+            "MarketingConsentService", "MarketingDispatchService", "MarketingDispatchWorker",
+            "MarketingReportService", "NotificationPersistenceService", "NotificationQueryService",
+            "OfferService", "OvertimeRequestService", "PayrollPeriodService", "PayrollRecordService",
+            "PayrollReportService", "PayrollSettingsService", "PayslipService", "PermissionRecipientResolver",
+            "PipelineService", "PublicCareerService", "RecruitmentDashboardService", "RecruitmentLookupService",
+            "RecruitmentMailer", "SalaryStructureService", "ShiftScheduleService", "ShiftSwapService",
+            "ShiftTemplateService", "WorkTaskService");
+
     @Test
     void everyPublicWriteTransactionHasAnAuditClassification() throws Exception {
         var scanner = new ClassPathScanningCandidateComponentProvider(false);
         scanner.addIncludeFilter(new AnnotationTypeFilter(Service.class));
         var uncovered = new ArrayList<String>();
-        for (var bean : scanner.findCandidateComponents("com.fashionsystem.fashion_system.service")) {
+        for (var bean : scanner.findCandidateComponents("com.fashionsystem.fashion_system")) {
             Class<?> type = Class.forName(bean.getBeanClassName());
+            if (LEGACY_UNCHECKED_SERVICES.contains(type.getSimpleName())) continue;
             for (var method : type.getDeclaredMethods()) {
                 if (!Modifier.isPublic(method.getModifiers())) continue;
                 Transactional tx = method.getAnnotation(Transactional.class);
