@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.payment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -6,14 +6,14 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.dto.PaymentDto;
+import com.fashionsystem.fashion_system.payment.PaymentDto;
 import com.fashionsystem.fashion_system.entity.Order;
-import com.fashionsystem.fashion_system.entity.Payment;
-import com.fashionsystem.fashion_system.mapper.PaymentMapper;
-import com.fashionsystem.fashion_system.mapper.PaymentTransactionMapper;
+import com.fashionsystem.fashion_system.payment.Payment;
+import com.fashionsystem.fashion_system.payment.PaymentMapper;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionMapper;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
-import com.fashionsystem.fashion_system.repository.PaymentTransactionRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;

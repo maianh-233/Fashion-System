@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.payment;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
 import com.fashionsystem.fashion_system.payment.MomoGateway;

@@ -4,7 +4,7 @@ import com.fashionsystem.fashion_system.entity.AuditLog;
 import com.fashionsystem.fashion_system.entity.AuditOutbox;
 import com.fashionsystem.fashion_system.entity.AuthAuditLog;
 import com.fashionsystem.fashion_system.entity.PasswordResetOtp;
-import com.fashionsystem.fashion_system.entity.PaymentWebhookLog;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLog;
 import com.fashionsystem.fashion_system.entity.RevokedToken;
 import com.fashionsystem.fashion_system.entity.UserToken;
 import jakarta.persistence.Table;

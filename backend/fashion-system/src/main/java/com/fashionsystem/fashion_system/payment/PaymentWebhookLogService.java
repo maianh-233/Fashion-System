@@ -1,10 +1,10 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.payment;
 
-import com.fashionsystem.fashion_system.dto.PaymentWebhookLogDto;
-import com.fashionsystem.fashion_system.entity.PaymentWebhookLog;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLogDto;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLog;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.mapper.PaymentWebhookLogMapper;
-import com.fashionsystem.fashion_system.repository.PaymentWebhookLogRepository;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLogMapper;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLogRepository;
 import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Set;

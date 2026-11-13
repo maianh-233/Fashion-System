@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.payment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -10,14 +10,14 @@ import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.entity.Order;
 import com.fashionsystem.fashion_system.entity.OrderItem;
-import com.fashionsystem.fashion_system.entity.Payment;
+import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.entity.Refund;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.mapper.RefundMapper;
 import com.fashionsystem.fashion_system.payment.PaymentGateway;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
-import com.fashionsystem.fashion_system.repository.PaymentTransactionRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.repository.RefundRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import java.math.BigDecimal;
@@ -25,6 +25,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import com.fashionsystem.fashion_system.service.LoyaltyEarningService;
+import com.fashionsystem.fashion_system.service.OrderAmountCalculator;
+import com.fashionsystem.fashion_system.service.RefundService;
 
 class PaymentEdgeCasesTest {
     final RefundRepository refunds = mock(RefundRepository.class);

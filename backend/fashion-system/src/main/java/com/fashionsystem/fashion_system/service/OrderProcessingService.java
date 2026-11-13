@@ -38,7 +38,7 @@ public class OrderProcessingService {
     private final CustomerRepository customerRepository;
     private final OrderCustomerContactRepository contactRepository;
     private final UserRepository userRepository;
-    private final com.fashionsystem.fashion_system.repository.PaymentRepository paymentRepository;
+    private final com.fashionsystem.fashion_system.payment.PaymentRepository paymentRepository;
     private final com.fashionsystem.fashion_system.repository.RefundRepository refundRepository;
     private final OrderAmountCalculator amounts;
     private final ApplicationEventPublisher events;

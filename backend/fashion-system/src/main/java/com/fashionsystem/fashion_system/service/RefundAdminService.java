@@ -9,7 +9,7 @@ import com.fashionsystem.fashion_system.notification.NotificationRequest;
 import com.fashionsystem.fashion_system.notification.NotificationType;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import com.fashionsystem.fashion_system.repository.RefundRepository;
 import com.fashionsystem.fashion_system.util.DbTimes;
 import java.math.BigDecimal;

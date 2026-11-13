@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.payment;
 
-import com.fashionsystem.fashion_system.entity.PaymentWebhookLog;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLog;
 import java.util.UUID;
 import java.util.Optional;
 import jakarta.persistence.LockModeType;

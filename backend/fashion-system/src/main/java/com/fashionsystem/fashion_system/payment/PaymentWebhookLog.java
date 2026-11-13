@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.entity;
+package com.fashionsystem.fashion_system.payment;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;

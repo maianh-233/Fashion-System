@@ -1,7 +1,7 @@
-package com.fashionsystem.fashion_system.mapper;
+package com.fashionsystem.fashion_system.payment;
 
-import com.fashionsystem.fashion_system.dto.PaymentWebhookLogDto;
-import com.fashionsystem.fashion_system.entity.PaymentWebhookLog;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLogDto;
+import com.fashionsystem.fashion_system.payment.PaymentWebhookLog;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Component;
 

@@ -28,7 +28,7 @@ import com.fashionsystem.fashion_system.repository.OrderAddressRepository;
 import com.fashionsystem.fashion_system.repository.OrderItemRepository;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
 import com.fashionsystem.fashion_system.repository.OrderPromotionRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.repository.PosCatalogRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;

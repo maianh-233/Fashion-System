@@ -13,7 +13,7 @@ import com.fashionsystem.fashion_system.entity.OrderItem;
 import com.fashionsystem.fashion_system.entity.OrderStatus;
 import com.fashionsystem.fashion_system.entity.OrderStatusHistory;
 import com.fashionsystem.fashion_system.entity.OrderType;
-import com.fashionsystem.fashion_system.entity.Payment;
+import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.entity.Promotion;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
@@ -25,8 +25,8 @@ import com.fashionsystem.fashion_system.repository.OrderAdminQueryRepository;
 import com.fashionsystem.fashion_system.repository.OrderItemRepository;
 import com.fashionsystem.fashion_system.repository.OrderPromotionRepository;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
-import com.fashionsystem.fashion_system.repository.PaymentTransactionRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.repository.PromotionRepository;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
@@ -312,7 +312,7 @@ public class OrderAdminService {
         Order owner = order.getParentOrderId() == null ? order
                 : orderRepository.findById(order.getParentOrderId()).orElse(order);
         List<Payment> payments = paymentRepository.findAllByOrderIdOrderByCreatedAtAsc(owner.getId());
-        var transactions = payments.isEmpty() ? List.<com.fashionsystem.fashion_system.entity.PaymentTransaction>of()
+        var transactions = payments.isEmpty() ? List.<com.fashionsystem.fashion_system.payment.PaymentTransaction>of()
                 : paymentTransactionRepository.findAllByPaymentIdInOrderByCreatedAtAsc(
                         payments.stream().map(Payment::getId).toList());
         var records = payments.stream().map(p -> new OrderDetailResponse.PaymentRecord(p.getId(), p.getMethod(),

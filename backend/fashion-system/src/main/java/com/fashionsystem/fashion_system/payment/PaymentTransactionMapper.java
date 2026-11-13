@@ -1,7 +1,7 @@
-package com.fashionsystem.fashion_system.mapper;
+package com.fashionsystem.fashion_system.payment;
 
-import com.fashionsystem.fashion_system.dto.PaymentTransactionDto;
-import com.fashionsystem.fashion_system.entity.PaymentTransaction;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionDto;
+import com.fashionsystem.fashion_system.payment.PaymentTransaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Component;
 

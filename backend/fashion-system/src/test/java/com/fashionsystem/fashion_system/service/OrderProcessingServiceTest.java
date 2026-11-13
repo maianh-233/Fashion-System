@@ -13,6 +13,8 @@ import org.springframework.context.ApplicationEventPublisher;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
+import com.fashionsystem.fashion_system.payment.Payment;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
 
 class OrderProcessingServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

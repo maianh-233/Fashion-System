@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
 import com.fashionsystem.fashion_system.entity.OrderStatus;
-import com.fashionsystem.fashion_system.entity.Payment;
+import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.entity.Refund;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
 import jakarta.persistence.EntityManager;

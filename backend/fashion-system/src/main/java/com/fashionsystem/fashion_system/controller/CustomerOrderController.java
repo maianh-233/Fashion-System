@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.controller;
 
-import com.fashionsystem.fashion_system.dto.order.PaymentStartResponse;
+import com.fashionsystem.fashion_system.payment.PaymentStartResponse;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.service.OrderPaymentFacade;
 import com.fashionsystem.fashion_system.service.OrderPaymentService;

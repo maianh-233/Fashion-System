@@ -17,6 +17,8 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 
 class OrderAdminServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

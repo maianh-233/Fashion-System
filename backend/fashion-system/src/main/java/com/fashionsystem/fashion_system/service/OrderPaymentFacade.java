@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.dto.order.PaymentStartResponse;
+import com.fashionsystem.fashion_system.payment.PaymentStartResponse;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.payment.InvalidPaymentCallbackException;
 import com.fashionsystem.fashion_system.payment.PaymentGateway;

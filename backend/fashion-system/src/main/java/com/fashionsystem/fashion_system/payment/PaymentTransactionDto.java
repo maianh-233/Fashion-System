@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.dto;
+package com.fashionsystem.fashion_system.payment;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

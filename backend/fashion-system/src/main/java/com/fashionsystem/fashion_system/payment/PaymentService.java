@@ -1,17 +1,17 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.payment;
 
-import com.fashionsystem.fashion_system.dto.PaymentDto;
-import com.fashionsystem.fashion_system.dto.PaymentTransactionDto;
+import com.fashionsystem.fashion_system.payment.PaymentDto;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionDto;
 import com.fashionsystem.fashion_system.entity.OrderStatus;
 import com.fashionsystem.fashion_system.entity.Order;
-import com.fashionsystem.fashion_system.entity.Payment;
-import com.fashionsystem.fashion_system.entity.PaymentTransaction;
+import com.fashionsystem.fashion_system.payment.Payment;
+import com.fashionsystem.fashion_system.payment.PaymentTransaction;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.mapper.PaymentMapper;
-import com.fashionsystem.fashion_system.mapper.PaymentTransactionMapper;
+import com.fashionsystem.fashion_system.payment.PaymentMapper;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionMapper;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
-import com.fashionsystem.fashion_system.repository.PaymentTransactionRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Locale;

@@ -6,7 +6,7 @@ import com.fashionsystem.fashion_system.entity.LoyaltyAccount;
 import com.fashionsystem.fashion_system.entity.LoyaltyTransaction;
 import com.fashionsystem.fashion_system.entity.Order;
 import com.fashionsystem.fashion_system.entity.OrderStatus;
-import com.fashionsystem.fashion_system.entity.Payment;
+import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.entity.Refund;
 import com.fashionsystem.fashion_system.repository.CustomerTierAssignmentRepository;
 import com.fashionsystem.fashion_system.repository.CustomerTierRepository;

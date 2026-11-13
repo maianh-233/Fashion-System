@@ -1,9 +1,9 @@
 package com.fashionsystem.fashion_system.service;
 
 import com.fashionsystem.fashion_system.entity.Order;
-import com.fashionsystem.fashion_system.entity.Payment;
+import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;

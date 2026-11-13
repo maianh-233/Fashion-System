@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.payment;
 
-import com.fashionsystem.fashion_system.entity.PaymentTransaction;
+import com.fashionsystem.fashion_system.payment.PaymentTransaction;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

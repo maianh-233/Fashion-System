@@ -2,14 +2,14 @@ package com.fashionsystem.fashion_system.service;
 
 import com.fashionsystem.fashion_system.dto.RefundDto;
 import com.fashionsystem.fashion_system.entity.Order;
-import com.fashionsystem.fashion_system.entity.Payment;
-import com.fashionsystem.fashion_system.entity.PaymentTransaction;
+import com.fashionsystem.fashion_system.payment.Payment;
+import com.fashionsystem.fashion_system.payment.PaymentTransaction;
 import com.fashionsystem.fashion_system.entity.Refund;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.mapper.RefundMapper;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
-import com.fashionsystem.fashion_system.repository.PaymentRepository;
-import com.fashionsystem.fashion_system.repository.PaymentTransactionRepository;
+import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.repository.RefundRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import java.math.BigDecimal;
