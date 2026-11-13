@@ -1,9 +1,9 @@
 package com.fashionsystem.fashion_system.customer;
 
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccountDto;
-import com.fashionsystem.fashion_system.dto.auth.SocialLoginRequest;
+import com.fashionsystem.fashion_system.identity.SocialLoginRequest;
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccount;
-import com.fashionsystem.fashion_system.entity.SocialProvider;
+import com.fashionsystem.fashion_system.identity.SocialProvider;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccountMapper;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
@@ -15,8 +15,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.SocialIdentityVerifier;
-import com.fashionsystem.fashion_system.service.SocialProfile;
+import com.fashionsystem.fashion_system.identity.SocialIdentityVerifier;
+import com.fashionsystem.fashion_system.identity.SocialProfile;
 
 /** Cung cấp nghiệp vụ liên kết tài khoản social đã được xác minh. */
 @Service

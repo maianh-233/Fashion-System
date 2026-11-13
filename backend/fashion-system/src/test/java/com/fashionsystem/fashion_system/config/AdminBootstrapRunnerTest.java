@@ -7,12 +7,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.entity.Role;
-import com.fashionsystem.fashion_system.entity.User;
-import com.fashionsystem.fashion_system.entity.UserRole;
-import com.fashionsystem.fashion_system.repository.RoleRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
-import com.fashionsystem.fashion_system.repository.UserRoleRepository;
+import com.fashionsystem.fashion_system.identity.Role;
+import com.fashionsystem.fashion_system.identity.User;
+import com.fashionsystem.fashion_system.identity.UserRole;
+import com.fashionsystem.fashion_system.identity.RoleRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRoleRepository;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;

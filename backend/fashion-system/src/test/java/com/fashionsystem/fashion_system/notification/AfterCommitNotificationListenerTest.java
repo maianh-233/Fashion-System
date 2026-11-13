@@ -9,9 +9,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;

@@ -1,16 +1,17 @@
 package com.fashionsystem.fashion_system.validation;
 
-import com.fashionsystem.fashion_system.dto.auth.RegisterEmployeeRequest;
-import com.fashionsystem.fashion_system.entity.Role;
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.RegisterEmployeeRequest;
+import com.fashionsystem.fashion_system.identity.Role;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.*;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import com.fashionsystem.fashion_system.organization.DepartmentRepository;
+import com.fashionsystem.fashion_system.identity.RoleRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 
 /** Business validation và batch lookup dùng chung cho các luồng đăng ký tài khoản. */
 @Component

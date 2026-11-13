@@ -1,9 +1,7 @@
 package com.fashionsystem.fashion_system.order;
 
 import com.fashionsystem.fashion_system.order.OrderActionRequests;
-import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.*;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,6 +15,7 @@ import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 
 class OrderProcessingServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

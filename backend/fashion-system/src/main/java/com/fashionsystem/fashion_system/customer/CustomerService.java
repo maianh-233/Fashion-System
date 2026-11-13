@@ -32,7 +32,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.organization.StoreAccessService;
-import com.fashionsystem.fashion_system.service.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScope;
 
 @Service
 @com.fashionsystem.fashion_system.audit.BusinessAudit("CUSTOMER")

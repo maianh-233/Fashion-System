@@ -1,12 +1,12 @@
 package com.fashionsystem.fashion_system.organization;
 
 import com.fashionsystem.fashion_system.organization.Position;
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.exception.HierarchyConfirmationRequiredException;
 import com.fashionsystem.fashion_system.organization.OrganizationHierarchyService.HierarchyImpact;
 import com.fashionsystem.fashion_system.organization.PositionRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;

@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.notification;
 
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.Query;

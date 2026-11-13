@@ -8,7 +8,7 @@ import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import com.fashionsystem.fashion_system.catalog.ProductAuthorizationService;
 import com.fashionsystem.fashion_system.promotion.PromotionService;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.UUID;

@@ -4,11 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 import com.fashionsystem.fashion_system.config.CacheNames;
-import com.fashionsystem.fashion_system.dto.AuthorizationAdministrationDto;
-import com.fashionsystem.fashion_system.dto.ModuleDto;
-import com.fashionsystem.fashion_system.entity.Module;
-import com.fashionsystem.fashion_system.mapper.*;
-import com.fashionsystem.fashion_system.repository.*;
+import com.fashionsystem.fashion_system.identity.AuthorizationAdministrationDto;
+import com.fashionsystem.fashion_system.identity.ModuleDto;
+import com.fashionsystem.fashion_system.identity.Module;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,8 +20,17 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import com.fashionsystem.fashion_system.service.ModuleService;
-import com.fashionsystem.fashion_system.service.PermissionCatalogAdministrationService;
+import com.fashionsystem.fashion_system.identity.ModuleService;
+import com.fashionsystem.fashion_system.identity.PermissionCatalogAdministrationService;
+import com.fashionsystem.fashion_system.identity.AuthorizationAdministrationMapper;
+import com.fashionsystem.fashion_system.identity.ModuleMapper;
+import com.fashionsystem.fashion_system.identity.ModuleRepository;
+import com.fashionsystem.fashion_system.identity.PermissionGroupMapper;
+import com.fashionsystem.fashion_system.identity.PermissionGroupRepository;
+import com.fashionsystem.fashion_system.identity.PermissionMapper;
+import com.fashionsystem.fashion_system.identity.PermissionRepository;
+import com.fashionsystem.fashion_system.identity.RolePermissionRepository;
+import com.fashionsystem.fashion_system.identity.UserPermissionRepository;
 
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = RedisReadCacheServiceTest.CacheTestConfiguration.class)

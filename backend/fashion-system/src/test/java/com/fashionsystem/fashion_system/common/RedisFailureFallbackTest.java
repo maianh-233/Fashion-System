@@ -6,10 +6,10 @@ import static org.mockito.Mockito.*;
 
 import com.fashionsystem.fashion_system.config.CacheNames;
 import com.fashionsystem.fashion_system.config.ResilientCacheErrorHandler;
-import com.fashionsystem.fashion_system.dto.ModuleDto;
-import com.fashionsystem.fashion_system.entity.Module;
-import com.fashionsystem.fashion_system.mapper.ModuleMapper;
-import com.fashionsystem.fashion_system.repository.ModuleRepository;
+import com.fashionsystem.fashion_system.identity.ModuleDto;
+import com.fashionsystem.fashion_system.identity.Module;
+import com.fashionsystem.fashion_system.identity.ModuleMapper;
+import com.fashionsystem.fashion_system.identity.ModuleRepository;
 import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -24,7 +24,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import com.fashionsystem.fashion_system.service.ModuleService;
+import com.fashionsystem.fashion_system.identity.ModuleService;
 
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = RedisFailureFallbackTest.FailureTestConfiguration.class)

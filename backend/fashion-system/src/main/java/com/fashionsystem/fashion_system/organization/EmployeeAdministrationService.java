@@ -10,22 +10,22 @@ import com.fashionsystem.fashion_system.organization.EligibleSubordinateResponse
 import com.fashionsystem.fashion_system.organization.HierarchyImpactResponse;
 import com.fashionsystem.fashion_system.organization.StoreDto;
 import com.fashionsystem.fashion_system.organization.StoreMapper;
-import com.fashionsystem.fashion_system.entity.Role;
+import com.fashionsystem.fashion_system.identity.Role;
 import com.fashionsystem.fashion_system.organization.Department;
 import com.fashionsystem.fashion_system.organization.Position;
 import com.fashionsystem.fashion_system.organization.Store;
 import com.fashionsystem.fashion_system.organization.StoreStaff;
-import com.fashionsystem.fashion_system.entity.User;
-import com.fashionsystem.fashion_system.entity.UserRole;
+import com.fashionsystem.fashion_system.identity.User;
+import com.fashionsystem.fashion_system.identity.UserRole;
 import com.fashionsystem.fashion_system.organization.UserDepartment;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.RoleRepository;
+import com.fashionsystem.fashion_system.identity.RoleRepository;
 import com.fashionsystem.fashion_system.organization.DepartmentRepository;
 import com.fashionsystem.fashion_system.organization.PositionRepository;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
 import com.fashionsystem.fashion_system.organization.StoreStaffRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
-import com.fashionsystem.fashion_system.repository.UserRoleRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRoleRepository;
 import com.fashionsystem.fashion_system.organization.UserDepartmentRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -45,7 +45,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
 import com.fashionsystem.fashion_system.audit.AuditLogService;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
 
 /** Nghiệp vụ nhân sự có giới hạn dữ liệu theo cửa hàng ở phía server. */
 @Service

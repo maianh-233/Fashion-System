@@ -1,8 +1,8 @@
 package com.fashionsystem.fashion_system.customer;
 
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccountDto;
-import com.fashionsystem.fashion_system.dto.auth.SocialLoginRequest;
-import com.fashionsystem.fashion_system.entity.SocialProvider;
+import com.fashionsystem.fashion_system.identity.SocialLoginRequest;
+import com.fashionsystem.fashion_system.identity.SocialProvider;
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccountService;
 import jakarta.validation.Valid;
 import java.util.List;

@@ -2,15 +2,15 @@ package com.fashionsystem.fashion_system.customer;
 
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerSource;
-import com.fashionsystem.fashion_system.entity.PermissionScope;
+import com.fashionsystem.fashion_system.identity.PermissionScope;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 /** Kết hợp RBAC hiện tại với Global/Store identity scope cho Customer. */
 @Service

@@ -13,12 +13,12 @@ import com.fashionsystem.fashion_system.catalog.ProductAttributeDto;
 import com.fashionsystem.fashion_system.catalog.ProductTagDto;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
 import com.fashionsystem.fashion_system.catalog.ProductAttributeService;
 import com.fashionsystem.fashion_system.catalog.ProductAuthorizationService;
 import com.fashionsystem.fashion_system.catalog.ProductTagMappingService;
 import com.fashionsystem.fashion_system.catalog.ProductTagService;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -65,8 +65,8 @@ class ProductMetadataControllerSecurityTest {
         authenticate("TAG_VIEW", "PRODUCT_VIEW");
         when(authorizationService.hasPermission(actorId, "TAG_VIEW")).thenReturn(true);
         when(authorizationService.hasPermission(actorId, "PRODUCT_VIEW")).thenReturn(true);
-        when(userScopeService.resolve(actorId)).thenReturn(new com.fashionsystem.fashion_system.service.UserScope(
-                com.fashionsystem.fashion_system.service.UserScope.Kind.STORE, UUID.randomUUID(), "STORE", "Store"));
+        when(userScopeService.resolve(actorId)).thenReturn(new com.fashionsystem.fashion_system.identity.UserScope(
+                com.fashionsystem.fashion_system.identity.UserScope.Kind.STORE, UUID.randomUUID(), "STORE", "Store"));
         UUID productId = UUID.randomUUID();
 
         assertDoesNotThrow(() -> tagController.getList(authentication(), null, null, PageRequest.of(0, 20)));

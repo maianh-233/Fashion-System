@@ -6,7 +6,7 @@ import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.organization.StoreStaffMapper;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
 import com.fashionsystem.fashion_system.organization.StoreStaffRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;

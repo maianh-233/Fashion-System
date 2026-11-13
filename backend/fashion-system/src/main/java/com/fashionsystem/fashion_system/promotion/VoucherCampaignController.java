@@ -3,7 +3,7 @@ package com.fashionsystem.fashion_system.promotion;
 import com.fashionsystem.fashion_system.promotion.VoucherCampaignDtos;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import com.fashionsystem.fashion_system.promotion.VoucherCampaignService;
 import jakarta.validation.Valid;
 import java.util.UUID;

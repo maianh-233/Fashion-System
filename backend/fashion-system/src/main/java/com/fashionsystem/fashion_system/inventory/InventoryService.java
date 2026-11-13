@@ -1,10 +1,6 @@
 package com.fashionsystem.fashion_system.inventory;
 
-import com.fashionsystem.fashion_system.dto.*;
-import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.mapper.*;
-import com.fashionsystem.fashion_system.repository.*;
 import java.time.LocalDateTime;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
@@ -14,7 +10,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
 import com.fashionsystem.fashion_system.organization.StoreAccessService;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.organization.StoreRepository;

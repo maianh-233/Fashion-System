@@ -2,13 +2,13 @@ package com.fashionsystem.fashion_system.security;
 
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerAccount;
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
-import com.fashionsystem.fashion_system.repository.RevokedTokenRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
-import com.fashionsystem.fashion_system.service.JwtService;
-import com.fashionsystem.fashion_system.service.RbacService;
+import com.fashionsystem.fashion_system.identity.RevokedTokenRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
+import com.fashionsystem.fashion_system.identity.JwtService;
+import com.fashionsystem.fashion_system.identity.RbacService;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

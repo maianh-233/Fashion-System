@@ -7,10 +7,10 @@ import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.customer.CustomerAuthResponse;
 import com.fashionsystem.fashion_system.customer.CustomerInfoResponse;
-import com.fashionsystem.fashion_system.dto.auth.LoginRequest;
-import com.fashionsystem.fashion_system.dto.auth.RegisterCustomerRequest;
-import com.fashionsystem.fashion_system.dto.auth.SocialLoginRequest;
-import com.fashionsystem.fashion_system.entity.SocialProvider;
+import com.fashionsystem.fashion_system.identity.LoginRequest;
+import com.fashionsystem.fashion_system.identity.RegisterCustomerRequest;
+import com.fashionsystem.fashion_system.identity.SocialLoginRequest;
+import com.fashionsystem.fashion_system.identity.SocialProvider;
 import com.fashionsystem.fashion_system.customer.CustomerAuthService;
 import com.fashionsystem.fashion_system.customer.CustomerRefreshTokenService;
 import com.fashionsystem.fashion_system.config.CustomerRefreshTokenCookieService;

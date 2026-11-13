@@ -6,7 +6,7 @@ import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerAccount;
 import com.fashionsystem.fashion_system.customer.CustomerRefreshToken;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.mapper.AuthResponseMapper;
+import com.fashionsystem.fashion_system.identity.AuthResponseMapper;
 import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRefreshTokenRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
@@ -21,7 +21,7 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.JwtService;
+import com.fashionsystem.fashion_system.identity.JwtService;
 
 /** Customer-only refresh session rotation and replay protection. */
 @Service

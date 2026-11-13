@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.organization;
 
 import com.fashionsystem.fashion_system.organization.Store;
 import java.util.UUID;
-import com.fashionsystem.fashion_system.service.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScope;
 
 public record EmployeeDataScope(
         Kind kind,

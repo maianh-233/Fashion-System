@@ -2,7 +2,6 @@ package com.fashionsystem.fashion_system.inventory;
 
 import com.fashionsystem.fashion_system.inventory.WarehouseLookupDto;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.*;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;

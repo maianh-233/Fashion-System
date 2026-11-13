@@ -11,7 +11,7 @@ import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.config.PasswordResetProperties;
 import com.fashionsystem.fashion_system.customer.CustomerPasswordResetOtpRequest;
-import com.fashionsystem.fashion_system.dto.auth.ResetPasswordRequest;
+import com.fashionsystem.fashion_system.identity.ResetPasswordRequest;
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerAccount;
 import com.fashionsystem.fashion_system.customer.CustomerPasswordResetChallenge;

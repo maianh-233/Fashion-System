@@ -1,6 +1,5 @@
 package com.fashionsystem.fashion_system.order;
 
-import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.notification.NotificationPublisher;
 import com.fashionsystem.fashion_system.notification.NotificationRequest;
 import com.fashionsystem.fashion_system.notification.NotificationType;

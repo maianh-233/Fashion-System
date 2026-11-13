@@ -2,9 +2,9 @@ package com.fashionsystem.fashion_system.organization;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import com.fashionsystem.fashion_system.repository.AuthAuditLogRepository;
+import com.fashionsystem.fashion_system.identity.AuthAuditLogRepository;
 import org.junit.jupiter.api.Test;
-import com.fashionsystem.fashion_system.service.AuthAuditService;
+import com.fashionsystem.fashion_system.identity.AuthAuditService;
 
 class EmployeeBusinessAuditIntegrationTest {
     @Test

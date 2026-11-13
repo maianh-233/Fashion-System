@@ -11,7 +11,7 @@ import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.order.RefundRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Locale;

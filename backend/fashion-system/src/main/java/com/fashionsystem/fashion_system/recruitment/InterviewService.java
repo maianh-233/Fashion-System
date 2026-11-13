@@ -10,7 +10,7 @@ import com.fashionsystem.fashion_system.recruitment.RecruitmentAccess.Actor;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.Interview;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.InterviewRequest;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.UserRef;
-import com.fashionsystem.fashion_system.service.RbacService;
+import com.fashionsystem.fashion_system.identity.RbacService;
 import com.fashionsystem.fashion_system.util.DbTimes;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

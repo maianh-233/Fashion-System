@@ -15,7 +15,7 @@ import com.fashionsystem.fashion_system.order.OrderStatusHistory;
 import com.fashionsystem.fashion_system.order.OrderType;
 import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.promotion.Promotion;
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.order.OrderStatusHistoryMapper;
 import com.fashionsystem.fashion_system.customer.CustomerAddressRepository;
@@ -30,7 +30,7 @@ import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -52,8 +52,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.organization.StoreAccessService;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 /** Danh sách, chi tiết và ẩn/khôi phục đơn trong trang quản trị; mọi truy vấn đều kiểm tra phạm vi cửa hàng. */
 @Service

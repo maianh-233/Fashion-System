@@ -2,8 +2,8 @@ package com.fashionsystem.fashion_system.attendance;
 
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;

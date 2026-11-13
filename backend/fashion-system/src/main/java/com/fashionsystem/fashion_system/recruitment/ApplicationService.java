@@ -16,7 +16,7 @@ import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.HistoryEntry
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.Option;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.Stage;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.StageProgress;
-import com.fashionsystem.fashion_system.service.RbacService;
+import com.fashionsystem.fashion_system.identity.RbacService;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;

@@ -1,15 +1,15 @@
 package com.fashionsystem.fashion_system.organization;
 
-import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.*;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
+import com.fashionsystem.fashion_system.identity.PermissionScope;
 
 class StoreAccessServiceTest {
     final UserScopeService scopes = mock(UserScopeService.class);

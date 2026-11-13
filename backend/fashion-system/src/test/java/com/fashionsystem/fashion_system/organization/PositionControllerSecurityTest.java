@@ -10,11 +10,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fashionsystem.fashion_system.organization.Department;
 import com.fashionsystem.fashion_system.organization.Position;
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.organization.PositionMapper;
 import com.fashionsystem.fashion_system.organization.DepartmentRepository;
 import com.fashionsystem.fashion_system.organization.PositionRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import com.fashionsystem.fashion_system.organization.OrganizationHierarchyService;
 import com.fashionsystem.fashion_system.organization.PositionService;
 import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;

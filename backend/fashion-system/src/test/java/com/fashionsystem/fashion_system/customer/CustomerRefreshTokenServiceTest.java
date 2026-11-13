@@ -13,7 +13,7 @@ import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerAccount;
 import com.fashionsystem.fashion_system.customer.CustomerRefreshToken;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.mapper.AuthResponseMapper;
+import com.fashionsystem.fashion_system.identity.AuthResponseMapper;
 import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRefreshTokenRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
@@ -23,7 +23,7 @@ import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import com.fashionsystem.fashion_system.service.JwtService;
+import com.fashionsystem.fashion_system.identity.JwtService;
 
 class CustomerRefreshTokenServiceTest {
     private CustomerRefreshTokenRepository tokens;

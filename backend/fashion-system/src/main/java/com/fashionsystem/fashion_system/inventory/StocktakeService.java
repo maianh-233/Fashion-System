@@ -38,8 +38,8 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import org.springframework.util.StringUtils;
 import com.fashionsystem.fashion_system.security.Permissions;
 import com.fashionsystem.fashion_system.organization.StoreAccessService;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 /**
  * Kiểm kê kho theo cửa hàng (toàn bộ hoặc một danh mục kể cả danh mục con). Tạo phiếu chụp lại tồn hệ thống

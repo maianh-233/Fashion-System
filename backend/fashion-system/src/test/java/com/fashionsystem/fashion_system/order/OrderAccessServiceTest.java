@@ -1,6 +1,5 @@
 package com.fashionsystem.fashion_system.order;
 
-import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
@@ -10,11 +9,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
 import com.fashionsystem.fashion_system.organization.StoreAccessService;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import com.fashionsystem.fashion_system.organization.Store;
+import com.fashionsystem.fashion_system.identity.PermissionScope;
 
 class OrderAccessServiceTest {
     final UserScopeService scopes = mock(UserScopeService.class);

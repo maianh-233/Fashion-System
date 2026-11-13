@@ -13,10 +13,10 @@ import static org.mockito.Mockito.when;
 import com.fashionsystem.fashion_system.catalog.ProductDto;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
 import com.fashionsystem.fashion_system.catalog.ProductAuthorizationService;
 import com.fashionsystem.fashion_system.catalog.ProductService;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -58,8 +58,8 @@ class ProductControllerSecurityTest {
     void storeUserCanReadProductListAndDetail() {
         authenticate("PRODUCT_VIEW");
         when(authorizationService.hasPermission(actorId, "PRODUCT_VIEW")).thenReturn(true);
-        when(userScopeService.resolve(actorId)).thenReturn(new com.fashionsystem.fashion_system.service.UserScope(
-                com.fashionsystem.fashion_system.service.UserScope.Kind.STORE, UUID.randomUUID(), "STORE", "Store"));
+        when(userScopeService.resolve(actorId)).thenReturn(new com.fashionsystem.fashion_system.identity.UserScope(
+                com.fashionsystem.fashion_system.identity.UserScope.Kind.STORE, UUID.randomUUID(), "STORE", "Store"));
         UUID productId = UUID.randomUUID();
         when(productService.getById(productId)).thenReturn(ProductDto.builder().id(productId).status("ACTIVE").build());
 

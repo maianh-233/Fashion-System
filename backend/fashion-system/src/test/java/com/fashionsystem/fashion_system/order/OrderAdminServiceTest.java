@@ -1,9 +1,7 @@
 package com.fashionsystem.fashion_system.order;
 
-import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.order.OrderStatusHistoryMapper;
-import com.fashionsystem.fashion_system.repository.*;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -20,10 +18,11 @@ import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import com.fashionsystem.fashion_system.customer.CustomerAddressRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 
 class OrderAdminServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

@@ -1,12 +1,12 @@
 package com.fashionsystem.fashion_system.organization;
 
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.organization.Position;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.exception.HierarchyConfirmationRequiredException;
 import com.fashionsystem.fashion_system.organization.HierarchyImpactResponse;
 import com.fashionsystem.fashion_system.organization.PositionRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import lombok.RequiredArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.HashSet;

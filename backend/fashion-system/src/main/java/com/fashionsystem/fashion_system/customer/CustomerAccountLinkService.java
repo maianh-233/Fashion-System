@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.customer;
 
 import com.fashionsystem.fashion_system.config.CacheNames;
-import com.fashionsystem.fashion_system.dto.auth.RegisterCustomerRequest;
+import com.fashionsystem.fashion_system.identity.RegisterCustomerRequest;
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerAccount;
 import com.fashionsystem.fashion_system.customer.CustomerMembershipStatus;
@@ -23,7 +23,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.SocialProfile;
+import com.fashionsystem.fashion_system.identity.SocialProfile;
 
 /** Tạo hoặc liên kết Customer Account mà không thay đổi nguồn gốc của Store Member. */
 @Service

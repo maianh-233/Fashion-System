@@ -5,8 +5,8 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 /** Combines effective RBAC permissions with Product master identity-scope rules. */
 @Service

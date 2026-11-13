@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.customer;
 
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccountDto;
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccount;
-import com.fashionsystem.fashion_system.entity.SocialProvider;
+import com.fashionsystem.fashion_system.identity.SocialProvider;
 import org.springframework.stereotype.Component;
 
 /** Chuyển liên kết social sang DTO không lộ providerUserId. */

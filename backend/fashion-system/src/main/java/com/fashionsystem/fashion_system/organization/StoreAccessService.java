@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.organization;
 
-import com.fashionsystem.fashion_system.entity.PermissionScope;
+import com.fashionsystem.fashion_system.identity.PermissionScope;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.util.*;
@@ -8,9 +8,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 /** Intersection of trusted employee assignment and the effective scope of each RBAC action. */
 @Service

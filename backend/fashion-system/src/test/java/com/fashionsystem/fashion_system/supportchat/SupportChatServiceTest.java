@@ -1,9 +1,7 @@
 package com.fashionsystem.fashion_system.supportchat;
 
 import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
-import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +26,7 @@ import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.order.OrderStatus;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 
 class SupportChatServiceTest {
     final OrderChatRoomRepository rooms = mock(OrderChatRoomRepository.class);

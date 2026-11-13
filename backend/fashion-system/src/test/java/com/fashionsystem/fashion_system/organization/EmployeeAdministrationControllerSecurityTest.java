@@ -22,9 +22,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import com.fashionsystem.fashion_system.organization.EmployeeAdministrationService;
 import com.fashionsystem.fashion_system.organization.SubordinateAssignmentRequest;
-import com.fashionsystem.fashion_system.entity.*;
-import com.fashionsystem.fashion_system.repository.*;
-import com.fashionsystem.fashion_system.service.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.organization.StoreMapper;
 import java.util.List;
@@ -59,6 +56,13 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import com.fashionsystem.fashion_system.audit.AuditLogService;
+import com.fashionsystem.fashion_system.identity.AuthAuditService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.Role;
+import com.fashionsystem.fashion_system.identity.RoleRepository;
+import com.fashionsystem.fashion_system.identity.User;
+import com.fashionsystem.fashion_system.identity.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRoleRepository;
 
 /** Xác minh controller chỉ truyền principal; service tự resolve data scope từ permission. */
 @ExtendWith(SpringExtension.class)

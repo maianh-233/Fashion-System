@@ -7,15 +7,15 @@ import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerSource;
-import com.fashionsystem.fashion_system.entity.PermissionScope;
+import com.fashionsystem.fashion_system.identity.PermissionScope;
 import com.fashionsystem.fashion_system.organization.Store;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import com.fashionsystem.fashion_system.service.AuthorizationService;
-import com.fashionsystem.fashion_system.service.UserScope;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 class CustomerServiceScopeTest {
     private UserScopeService scopes;

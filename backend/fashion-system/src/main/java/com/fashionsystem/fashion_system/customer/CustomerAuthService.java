@@ -2,19 +2,19 @@ package com.fashionsystem.fashion_system.customer;
 
 import com.fashionsystem.fashion_system.config.AuthProperties;
 import com.fashionsystem.fashion_system.customer.CustomerAuthResponse;
-import com.fashionsystem.fashion_system.dto.auth.LoginRequest;
-import com.fashionsystem.fashion_system.dto.auth.RegisterCustomerRequest;
-import com.fashionsystem.fashion_system.dto.auth.SocialLoginRequest;
+import com.fashionsystem.fashion_system.identity.LoginRequest;
+import com.fashionsystem.fashion_system.identity.RegisterCustomerRequest;
+import com.fashionsystem.fashion_system.identity.SocialLoginRequest;
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerAccount;
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccount;
-import com.fashionsystem.fashion_system.entity.RevokedToken;
+import com.fashionsystem.fashion_system.identity.RevokedToken;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.mapper.AuthResponseMapper;
+import com.fashionsystem.fashion_system.identity.AuthResponseMapper;
 import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.customer.CustomerSocialAccountRepository;
-import com.fashionsystem.fashion_system.repository.RevokedTokenRepository;
+import com.fashionsystem.fashion_system.identity.RevokedTokenRepository;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,9 +24,9 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.JwtService;
-import com.fashionsystem.fashion_system.service.SocialIdentityVerifier;
-import com.fashionsystem.fashion_system.service.SocialProfile;
+import com.fashionsystem.fashion_system.identity.JwtService;
+import com.fashionsystem.fashion_system.identity.SocialIdentityVerifier;
+import com.fashionsystem.fashion_system.identity.SocialProfile;
 
 /** Nghiệp vụ xác thực độc lập dành riêng cho Customer website. */
 @Service

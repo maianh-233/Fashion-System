@@ -1,12 +1,12 @@
 package com.fashionsystem.fashion_system.config;
 
 import com.fashionsystem.fashion_system.organization.EmploymentStatus;
-import com.fashionsystem.fashion_system.entity.Role;
-import com.fashionsystem.fashion_system.entity.User;
-import com.fashionsystem.fashion_system.entity.UserRole;
-import com.fashionsystem.fashion_system.repository.RoleRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
-import com.fashionsystem.fashion_system.repository.UserRoleRepository;
+import com.fashionsystem.fashion_system.identity.Role;
+import com.fashionsystem.fashion_system.identity.User;
+import com.fashionsystem.fashion_system.identity.UserRole;
+import com.fashionsystem.fashion_system.identity.RoleRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRoleRepository;
 import java.time.LocalDateTime;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

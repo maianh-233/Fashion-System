@@ -2,11 +2,11 @@ package com.fashionsystem.fashion_system.audit;
 
 import com.fashionsystem.fashion_system.audit.AuditLog;
 import com.fashionsystem.fashion_system.audit.AuditOutbox;
-import com.fashionsystem.fashion_system.entity.AuthAuditLog;
-import com.fashionsystem.fashion_system.entity.PasswordResetOtp;
+import com.fashionsystem.fashion_system.identity.AuthAuditLog;
+import com.fashionsystem.fashion_system.identity.PasswordResetOtp;
 import com.fashionsystem.fashion_system.payment.PaymentWebhookLog;
-import com.fashionsystem.fashion_system.entity.RevokedToken;
-import com.fashionsystem.fashion_system.entity.UserToken;
+import com.fashionsystem.fashion_system.identity.RevokedToken;
+import com.fashionsystem.fashion_system.identity.UserToken;
 import jakarta.persistence.Table;
 import java.util.UUID;
 import org.hibernate.Interceptor;

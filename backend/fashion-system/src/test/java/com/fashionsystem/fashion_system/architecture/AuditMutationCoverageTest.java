@@ -16,9 +16,9 @@ class AuditMutationCoverageTest {
                 com.fashionsystem.fashion_system.catalog.ProductRepository.class,
                 com.fashionsystem.fashion_system.catalog.ProductVariantRepository.class,
                 com.fashionsystem.fashion_system.catalog.ProductImageRepository.class,
-                com.fashionsystem.fashion_system.repository.RolePermissionRepository.class,
-                com.fashionsystem.fashion_system.repository.UserRoleRepository.class,
-                com.fashionsystem.fashion_system.repository.UserPermissionRepository.class,
+                com.fashionsystem.fashion_system.identity.RolePermissionRepository.class,
+                com.fashionsystem.fashion_system.identity.UserRoleRepository.class,
+                com.fashionsystem.fashion_system.identity.UserPermissionRepository.class,
                 com.fashionsystem.fashion_system.customer.CustomerAddressRepository.class,
                 com.fashionsystem.fashion_system.customer.CustomerTierAssignmentRepository.class}) {
             assertThat(repository.getDeclaredMethods()).as(repository.getSimpleName())

@@ -7,7 +7,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.dto.auth.RegisterCustomerRequest;
+import com.fashionsystem.fashion_system.identity.RegisterCustomerRequest;
 import com.fashionsystem.fashion_system.config.CacheNames;
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerAccount;
@@ -15,7 +15,7 @@ import com.fashionsystem.fashion_system.customer.CustomerMembershipStatus;
 import com.fashionsystem.fashion_system.customer.CustomerSource;
 import com.fashionsystem.fashion_system.customer.CustomerTier;
 import com.fashionsystem.fashion_system.customer.CustomerTierAssignment;
-import com.fashionsystem.fashion_system.entity.SocialProvider;
+import com.fashionsystem.fashion_system.identity.SocialProvider;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import com.fashionsystem.fashion_system.service.SocialProfile;
+import com.fashionsystem.fashion_system.identity.SocialProfile;
 
 class CustomerAccountLinkServiceTest {
     private CustomerRepository customers;

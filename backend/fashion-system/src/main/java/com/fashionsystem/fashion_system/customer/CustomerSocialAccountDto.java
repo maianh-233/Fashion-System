@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.customer;
 
-import com.fashionsystem.fashion_system.entity.SocialProvider;
+import com.fashionsystem.fashion_system.identity.SocialProvider;
 import java.time.LocalDateTime;
 import java.util.UUID;
 import lombok.AllArgsConstructor;

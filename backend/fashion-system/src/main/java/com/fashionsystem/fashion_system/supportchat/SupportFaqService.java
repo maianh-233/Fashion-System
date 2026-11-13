@@ -10,7 +10,7 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 /** Câu trả lời chính sách của bot hỗ trợ; áp dụng cho toàn chuỗi nên chỉ nhân viên cấp chuỗi được sửa. */
 @Service

@@ -8,12 +8,12 @@ import com.fashionsystem.fashion_system.order.OrderCustomerContact.DeliveryStatu
 import com.fashionsystem.fashion_system.order.OrderStatus;
 import com.fashionsystem.fashion_system.order.OrderType;
 import com.fashionsystem.fashion_system.order.Refund;
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.order.OrderCustomerContactRepository;
 import com.fashionsystem.fashion_system.order.OrderRepository;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;

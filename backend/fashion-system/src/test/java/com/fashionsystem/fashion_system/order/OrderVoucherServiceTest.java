@@ -3,7 +3,6 @@ package com.fashionsystem.fashion_system.order;
 import com.fashionsystem.fashion_system.promotion.Promotion;
 import com.fashionsystem.fashion_system.promotion.PromotionStatus;
 import com.fashionsystem.fashion_system.promotion.PromotionType;
-import com.fashionsystem.fashion_system.repository.*;
 import com.fashionsystem.fashion_system.order.OrderVoucherService.CustomerContext;
 import com.fashionsystem.fashion_system.order.OrderVoucherService.Targets;
 import java.math.BigDecimal;

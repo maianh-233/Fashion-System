@@ -1,8 +1,8 @@
 package com.fashionsystem.fashion_system.notification;
 
-import com.fashionsystem.fashion_system.entity.User;
+import com.fashionsystem.fashion_system.identity.User;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
-import com.fashionsystem.fashion_system.repository.UserRepository;
+import com.fashionsystem.fashion_system.identity.UserRepository;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;

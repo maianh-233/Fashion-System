@@ -1,8 +1,5 @@
 package com.fashionsystem.fashion_system.inventory;
 
-import com.fashionsystem.fashion_system.entity.*;
-import com.fashionsystem.fashion_system.repository.*;
-import com.fashionsystem.fashion_system.mapper.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.util.*;
 import org.junit.jupiter.api.*;
@@ -10,7 +7,7 @@ import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.assertj.core.api.Assertions.*;
 import com.fashionsystem.fashion_system.organization.StoreAccessService;
-import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.organization.StoreRepository;

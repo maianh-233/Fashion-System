@@ -1,9 +1,6 @@
 package com.fashionsystem.fashion_system.inventory;
 
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.*;
-import com.fashionsystem.fashion_system.repository.*;
-import com.fashionsystem.fashion_system.mapper.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -15,6 +12,9 @@ import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import com.fashionsystem.fashion_system.organization.StoreRepository;
+import com.fashionsystem.fashion_system.identity.AuthorizationService;
+import com.fashionsystem.fashion_system.identity.UserScope;
+import com.fashionsystem.fashion_system.identity.UserScopeService;
 
 class WarehouseStoreHttpTest {
     @Test void forgedStoreOnInventoryUrlReturns403FromServiceAuthority() throws Exception {
