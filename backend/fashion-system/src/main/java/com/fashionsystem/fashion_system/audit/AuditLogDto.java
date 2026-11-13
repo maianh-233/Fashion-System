@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.dto;
+package com.fashionsystem.fashion_system.audit;
 
 import tools.jackson.databind.JsonNode;
 import java.time.LocalDateTime;

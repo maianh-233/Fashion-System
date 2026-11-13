@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.audit;
 
-import com.fashionsystem.fashion_system.entity.AuditLog;
-import com.fashionsystem.fashion_system.entity.AuditOutbox;
+import com.fashionsystem.fashion_system.audit.AuditLog;
+import com.fashionsystem.fashion_system.audit.AuditOutbox;
 import com.fashionsystem.fashion_system.entity.AuthAuditLog;
 import com.fashionsystem.fashion_system.entity.PasswordResetOtp;
 import com.fashionsystem.fashion_system.payment.PaymentWebhookLog;

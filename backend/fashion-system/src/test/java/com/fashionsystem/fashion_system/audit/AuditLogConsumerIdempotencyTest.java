@@ -1,11 +1,11 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.audit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-import com.fashionsystem.fashion_system.entity.AuditLog;
-import com.fashionsystem.fashion_system.repository.AuditLogRepository;
+import com.fashionsystem.fashion_system.audit.AuditLog;
+import com.fashionsystem.fashion_system.audit.AuditLogRepository;
 import com.fashionsystem.fashion_system.audit.AuditActorType;
 import com.fashionsystem.fashion_system.audit.AuditEvent;
 import java.time.Instant;

@@ -1,11 +1,11 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.audit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fashionsystem.fashion_system.audit.AuditEvent;
 import com.fashionsystem.fashion_system.audit.AuditOperation;
-import com.fashionsystem.fashion_system.entity.AuditOutbox;
-import com.fashionsystem.fashion_system.repository.AuditOutboxRepository;
+import com.fashionsystem.fashion_system.audit.AuditOutbox;
+import com.fashionsystem.fashion_system.audit.AuditOutboxRepository;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import java.util.List;
 import java.util.Map;

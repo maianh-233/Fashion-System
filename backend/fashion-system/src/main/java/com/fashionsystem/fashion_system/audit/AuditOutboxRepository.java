@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.audit;
 
-import com.fashionsystem.fashion_system.entity.AuditOutbox;
+import com.fashionsystem.fashion_system.audit.AuditOutbox;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;

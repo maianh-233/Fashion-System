@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.audit;
 
-import com.fashionsystem.fashion_system.service.AuditLogConsumerPersistence;
+import com.fashionsystem.fashion_system.audit.AuditLogConsumerPersistence;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;

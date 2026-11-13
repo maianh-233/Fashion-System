@@ -1,16 +1,16 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.audit;
 
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.JsonNodeFactory;
-import com.fashionsystem.fashion_system.dto.AuditLogDto;
+import com.fashionsystem.fashion_system.audit.AuditLogDto;
 import com.fashionsystem.fashion_system.audit.*;
-import com.fashionsystem.fashion_system.entity.AuditLog;
-import com.fashionsystem.fashion_system.entity.AuditOutbox;
+import com.fashionsystem.fashion_system.audit.AuditLog;
+import com.fashionsystem.fashion_system.audit.AuditOutbox;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.AuditLogRepository;
-import com.fashionsystem.fashion_system.repository.AuditOutboxRepository;
+import com.fashionsystem.fashion_system.audit.AuditLogRepository;
+import com.fashionsystem.fashion_system.audit.AuditOutboxRepository;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDate;

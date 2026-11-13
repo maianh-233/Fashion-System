@@ -44,6 +44,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
+import com.fashionsystem.fashion_system.audit.AuditLogService;
 
 /** Nghiệp vụ nhân sự có giới hạn dữ liệu theo cửa hàng ở phía server. */
 @Service

@@ -3,7 +3,7 @@ package com.fashionsystem.fashion_system.audit.outbox;
 import com.fashionsystem.fashion_system.audit.AuditEvent;
 import com.fashionsystem.fashion_system.audit.AuditEventPublisher;
 import com.fashionsystem.fashion_system.audit.spool.AuditSpoolWriter;
-import com.fashionsystem.fashion_system.entity.AuditOutbox;
+import com.fashionsystem.fashion_system.audit.AuditOutbox;
 import java.time.Clock;
 import java.util.concurrent.CompletionException;
 import org.springframework.stereotype.Service;

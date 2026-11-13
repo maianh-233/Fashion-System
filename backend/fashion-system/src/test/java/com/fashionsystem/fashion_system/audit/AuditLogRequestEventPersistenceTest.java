@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.audit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -6,7 +6,7 @@ import com.fashionsystem.fashion_system.audit.AuditActorType;
 import com.fashionsystem.fashion_system.audit.AuditChange;
 import com.fashionsystem.fashion_system.audit.AuditEvent;
 import com.fashionsystem.fashion_system.audit.AuditOperation;
-import com.fashionsystem.fashion_system.entity.AuditLog;
+import com.fashionsystem.fashion_system.audit.AuditLog;
 import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.time.LocalDateTime;

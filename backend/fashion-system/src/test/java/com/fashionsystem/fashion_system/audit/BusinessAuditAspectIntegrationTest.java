@@ -6,8 +6,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.config.AuditTransactionConfig;
-import com.fashionsystem.fashion_system.entity.AuditOutbox;
-import com.fashionsystem.fashion_system.repository.AuditOutboxRepository;
+import com.fashionsystem.fashion_system.audit.AuditOutbox;
+import com.fashionsystem.fashion_system.audit.AuditOutboxRepository;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;

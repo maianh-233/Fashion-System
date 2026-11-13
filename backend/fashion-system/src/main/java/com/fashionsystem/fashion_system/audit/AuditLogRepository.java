@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.audit;
 
-import com.fashionsystem.fashion_system.entity.AuditLog;
+import com.fashionsystem.fashion_system.audit.AuditLog;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;

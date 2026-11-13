@@ -1,8 +1,8 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.audit;
 
-import com.fashionsystem.fashion_system.dto.SystemAuditLogDto;
-import com.fashionsystem.fashion_system.entity.AuditLog;
-import com.fashionsystem.fashion_system.repository.AuditLogRepository;
+import com.fashionsystem.fashion_system.audit.SystemAuditLogDto;
+import com.fashionsystem.fashion_system.audit.AuditLog;
+import com.fashionsystem.fashion_system.audit.AuditLogRepository;
 import java.time.LocalDateTime;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;

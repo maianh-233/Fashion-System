@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.audit;
 
-import com.fashionsystem.fashion_system.entity.AuditOutbox;
-import com.fashionsystem.fashion_system.repository.AuditOutboxRepository;
+import com.fashionsystem.fashion_system.audit.AuditOutbox;
+import com.fashionsystem.fashion_system.audit.AuditOutboxRepository;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 import org.aspectj.lang.ProceedingJoinPoint;

@@ -1,10 +1,10 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.audit;
 
 import com.fashionsystem.fashion_system.audit.AuditActorType;
 import com.fashionsystem.fashion_system.audit.AuditEvent;
 import com.fashionsystem.fashion_system.audit.AuditInfrastructure;
-import com.fashionsystem.fashion_system.entity.AuditLog;
-import com.fashionsystem.fashion_system.repository.AuditLogRepository;
+import com.fashionsystem.fashion_system.audit.AuditLog;
+import com.fashionsystem.fashion_system.audit.AuditLogRepository;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import org.springframework.dao.DataIntegrityViolationException;

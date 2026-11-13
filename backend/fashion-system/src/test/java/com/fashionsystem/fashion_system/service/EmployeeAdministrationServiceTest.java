@@ -62,6 +62,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import com.fashionsystem.fashion_system.audit.AuditLogService;
 
 @ExtendWith(MockitoExtension.class)
 class EmployeeAdministrationServiceTest {

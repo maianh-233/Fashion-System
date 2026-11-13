@@ -1,7 +1,7 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.audit;
 
-import com.fashionsystem.fashion_system.dto.SystemAuditLogDto;
-import com.fashionsystem.fashion_system.service.SystemAuditLogQueryService;
+import com.fashionsystem.fashion_system.audit.SystemAuditLogDto;
+import com.fashionsystem.fashion_system.audit.SystemAuditLogQueryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

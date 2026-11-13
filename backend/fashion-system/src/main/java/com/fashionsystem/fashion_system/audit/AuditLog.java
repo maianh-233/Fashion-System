@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.entity;
+package com.fashionsystem.fashion_system.audit;
 
 import com.fashionsystem.fashion_system.audit.AuditActorType;
 import com.fashionsystem.fashion_system.audit.AuditChange;

@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.audit.outbox;
 
-import com.fashionsystem.fashion_system.repository.AuditOutboxRepository;
+import com.fashionsystem.fashion_system.audit.AuditOutboxRepository;
 import java.time.Clock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
