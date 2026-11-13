@@ -3329,6 +3329,7 @@ html[data-theme="light"] .customer-auth .theme-toggle__thumb {
 
 .customer-auth__social-grid {
   display: grid;
+  justify-items: center;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
 }
@@ -5760,7 +5761,7 @@ html[data-theme="light"] .checkout-error { color: #b42318; }
 .checkout-primary-button, .checkout-secondary-button { min-height: 2.5rem; border-radius: 0.6rem; padding: 0 1.1rem; font-size: var(--shop-fs-sm); font-weight: 700; }
 .checkout-primary-button { border: 1px solid var(--customer-page-accent); color: #1c150c; background: var(--customer-page-accent); }
 .checkout-secondary-button { border: 1px solid var(--customer-page-border); color: var(--customer-page-text); background: transparent; }
-.address-map { display: grid; gap: 0.5rem; }
+.address-map { display: grid; gap: 0.5rem; margin-top: 0.9rem; }
 .address-map__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--customer-page-muted); font-size: var(--shop-fs-xs); }
 .address-map__toolbar button { display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid var(--customer-page-border); border-radius: 999px; padding: 0.3rem 0.7rem; color: var(--customer-page-text); font-size: var(--shop-fs-xs); }
 .address-map__toolbar button:hover { border-color: var(--customer-page-accent); color: var(--customer-page-accent); }

@@ -103,7 +103,7 @@ export default function PromotionPage() {
         <aside
           id="promotion-filter-panel"
           className={`
-    customer-filter-panel promotion-filter-panel
+    customer-filter-panel promotion-filter-panel scrollbar-hide
     ${filterOpen ? "translate-x-0" : "-translate-x-full"}
     sm:translate-x-0
   `}

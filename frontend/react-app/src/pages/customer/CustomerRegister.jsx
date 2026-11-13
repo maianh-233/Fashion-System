@@ -58,6 +58,7 @@ export default function CustomerRegister() {
     const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
     if (!container || !clientId) return undefined;
     let active = true;
+    let observer;
     loadGoogleIdentityServices().then((google) => {
       if (!active || !google?.accounts?.id) return;
       google.accounts.id.initialize({
@@ -77,10 +78,22 @@ export default function CustomerRegister() {
           }
         },
       });
-      google.accounts.id.renderButton(container, { theme: "outline", size: "large", text: "signup_with", width: 320 });
+      // Google button has a fixed pixel width (max 400), so match it to the form width and re-render on resize.
+      let renderedWidth = 0;
+      const renderButton = () => {
+        const width = Math.min(400, Math.max(200, Math.floor(container.clientWidth)));
+        if (width === renderedWidth) return;
+        renderedWidth = width;
+        container.replaceChildren();
+        google.accounts.id.renderButton(container, { theme: "outline", size: "large", text: "signup_with", width });
+      };
+      renderButton();
+      observer = new ResizeObserver(renderButton);
+      observer.observe(container);
     }).catch((requestError) => setError(requestError.message));
     return () => {
       active = false;
+      observer?.disconnect();
       container.replaceChildren();
     };
   }, [navigate, notification]);

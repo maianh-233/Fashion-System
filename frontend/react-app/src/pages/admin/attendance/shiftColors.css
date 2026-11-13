@@ -10,7 +10,10 @@
 .shift-chip--zinc { --c: 113 113 122; --ink: #f4f4f5; --ink-light: #27272a; }
 .shift-chip.shift-chip--draft { border-style: dashed; background: rgb(var(--c) / 0.08); }
 
-html[data-theme="light"] .shift-chip { background: rgb(var(--c) / 0.12) !important; border-color: rgb(var(--c) / 0.6) !important; color: var(--ink-light) !important; }
+html[data-theme="light"] .shift-chip { background: rgb(var(--c) / 0.08) !important; border-color: rgb(var(--c) / 0.5) !important; color: var(--ink-light) !important; }
+/* Theme sáng: dòng phụ (địa điểm, ghi chú) giữ độ đậm đủ để đọc, không mờ quá 70%. */
+html[data-theme="light"] .shift-chip .opacity-70,
+html[data-theme="light"] .shift-chip .opacity-80 { opacity: 0.92; }
 html[data-theme="light"] .shift-chip.shift-chip--draft { background: rgb(var(--c) / 0.05) !important; }
 
 /* Nhãn nhỏ trong thẻ ca (Nháp, Đi trễ…): nền trung tính, chữ theo màu thẻ. */

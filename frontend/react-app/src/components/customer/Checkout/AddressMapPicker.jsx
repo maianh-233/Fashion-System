@@ -52,12 +52,19 @@ export default function AddressMapPicker({ value, onChange }) {
     }
     setLocating(true);
     setError("");
+    // Khi trình duyệt chưa trả lời hộp hỏi quyền vị trí, nút sẽ kẹt ở "Đang định vị..."; tự thoát sau 15 giây.
+    const guard = window.setTimeout(() => {
+      setLocating(false);
+      setError("Chưa lấy được vị trí. Hãy bấm Cho phép ở thanh địa chỉ rồi thử lại, hoặc chọn trực tiếp trên bản đồ.");
+    }, 15000);
     navigator.geolocation.getCurrentPosition(
       (result) => {
+        window.clearTimeout(guard);
         setLocating(false);
         pick([result.coords.latitude, result.coords.longitude]);
       },
       () => {
+        window.clearTimeout(guard);
         setLocating(false);
         setError("Không lấy được vị trí. Hãy cho phép truy cập vị trí hoặc chọn trực tiếp trên bản đồ.");
       },
@@ -75,8 +82,9 @@ export default function AddressMapPicker({ value, onChange }) {
       </div>
       <MapContainer center={position || DEFAULT_CENTER} zoom={position ? 16 : 12} scrollWheelZoom className="address-map__canvas">
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png"
+          subdomains="abc"
         />
         <ClickToPlace onPick={pick} />
         <Recenter position={position} />
