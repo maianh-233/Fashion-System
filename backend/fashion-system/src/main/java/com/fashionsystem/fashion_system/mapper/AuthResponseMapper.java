@@ -1,13 +1,14 @@
 package com.fashionsystem.fashion_system.mapper;
 
 import com.fashionsystem.fashion_system.dto.auth.*;
-import com.fashionsystem.fashion_system.entity.Customer;
-import com.fashionsystem.fashion_system.entity.CustomerAccount;
+import com.fashionsystem.fashion_system.customer.Customer;
+import com.fashionsystem.fashion_system.customer.CustomerAccount;
 import com.fashionsystem.fashion_system.entity.User;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.customer.CustomerInfoResponse;
 
 /** Mapping response an toàn cho authentication; không ánh xạ password hash. */
 @Component

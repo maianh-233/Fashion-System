@@ -4,18 +4,18 @@ import com.fashionsystem.fashion_system.config.CacheNames;
 import com.fashionsystem.fashion_system.promotion.PromotionDto;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotionResponse;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotion;
-import com.fashionsystem.fashion_system.entity.CustomerTier;
-import com.fashionsystem.fashion_system.entity.LoyaltyAccount;
-import com.fashionsystem.fashion_system.entity.LoyaltyTransaction;
+import com.fashionsystem.fashion_system.customer.CustomerTier;
+import com.fashionsystem.fashion_system.customer.LoyaltyAccount;
+import com.fashionsystem.fashion_system.customer.LoyaltyTransaction;
 import com.fashionsystem.fashion_system.promotion.Promotion;
 import com.fashionsystem.fashion_system.promotion.PromotionStatus;
 import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.promotion.PromotionMapper;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
-import com.fashionsystem.fashion_system.repository.CustomerTierRepository;
-import com.fashionsystem.fashion_system.repository.LoyaltyAccountRepository;
-import com.fashionsystem.fashion_system.repository.LoyaltyTransactionRepository;
+import com.fashionsystem.fashion_system.customer.CustomerTierRepository;
+import com.fashionsystem.fashion_system.customer.LoyaltyAccountRepository;
+import com.fashionsystem.fashion_system.customer.LoyaltyTransactionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;
 import java.time.LocalDateTime;
@@ -26,7 +26,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.LoyaltyPointLots;
+import com.fashionsystem.fashion_system.customer.LoyaltyPointLots;
 
 /**
  * Khách hàng dùng điểm tích lũy để đổi khuyến mãi loại POINT_REDEMPTION. Mỗi lần đổi trừ điểm, ghi giao dịch

@@ -17,7 +17,7 @@ import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.promotion.PromotionUsage;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
-import com.fashionsystem.fashion_system.repository.CustomerRepository;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.order.OrderItemRepository;
 import com.fashionsystem.fashion_system.order.OrderPromotionRepository;
 import com.fashionsystem.fashion_system.order.OrderRepository;
@@ -52,7 +52,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.inventory.InventoryService;
-import com.fashionsystem.fashion_system.service.LoyaltyEarningService;
+import com.fashionsystem.fashion_system.customer.LoyaltyEarningService;
 
 /**
  * Bán hàng tại quầy: tra cứu biến thể còn hàng, gợi ý voucher, tính tiền realtime và tạo đơn offline.

@@ -9,7 +9,7 @@ import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.promotion.PromotionUsage;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
-import com.fashionsystem.fashion_system.repository.CustomerRepository;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.order.OrderPromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;

@@ -5,7 +5,7 @@ import com.fashionsystem.fashion_system.dto.BrandDto;
 import com.fashionsystem.fashion_system.common.CachedPage;
 import com.fashionsystem.fashion_system.dto.CategoryDto;
 import com.fashionsystem.fashion_system.dto.CollectionDto;
-import com.fashionsystem.fashion_system.dto.CustomerTierDto;
+import com.fashionsystem.fashion_system.customer.CustomerTierDto;
 import com.fashionsystem.fashion_system.dto.DepartmentDto;
 import com.fashionsystem.fashion_system.dto.PositionDto;
 import com.fashionsystem.fashion_system.dto.ProductAttributeDto;

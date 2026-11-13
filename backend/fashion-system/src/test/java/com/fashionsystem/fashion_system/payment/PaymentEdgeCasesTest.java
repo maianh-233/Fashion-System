@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
-import com.fashionsystem.fashion_system.service.LoyaltyEarningService;
+import com.fashionsystem.fashion_system.customer.LoyaltyEarningService;
 import com.fashionsystem.fashion_system.order.OrderAmountCalculator;
 import com.fashionsystem.fashion_system.order.RefundService;
 

@@ -1,12 +1,12 @@
 package com.fashionsystem.fashion_system.order;
 
 import com.fashionsystem.fashion_system.promotion.CustomerPromotion;
-import com.fashionsystem.fashion_system.entity.CustomerTier;
+import com.fashionsystem.fashion_system.customer.CustomerTier;
 import com.fashionsystem.fashion_system.promotion.Promotion;
 import com.fashionsystem.fashion_system.promotion.PromotionStatus;
 import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
-import com.fashionsystem.fashion_system.repository.CustomerTierRepository;
+import com.fashionsystem.fashion_system.customer.CustomerTierRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;

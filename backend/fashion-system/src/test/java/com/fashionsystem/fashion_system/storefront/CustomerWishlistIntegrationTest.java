@@ -3,9 +3,9 @@ package com.fashionsystem.fashion_system.storefront;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.fashionsystem.fashion_system.dto.storefront.WishlistDtos;
+import com.fashionsystem.fashion_system.customer.WishlistDtos;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.service.CustomerWishlistService;
+import com.fashionsystem.fashion_system.customer.CustomerWishlistService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;

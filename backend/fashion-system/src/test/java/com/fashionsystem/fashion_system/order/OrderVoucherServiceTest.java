@@ -20,6 +20,7 @@ import com.fashionsystem.fashion_system.promotion.PromotionProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;
+import com.fashionsystem.fashion_system.customer.CustomerTierRepository;
 
 class OrderVoucherServiceTest {
     final PromotionUsageRepository usages = mock(PromotionUsageRepository.class);

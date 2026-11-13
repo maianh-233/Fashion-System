@@ -19,8 +19,8 @@ class AuditMutationCoverageTest {
                 com.fashionsystem.fashion_system.repository.RolePermissionRepository.class,
                 com.fashionsystem.fashion_system.repository.UserRoleRepository.class,
                 com.fashionsystem.fashion_system.repository.UserPermissionRepository.class,
-                com.fashionsystem.fashion_system.repository.CustomerAddressRepository.class,
-                com.fashionsystem.fashion_system.repository.CustomerTierAssignmentRepository.class}) {
+                com.fashionsystem.fashion_system.customer.CustomerAddressRepository.class,
+                com.fashionsystem.fashion_system.customer.CustomerTierAssignmentRepository.class}) {
             assertThat(repository.getDeclaredMethods()).as(repository.getSimpleName())
                     .noneMatch(method -> method.isAnnotationPresent(org.springframework.data.jpa.repository.Modifying.class));
         }

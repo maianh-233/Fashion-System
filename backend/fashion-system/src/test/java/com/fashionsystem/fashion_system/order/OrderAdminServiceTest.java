@@ -21,6 +21,8 @@ import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.customer.CustomerAddressRepository;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 
 class OrderAdminServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

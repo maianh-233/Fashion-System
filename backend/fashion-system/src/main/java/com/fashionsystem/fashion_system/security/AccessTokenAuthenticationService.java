@@ -1,10 +1,10 @@
 package com.fashionsystem.fashion_system.security;
 
-import com.fashionsystem.fashion_system.entity.Customer;
-import com.fashionsystem.fashion_system.entity.CustomerAccount;
+import com.fashionsystem.fashion_system.customer.Customer;
+import com.fashionsystem.fashion_system.customer.CustomerAccount;
 import com.fashionsystem.fashion_system.entity.User;
-import com.fashionsystem.fashion_system.repository.CustomerAccountRepository;
-import com.fashionsystem.fashion_system.repository.CustomerRepository;
+import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.repository.RevokedTokenRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import com.fashionsystem.fashion_system.service.JwtService;

@@ -22,7 +22,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.LoyaltyEarningService;
+import com.fashionsystem.fashion_system.customer.LoyaltyEarningService;
 
 /** Quản lý yêu cầu hoàn tiền và đồng bộ trạng thái payment/order. */
 @Service

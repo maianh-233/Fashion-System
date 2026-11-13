@@ -15,6 +15,8 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.customer.Customer;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 
 class OrderProcessingServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

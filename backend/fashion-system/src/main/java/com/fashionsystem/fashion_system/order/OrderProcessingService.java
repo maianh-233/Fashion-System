@@ -10,7 +10,7 @@ import com.fashionsystem.fashion_system.order.OrderType;
 import com.fashionsystem.fashion_system.order.Refund;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.CustomerRepository;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.order.OrderCustomerContactRepository;
 import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;

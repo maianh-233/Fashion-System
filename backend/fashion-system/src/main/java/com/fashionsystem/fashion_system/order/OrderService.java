@@ -22,7 +22,7 @@ import com.fashionsystem.fashion_system.order.OrderItemMapper;
 import com.fashionsystem.fashion_system.order.OrderMapper;
 import com.fashionsystem.fashion_system.order.OrderPromotionMapper;
 import com.fashionsystem.fashion_system.order.OrderStatusHistoryMapper;
-import com.fashionsystem.fashion_system.repository.CustomerRepository;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.order.OrderAddressRepository;
 import com.fashionsystem.fashion_system.order.OrderItemRepository;
 import com.fashionsystem.fashion_system.order.OrderPromotionRepository;

@@ -26,6 +26,7 @@ import com.fashionsystem.fashion_system.order.OrderChatRoom;
 import com.fashionsystem.fashion_system.order.OrderChatRoomRepository;
 import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.order.OrderStatus;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 
 class SupportChatServiceTest {
     final OrderChatRoomRepository rooms = mock(OrderChatRoomRepository.class);

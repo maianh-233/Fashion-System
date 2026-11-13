@@ -11,7 +11,7 @@ import com.fashionsystem.fashion_system.entity.Store;
 import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.CustomerRepository;
+import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.order.OrderChatMessageRepository;
 import com.fashionsystem.fashion_system.order.OrderChatRoomRepository;
 import com.fashionsystem.fashion_system.order.OrderRepository;
