@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fashionsystem.fashion_system.dto.storefront.StorefrontDtos;
+import com.fashionsystem.fashion_system.storefront.StorefrontDtos;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.storefront;
 
 import com.fashionsystem.fashion_system.dto.storefront.ReviewDtos;
 import com.fashionsystem.fashion_system.service.ProductReviewService;

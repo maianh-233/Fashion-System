@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.storefront;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

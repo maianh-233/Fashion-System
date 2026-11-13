@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.storefront;
 
-import com.fashionsystem.fashion_system.dto.storefront.StorefrontDtos;
+import com.fashionsystem.fashion_system.storefront.StorefrontDtos;
 import com.fashionsystem.fashion_system.service.ProductRecommendationService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;

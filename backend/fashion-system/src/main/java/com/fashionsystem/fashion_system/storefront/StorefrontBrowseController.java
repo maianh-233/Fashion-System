@@ -1,8 +1,8 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.storefront;
 
-import com.fashionsystem.fashion_system.dto.storefront.StorefrontDtos;
+import com.fashionsystem.fashion_system.storefront.StorefrontDtos;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.service.StorefrontBrowseService;
+import com.fashionsystem.fashion_system.storefront.StorefrontBrowseService;
 import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Set;

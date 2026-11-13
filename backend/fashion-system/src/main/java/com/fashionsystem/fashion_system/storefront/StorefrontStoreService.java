@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.storefront;
 
-import com.fashionsystem.fashion_system.dto.storefront.StorefrontStoreDtos;
+import com.fashionsystem.fashion_system.storefront.StorefrontStoreDtos;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.sql.Array;
 import java.sql.ResultSet;

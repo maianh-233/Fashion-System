@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.dto.storefront;
+package com.fashionsystem.fashion_system.storefront;
 
 import java.math.BigDecimal;
 import java.util.List;

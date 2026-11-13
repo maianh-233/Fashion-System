@@ -15,6 +15,7 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.storefront.StorefrontCatalogService;
 
 /**
  * Giỏ hàng online của khách (bảng {@code cart_items}). Giỏ chỉ lưu biến thể + số lượng + đã chọn; giá, tồn kho và

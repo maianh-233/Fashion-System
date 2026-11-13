@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.dto.storefront.StorefrontDtos;
+import com.fashionsystem.fashion_system.storefront.StorefrontDtos;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;

@@ -1,10 +1,10 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.storefront;
 
-import com.fashionsystem.fashion_system.dto.storefront.StorefrontDtos;
+import com.fashionsystem.fashion_system.storefront.StorefrontDtos;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.service.StorefrontCatalogService;
-import com.fashionsystem.fashion_system.service.StorefrontCatalogService.SearchType;
-import com.fashionsystem.fashion_system.service.StorefrontCatalogService.Sort;
+import com.fashionsystem.fashion_system.storefront.StorefrontCatalogService;
+import com.fashionsystem.fashion_system.storefront.StorefrontCatalogService.SearchType;
+import com.fashionsystem.fashion_system.storefront.StorefrontCatalogService.Sort;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Locale;
