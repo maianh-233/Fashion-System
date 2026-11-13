@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.repository;
 
-import com.fashionsystem.fashion_system.dto.employee.EmployeeSummaryResponse;
+import com.fashionsystem.fashion_system.organization.EmployeeSummaryResponse;
 import com.fashionsystem.fashion_system.entity.User;
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -117,7 +117,7 @@ public interface UserRepository extends BaseRepository<User, UUID> {
             Pageable pageable);
 
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.employee.EmployeeSummaryResponse(
+            select new com.fashionsystem.fashion_system.organization.EmployeeSummaryResponse(
                 count(u),
                 coalesce(sum(case when u.deletedAt is null and u.active = true then 1 else 0 end), 0),
                 coalesce(sum(case when u.deletedAt is null and u.locked = true then 1 else 0 end), 0),

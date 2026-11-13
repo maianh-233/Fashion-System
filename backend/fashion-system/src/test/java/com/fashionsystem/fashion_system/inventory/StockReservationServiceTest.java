@@ -12,7 +12,7 @@ import com.fashionsystem.fashion_system.inventory.StockReservationMapper;
 import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.inventory.StockReservationRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataIntegrityViolationException;

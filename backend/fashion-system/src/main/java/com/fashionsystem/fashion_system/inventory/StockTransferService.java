@@ -5,7 +5,7 @@ import com.fashionsystem.fashion_system.inventory.StockTransferDtos;
 import com.fashionsystem.fashion_system.catalog.ProductVariant;
 import com.fashionsystem.fashion_system.inventory.StockTransfer;
 import com.fashionsystem.fashion_system.inventory.StockTransferItem;
-import com.fashionsystem.fashion_system.entity.Store;
+import com.fashionsystem.fashion_system.organization.Store;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.notification.NotificationPublisher;
 import com.fashionsystem.fashion_system.notification.NotificationRequest;
@@ -15,7 +15,7 @@ import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.inventory.StockTransferItemRepository;
 import com.fashionsystem.fashion_system.inventory.StockTransferRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -43,7 +43,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import com.fashionsystem.fashion_system.security.Permissions;
 import com.fashionsystem.fashion_system.dashboard.DashboardService;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /**
  * Điều chuyển tồn tại quầy giữa cửa hàng: cửa hàng nhận tạo yêu cầu → cửa hàng gửi duyệt và xuất (trừ tồn, hàng

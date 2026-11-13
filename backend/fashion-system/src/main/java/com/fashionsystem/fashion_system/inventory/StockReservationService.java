@@ -7,7 +7,7 @@ import com.fashionsystem.fashion_system.inventory.StockReservationMapper;
 import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.inventory.StockReservationRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Set;

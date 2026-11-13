@@ -8,7 +8,7 @@ import static org.mockito.Mockito.when;
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerSource;
 import com.fashionsystem.fashion_system.entity.PermissionScope;
-import com.fashionsystem.fashion_system.entity.Store;
+import com.fashionsystem.fashion_system.organization.Store;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;

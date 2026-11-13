@@ -1,9 +1,9 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.entity.Store;
+import com.fashionsystem.fashion_system.organization.Store;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
-import com.fashionsystem.fashion_system.repository.StoreStaffRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreStaffRepository;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;

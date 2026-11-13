@@ -18,7 +18,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import com.fashionsystem.fashion_system.catalog.Product;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariant;

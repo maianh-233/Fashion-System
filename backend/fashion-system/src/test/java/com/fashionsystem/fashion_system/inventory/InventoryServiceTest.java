@@ -9,10 +9,11 @@ import org.junit.jupiter.api.*;
 import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.assertj.core.api.Assertions.*;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import com.fashionsystem.fashion_system.service.UserScopeService;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 
 class InventoryServiceTest {
     final InventoryBalanceRepository balances = mock(InventoryBalanceRepository.class);

@@ -27,7 +27,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /**
  * Báo cáo thống kê trên cơ sở dữ liệu thật; so sánh chênh lệch trước/sau khi thêm dữ liệu mẫu nên không phụ thuộc

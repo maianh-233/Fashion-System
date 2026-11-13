@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-import com.fashionsystem.fashion_system.entity.EmploymentType;
+import com.fashionsystem.fashion_system.organization.EmploymentType;
 import com.fashionsystem.fashion_system.common.Gender;
 import java.time.LocalDate;
 import java.util.Set;

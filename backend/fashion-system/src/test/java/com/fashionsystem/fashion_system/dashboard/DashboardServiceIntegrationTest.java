@@ -22,7 +22,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /**
  * Số liệu trang tổng quan trên cơ sở dữ liệu thật; so sánh chênh lệch trước/sau khi thêm dữ liệu mẫu để không phụ

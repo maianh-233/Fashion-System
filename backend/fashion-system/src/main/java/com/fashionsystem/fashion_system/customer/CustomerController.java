@@ -10,7 +10,7 @@ import com.fashionsystem.fashion_system.customer.CustomerSource;
 import com.fashionsystem.fashion_system.security.AuthenticatedCustomer;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import com.fashionsystem.fashion_system.customer.CustomerService;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;

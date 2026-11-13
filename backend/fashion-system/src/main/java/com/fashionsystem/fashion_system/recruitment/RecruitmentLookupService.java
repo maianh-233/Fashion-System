@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.recruitment;
 
-import com.fashionsystem.fashion_system.entity.EmploymentType;
+import com.fashionsystem.fashion_system.organization.EmploymentType;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentAccess.Actor;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.Lookups;
 import com.fashionsystem.fashion_system.recruitment.RecruitmentDtos.Option;

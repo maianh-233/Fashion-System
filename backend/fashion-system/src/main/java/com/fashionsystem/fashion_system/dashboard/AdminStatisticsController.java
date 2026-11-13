@@ -5,7 +5,7 @@ import com.fashionsystem.fashion_system.order.OrderType;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import com.fashionsystem.fashion_system.dashboard.StatisticsPeriod;
 import com.fashionsystem.fashion_system.dashboard.StatisticsService;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;

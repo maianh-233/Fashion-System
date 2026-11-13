@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.inventory;
 
 import com.fashionsystem.fashion_system.inventory.InventoryBalance;
 import com.fashionsystem.fashion_system.inventory.InventoryBalanceId;
-import com.fashionsystem.fashion_system.dto.StoreInventoryStatisticsDto;
+import com.fashionsystem.fashion_system.organization.StoreInventoryStatisticsDto;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -97,7 +97,7 @@ public interface InventoryBalanceRepository extends BaseRepository<InventoryBala
         @Param("stock") String stock,Pageable pageable);
 
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.StoreInventoryStatisticsDto(
+            select new com.fashionsystem.fashion_system.organization.StoreInventoryStatisticsDto(
                 :storeId,
                 max(s.name),
                 count(b),
@@ -116,7 +116,7 @@ public interface InventoryBalanceRepository extends BaseRepository<InventoryBala
             @Param("storeId") UUID storeId, @Param("threshold") int threshold);
 
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.StoreInventoryStatisticsDto(
+            select new com.fashionsystem.fashion_system.organization.StoreInventoryStatisticsDto(
                 b.storeId,
                 max(s.name),
                 count(b),

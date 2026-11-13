@@ -34,7 +34,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.util.StringUtils;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /**
  * Kế toán xử lý các khoản hoàn tiền phát sinh từ thanh toán online: tiền về sau khi đơn đã hủy, khách trả trùng, hủy đơn sau

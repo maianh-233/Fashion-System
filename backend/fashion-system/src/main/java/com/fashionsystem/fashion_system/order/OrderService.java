@@ -31,7 +31,7 @@ import com.fashionsystem.fashion_system.order.OrderStatusHistoryRepository;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

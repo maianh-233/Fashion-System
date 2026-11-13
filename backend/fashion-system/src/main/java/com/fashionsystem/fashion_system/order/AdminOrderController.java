@@ -18,7 +18,7 @@ import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import com.fashionsystem.fashion_system.order.OfflineOrderService;
 import com.fashionsystem.fashion_system.order.OrderAdminService;
 import com.fashionsystem.fashion_system.order.OrderProcessingService;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.List;

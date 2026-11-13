@@ -17,7 +17,7 @@ import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.customer.CustomerTierAssignmentRepository;
 import com.fashionsystem.fashion_system.customer.CustomerTierRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import com.fashionsystem.fashion_system.util.PhoneNormalizer;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -31,7 +31,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import com.fashionsystem.fashion_system.service.UserScope;
 
 @Service

@@ -7,7 +7,7 @@ import com.fashionsystem.fashion_system.notification.NotificationType;
 import com.fashionsystem.fashion_system.notification.PermissionRecipientResolver;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
 import com.fashionsystem.fashion_system.order.OrderRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -19,6 +19,7 @@ import org.mockito.ArgumentCaptor;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
+import com.fashionsystem.fashion_system.organization.Store;
 
 class OrderNotificationTest {
     final OrderNotificationComposer composer = new OrderNotificationComposer();

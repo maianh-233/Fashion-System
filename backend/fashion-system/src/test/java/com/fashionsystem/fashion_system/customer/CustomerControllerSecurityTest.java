@@ -15,7 +15,7 @@ import com.fashionsystem.fashion_system.customer.CustomerAccountRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.customer.CustomerTierAssignmentRepository;
 import com.fashionsystem.fashion_system.customer.CustomerTierRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import com.fashionsystem.fashion_system.customer.CustomerAccessService;
 import com.fashionsystem.fashion_system.customer.CustomerCodeGenerator;
 import com.fashionsystem.fashion_system.customer.CustomerService;

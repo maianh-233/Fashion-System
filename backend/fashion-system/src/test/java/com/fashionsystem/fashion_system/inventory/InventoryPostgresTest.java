@@ -25,12 +25,14 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import org.springframework.transaction.*;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.transaction.support.TransactionTemplate;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import com.fashionsystem.fashion_system.service.UserScopeService;
 import com.fashionsystem.fashion_system.catalog.Product;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariant;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
+import com.fashionsystem.fashion_system.organization.Store;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 
 /** Exercises production SQL upsert, JPA row locking and atomic ledger writes on disposable PostgreSQL. */
 @SpringJUnitConfig(InventoryPostgresTest.Config.class)

@@ -13,10 +13,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import com.fashionsystem.fashion_system.service.UserScopeService;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 
 @Service
 @com.fashionsystem.fashion_system.audit.BusinessAudit("INVENTORY")

@@ -14,7 +14,7 @@ import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.mapper.AuthResponseMapper;
 import com.fashionsystem.fashion_system.repository.RevokedTokenRepository;
 import com.fashionsystem.fashion_system.repository.RoleRepository;
-import com.fashionsystem.fashion_system.repository.UserDepartmentRepository;
+import com.fashionsystem.fashion_system.organization.UserDepartmentRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import com.fashionsystem.fashion_system.repository.UserRoleRepository;
 import com.fashionsystem.fashion_system.validation.AccountRegistrationValidator;

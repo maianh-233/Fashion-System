@@ -7,7 +7,7 @@ import com.fashionsystem.fashion_system.order.Order;
 import com.fashionsystem.fashion_system.order.OrderChatMessage;
 import com.fashionsystem.fashion_system.order.OrderChatRoom;
 import com.fashionsystem.fashion_system.shipping.Shipment;
-import com.fashionsystem.fashion_system.entity.Store;
+import com.fashionsystem.fashion_system.organization.Store;
 import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
@@ -16,7 +16,7 @@ import com.fashionsystem.fashion_system.order.OrderChatMessageRepository;
 import com.fashionsystem.fashion_system.order.OrderChatRoomRepository;
 import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import com.fashionsystem.fashion_system.supportchat.SupportFaqRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import java.time.LocalDateTime;
@@ -39,7 +39,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 import com.fashionsystem.fashion_system.order.OrderPermissions;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /**
  * Hội thoại hỗ trợ đơn hàng: bot theo kịch bản trả lời trước, khi khách cần (hoặc bot không trả lời được) thì

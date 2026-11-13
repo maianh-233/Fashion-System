@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.entity.Store;
+import com.fashionsystem.fashion_system.organization.Store;
 import java.util.UUID;
 
 /** Phạm vi định danh của nhân viên, độc lập với quyền RBAC hiệu lực. */

@@ -28,6 +28,8 @@ import com.fashionsystem.fashion_system.shipping.Shipment;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.shipping.ShipmentStatus;
 import com.fashionsystem.fashion_system.shipping.ShippingWebhookEventRepository;
+import com.fashionsystem.fashion_system.organization.Store;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 
 class OrderShippingServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

@@ -21,7 +21,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /** Kiểm kê trên cơ sở dữ liệu thật; phạm vi cửa hàng được giả lập, dữ liệu rollback sau mỗi test. */
 @SpringBootTest

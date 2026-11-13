@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.exception;
 
-import com.fashionsystem.fashion_system.dto.hierarchy.HierarchyImpactResponse;
+import com.fashionsystem.fashion_system.organization.HierarchyImpactResponse;
 import org.springframework.http.HttpStatus;
 
 public class HierarchyConfirmationRequiredException extends BusinessException {

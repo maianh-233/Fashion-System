@@ -10,6 +10,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 @RestController
 @RequestMapping("/api/inventory")

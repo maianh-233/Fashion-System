@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 import com.fashionsystem.fashion_system.dto.auth.RegisterEmployeeRequest;
-import com.fashionsystem.fashion_system.entity.Department;
+import com.fashionsystem.fashion_system.organization.Department;
 import com.fashionsystem.fashion_system.entity.Role;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import com.fashionsystem.fashion_system.organization.DepartmentRepository;
 
 @ExtendWith(MockitoExtension.class)
 class AccountRegistrationValidatorTest {

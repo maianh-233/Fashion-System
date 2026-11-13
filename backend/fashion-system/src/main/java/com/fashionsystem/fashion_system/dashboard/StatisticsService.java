@@ -9,7 +9,7 @@ import com.fashionsystem.fashion_system.order.OrderType;
 import com.fashionsystem.fashion_system.dashboard.DashboardQueryRepository;
 import com.fashionsystem.fashion_system.dashboard.StatisticsQueryRepository;
 import com.fashionsystem.fashion_system.dashboard.StatisticsQueryRepository.Scope;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -22,7 +22,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /** Báo cáo thống kê theo kỳ, cửa hàng và loại đơn; phạm vi cửa hàng do backend xác định theo nhân viên. */
 @Service

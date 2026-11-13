@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.task;
 
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import com.fashionsystem.fashion_system.service.UserScope;
 import com.fashionsystem.fashion_system.service.UserScopeService;
 import com.fashionsystem.fashion_system.task.WorkTaskDtos.Actions;

@@ -23,6 +23,7 @@ import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.service.UserScopeService;
 import com.fashionsystem.fashion_system.customer.CustomerAddressRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 
 class OrderAdminServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

@@ -13,6 +13,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 
 class WarehouseStoreHttpTest {
     @Test void forgedStoreOnInventoryUrlReturns403FromServiceAuthority() throws Exception {

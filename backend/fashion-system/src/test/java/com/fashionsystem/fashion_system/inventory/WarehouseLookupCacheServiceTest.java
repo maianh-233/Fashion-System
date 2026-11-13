@@ -36,7 +36,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = WarehouseLookupCacheServiceTest.CacheTestConfiguration.class)

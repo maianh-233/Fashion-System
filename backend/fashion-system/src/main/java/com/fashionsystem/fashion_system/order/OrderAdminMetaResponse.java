@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.order;
 
 import com.fashionsystem.fashion_system.order.OrderStatus;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;

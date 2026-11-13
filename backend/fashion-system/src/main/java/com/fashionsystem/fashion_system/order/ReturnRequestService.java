@@ -13,7 +13,7 @@ import com.fashionsystem.fashion_system.catalog.ProductVariant;
 import com.fashionsystem.fashion_system.order.Refund;
 import com.fashionsystem.fashion_system.order.ReturnRequest;
 import com.fashionsystem.fashion_system.order.ReturnRequestItem;
-import com.fashionsystem.fashion_system.entity.Store;
+import com.fashionsystem.fashion_system.organization.Store;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.notification.NotificationPublisher;
 import com.fashionsystem.fashion_system.notification.NotificationRequest;
@@ -29,7 +29,7 @@ import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.order.RefundRepository;
 import com.fashionsystem.fashion_system.order.ReturnRequestItemRepository;
 import com.fashionsystem.fashion_system.order.ReturnRequestRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -58,7 +58,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import com.fashionsystem.fashion_system.security.Permissions;
 import com.fashionsystem.fashion_system.inventory.InventoryService;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /**
  * Đổi / trả hàng. Khách gửi yêu cầu cho đơn đã hoàn thành trong {@value ReturnDtos#WINDOW_DAYS} ngày; cửa hàng

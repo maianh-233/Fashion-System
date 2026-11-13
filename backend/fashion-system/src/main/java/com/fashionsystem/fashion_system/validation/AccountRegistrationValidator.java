@@ -10,6 +10,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.organization.DepartmentRepository;
 
 /** Business validation và batch lookup dùng chung cho các luồng đăng ký tài khoản. */
 @Component

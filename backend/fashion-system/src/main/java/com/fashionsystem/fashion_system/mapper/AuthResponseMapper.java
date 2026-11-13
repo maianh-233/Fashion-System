@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
 import com.fashionsystem.fashion_system.customer.CustomerInfoResponse;
+import com.fashionsystem.fashion_system.organization.EmployeeRegistrationResponse;
 
 /** Mapping response an toàn cho authentication; không ánh xạ password hash. */
 @Component

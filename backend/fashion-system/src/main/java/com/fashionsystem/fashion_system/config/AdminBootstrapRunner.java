@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.config;
 
-import com.fashionsystem.fashion_system.entity.EmploymentStatus;
+import com.fashionsystem.fashion_system.organization.EmploymentStatus;
 import com.fashionsystem.fashion_system.entity.Role;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.entity.UserRole;

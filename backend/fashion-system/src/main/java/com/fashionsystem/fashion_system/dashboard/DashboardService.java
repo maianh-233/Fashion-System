@@ -4,7 +4,7 @@ import com.fashionsystem.fashion_system.dashboard.DashboardResponse;
 import com.fashionsystem.fashion_system.dashboard.DashboardResponse.MonthStats;
 import com.fashionsystem.fashion_system.dashboard.DashboardResponse.RevenuePoint;
 import com.fashionsystem.fashion_system.dashboard.DashboardQueryRepository;
-import com.fashionsystem.fashion_system.repository.StoreRepository;
+import com.fashionsystem.fashion_system.organization.StoreRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
 import com.fashionsystem.fashion_system.order.OrderPermissions;
-import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.organization.StoreAccessService;
 
 /** Trang tổng quan quản trị: chỉ số tháng, biểu đồ doanh thu và các danh sách gần đây theo phạm vi nhân viên. */
 @Service
