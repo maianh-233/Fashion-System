@@ -12,7 +12,7 @@ import com.fashionsystem.fashion_system.dto.order.CustomerOrderResponse;
 import com.fashionsystem.fashion_system.dto.order.OnlineCheckoutRequest;
 import com.fashionsystem.fashion_system.dto.order.OnlineOrderPlacedResponse;
 import com.fashionsystem.fashion_system.dto.order.OnlineQuoteResponse;
-import com.fashionsystem.fashion_system.dto.order.VoucherOptionResponse;
+import com.fashionsystem.fashion_system.promotion.VoucherOptionResponse;
 import com.fashionsystem.fashion_system.security.AuthenticatedCustomer;
 import com.fashionsystem.fashion_system.service.OnlineOrderService;
 import jakarta.validation.Valid;

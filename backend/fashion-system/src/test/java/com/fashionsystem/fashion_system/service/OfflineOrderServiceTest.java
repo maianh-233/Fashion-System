@@ -20,6 +20,13 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import com.fashionsystem.fashion_system.payment.PaymentRepository;
+import com.fashionsystem.fashion_system.promotion.CustomerPromotion;
+import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
+import com.fashionsystem.fashion_system.promotion.Promotion;
+import com.fashionsystem.fashion_system.promotion.PromotionRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionStatus;
+import com.fashionsystem.fashion_system.promotion.PromotionType;
+import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;
 
 class OfflineOrderServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

@@ -1,18 +1,18 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.dto.order.VoucherOptionResponse;
-import com.fashionsystem.fashion_system.entity.CustomerPromotion;
+import com.fashionsystem.fashion_system.promotion.VoucherOptionResponse;
+import com.fashionsystem.fashion_system.promotion.CustomerPromotion;
 import com.fashionsystem.fashion_system.entity.Order;
 import com.fashionsystem.fashion_system.entity.OrderPromotion;
-import com.fashionsystem.fashion_system.entity.Promotion;
-import com.fashionsystem.fashion_system.entity.PromotionType;
-import com.fashionsystem.fashion_system.entity.PromotionUsage;
+import com.fashionsystem.fashion_system.promotion.Promotion;
+import com.fashionsystem.fashion_system.promotion.PromotionType;
+import com.fashionsystem.fashion_system.promotion.PromotionUsage;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.CustomerPromotionRepository;
+import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
 import com.fashionsystem.fashion_system.repository.CustomerRepository;
 import com.fashionsystem.fashion_system.repository.OrderPromotionRepository;
-import com.fashionsystem.fashion_system.repository.PromotionRepository;
-import com.fashionsystem.fashion_system.repository.PromotionUsageRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;
 import com.fashionsystem.fashion_system.service.OrderPricingCalculator.LineInput;
 import com.fashionsystem.fashion_system.service.OrderPricingCalculator.LineResult;
 import com.fashionsystem.fashion_system.service.OrderPricingCalculator.ProductPromotion;
@@ -33,6 +33,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.promotion.PromotionService;
 
 /**
  * Phần tính tiền dùng chung cho đơn tại quầy và đơn online: chọn voucher theo quy tắc cộng dồn,

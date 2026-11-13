@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.marketing;
 
 import com.fashionsystem.fashion_system.audit.BusinessAudit;
-import com.fashionsystem.fashion_system.service.MarketingAudienceSql;
+import com.fashionsystem.fashion_system.promotion.MarketingAudienceSql;
 import com.fashionsystem.fashion_system.util.DbTimes;
 import java.sql.Types;
 import java.time.LocalDateTime;

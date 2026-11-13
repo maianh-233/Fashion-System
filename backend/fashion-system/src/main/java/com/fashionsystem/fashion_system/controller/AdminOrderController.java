@@ -13,7 +13,7 @@ import com.fashionsystem.fashion_system.entity.OrderStatus;
 import com.fashionsystem.fashion_system.entity.OrderType;
 import com.fashionsystem.fashion_system.dto.order.PosProductRow;
 import com.fashionsystem.fashion_system.dto.order.PosVariantRow;
-import com.fashionsystem.fashion_system.dto.order.VoucherOptionResponse;
+import com.fashionsystem.fashion_system.promotion.VoucherOptionResponse;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
 import com.fashionsystem.fashion_system.service.OfflineOrderService;
 import com.fashionsystem.fashion_system.service.OrderAdminService;

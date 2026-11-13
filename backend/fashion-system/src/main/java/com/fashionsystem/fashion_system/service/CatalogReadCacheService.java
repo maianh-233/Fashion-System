@@ -13,7 +13,7 @@ import com.fashionsystem.fashion_system.dto.ProductDto;
 import com.fashionsystem.fashion_system.dto.ProductImageDto;
 import com.fashionsystem.fashion_system.dto.ProductTagDto;
 import com.fashionsystem.fashion_system.dto.ProductVariantDto;
-import com.fashionsystem.fashion_system.dto.PromotionDto;
+import com.fashionsystem.fashion_system.promotion.PromotionDto;
 import com.fashionsystem.fashion_system.dto.StoreDto;
 import com.fashionsystem.fashion_system.dto.SupplierDto;
 import com.fashionsystem.fashion_system.dto.WarehouseLookupDto;

@@ -7,7 +7,7 @@ import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.Audience
 import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.Campaign;
 import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.Dispatch;
 import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.DispatchActions;
-import com.fashionsystem.fashion_system.service.MarketingAudienceSql;
+import com.fashionsystem.fashion_system.promotion.MarketingAudienceSql;
 import com.fashionsystem.fashion_system.util.DbTimes;
 import java.sql.ResultSet;
 import java.sql.SQLException;

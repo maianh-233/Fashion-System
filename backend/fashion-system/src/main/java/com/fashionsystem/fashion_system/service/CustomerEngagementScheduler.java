@@ -4,6 +4,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.promotion.BirthdayVoucherService;
+import com.fashionsystem.fashion_system.promotion.PromotionService;
 
 /**
  * Job chăm sóc khách: phát voucher sinh nhật và nhắc giỏ hàng bị bỏ quên. Cả hai đều idempotent (đã phát / đã nhắc

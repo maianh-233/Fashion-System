@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.promotion.PromotionService;
 
 /** Tích điểm theo đơn và trừ khi hoàn tiền trên cơ sở dữ liệu thật; dữ liệu mẫu rollback sau mỗi test. */
 @SpringBootTest

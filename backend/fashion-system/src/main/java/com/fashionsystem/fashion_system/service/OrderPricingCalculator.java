@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.entity.Promotion;
+import com.fashionsystem.fashion_system.promotion.Promotion;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;

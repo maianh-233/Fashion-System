@@ -7,14 +7,14 @@ import static org.mockito.Mockito.doCallRealMethod;
 import static org.mockito.Mockito.doThrow;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
-import com.fashionsystem.fashion_system.dto.promotion.VoucherCampaignDtos;
+import com.fashionsystem.fashion_system.promotion.VoucherCampaignDtos;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.AudienceCriteria;
 import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.CampaignRequest;
 import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.Dispatch;
 import com.fashionsystem.fashion_system.marketing.MarketingCampaignDtos.DispatchRequest;
 import com.fashionsystem.fashion_system.notification.NotificationPersistenceService;
-import com.fashionsystem.fashion_system.service.VoucherCampaignService;
+import com.fashionsystem.fashion_system.promotion.VoucherCampaignService;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

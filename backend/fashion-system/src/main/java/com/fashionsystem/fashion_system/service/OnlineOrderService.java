@@ -9,7 +9,7 @@ import com.fashionsystem.fashion_system.dto.order.OnlineOrderPlacedResponse;
 import com.fashionsystem.fashion_system.dto.order.OnlineQuoteResponse;
 import com.fashionsystem.fashion_system.dto.order.OrderDetailResponse;
 import com.fashionsystem.fashion_system.dto.order.PosVariantRow;
-import com.fashionsystem.fashion_system.dto.order.VoucherOptionResponse;
+import com.fashionsystem.fashion_system.promotion.VoucherOptionResponse;
 import com.fashionsystem.fashion_system.entity.CustomerAddress;
 import com.fashionsystem.fashion_system.entity.InventoryBalance;
 import com.fashionsystem.fashion_system.entity.Order;
@@ -53,6 +53,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.promotion.FlashSaleService;
 
 /**
  * Đơn online phía khách: tính tiền, phân cửa hàng theo tọa độ, đặt đơn (trừ tồn online ngay), xem và hủy.
@@ -393,7 +394,7 @@ public class OnlineOrderService {
     /** Mã hiển thị cho phần giảm của dòng: mã khuyến mãi sản phẩm, hoặc nhãn flash sale khi chỉ có giảm flash. */
     private static String lineLabel(LineResult line) {
         if (line.promotion() != null) return line.promotion().getCode();
-        return line.flashDiscount().signum() > 0 ? com.fashionsystem.fashion_system.dto.FlashSaleDtos.LINE_LABEL : null;
+        return line.flashDiscount().signum() > 0 ? com.fashionsystem.fashion_system.promotion.FlashSaleDtos.LINE_LABEL : null;
     }
 
     /** Dòng của một phần đơn và phần ưu đãi hạng nằm trong giảm giá của các dòng đó. */

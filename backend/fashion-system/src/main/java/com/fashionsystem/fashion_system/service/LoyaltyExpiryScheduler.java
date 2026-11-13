@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.promotion.PromotionService;
 
 /** Hằng ngày: cho hết hạn điểm đã tới hạn (sau nửa đêm) và nhắc khách có điểm sắp hết hạn (buổi sáng). */
 @Slf4j

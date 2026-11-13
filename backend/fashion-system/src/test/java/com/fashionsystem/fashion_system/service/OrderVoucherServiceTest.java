@@ -1,8 +1,8 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.entity.Promotion;
-import com.fashionsystem.fashion_system.entity.PromotionStatus;
-import com.fashionsystem.fashion_system.entity.PromotionType;
+import com.fashionsystem.fashion_system.promotion.Promotion;
+import com.fashionsystem.fashion_system.promotion.PromotionStatus;
+import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.repository.*;
 import com.fashionsystem.fashion_system.service.OrderVoucherService.CustomerContext;
 import com.fashionsystem.fashion_system.service.OrderVoucherService.Targets;
@@ -15,6 +15,11 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
+import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionProductRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;
 
 class OrderVoucherServiceTest {
     final PromotionUsageRepository usages = mock(PromotionUsageRepository.class);

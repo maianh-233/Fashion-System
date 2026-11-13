@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.dto.order;
 
-import com.fashionsystem.fashion_system.entity.PromotionType;
+import com.fashionsystem.fashion_system.promotion.PromotionType;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;

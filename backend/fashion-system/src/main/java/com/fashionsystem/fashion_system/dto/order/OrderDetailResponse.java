@@ -3,7 +3,7 @@ package com.fashionsystem.fashion_system.dto.order;
 import com.fashionsystem.fashion_system.entity.OrderActorType;
 import com.fashionsystem.fashion_system.entity.OrderStatus;
 import com.fashionsystem.fashion_system.entity.OrderType;
-import com.fashionsystem.fashion_system.entity.PromotionType;
+import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.shipping.ShipmentStatus;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

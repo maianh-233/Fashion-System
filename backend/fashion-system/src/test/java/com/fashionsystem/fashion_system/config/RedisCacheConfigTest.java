@@ -12,7 +12,7 @@ import com.fashionsystem.fashion_system.dto.AuthorizationAdministrationDto.RoleP
 import com.fashionsystem.fashion_system.common.CachedPage;
 import com.fashionsystem.fashion_system.dto.ModuleDto;
 import com.fashionsystem.fashion_system.dto.ProductDto;
-import com.fashionsystem.fashion_system.dto.PromotionDto;
+import com.fashionsystem.fashion_system.promotion.PromotionDto;
 import com.fashionsystem.fashion_system.dto.EffectivePermissionDto;
 import com.fashionsystem.fashion_system.dto.RoleDto;
 import com.fashionsystem.fashion_system.dto.UserPermissionDto;

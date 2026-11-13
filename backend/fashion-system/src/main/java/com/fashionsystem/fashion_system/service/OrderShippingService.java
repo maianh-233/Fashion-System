@@ -35,6 +35,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.promotion.PromotionService;
 
 /**
  * Giao đơn cho bên vận chuyển và xử lý trạng thái hãng báo về. Chỉ phụ thuộc {@link ShippingProvider}.

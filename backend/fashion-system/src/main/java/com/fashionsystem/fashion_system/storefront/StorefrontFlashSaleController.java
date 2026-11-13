@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.storefront;
 
-import com.fashionsystem.fashion_system.dto.FlashSaleDtos;
-import com.fashionsystem.fashion_system.service.FlashSaleService;
+import com.fashionsystem.fashion_system.promotion.FlashSaleDtos;
+import com.fashionsystem.fashion_system.promotion.FlashSaleService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

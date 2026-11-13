@@ -1,16 +1,16 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.entity.CustomerPromotion;
+import com.fashionsystem.fashion_system.promotion.CustomerPromotion;
 import com.fashionsystem.fashion_system.entity.CustomerTier;
-import com.fashionsystem.fashion_system.entity.Promotion;
-import com.fashionsystem.fashion_system.entity.PromotionStatus;
-import com.fashionsystem.fashion_system.entity.PromotionType;
-import com.fashionsystem.fashion_system.repository.CustomerPromotionRepository;
+import com.fashionsystem.fashion_system.promotion.Promotion;
+import com.fashionsystem.fashion_system.promotion.PromotionStatus;
+import com.fashionsystem.fashion_system.promotion.PromotionType;
+import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
 import com.fashionsystem.fashion_system.repository.CustomerTierRepository;
-import com.fashionsystem.fashion_system.repository.PromotionProductRepository;
-import com.fashionsystem.fashion_system.repository.PromotionRepository;
-import com.fashionsystem.fashion_system.repository.PromotionTierRepository;
-import com.fashionsystem.fashion_system.repository.PromotionUsageRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionProductRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -26,6 +26,7 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.promotion.PromotionService;
 
 /**
  * Điều kiện dùng voucher khi bán hàng, theo đúng quy tắc của module khuyến mãi:

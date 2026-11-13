@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.entity.Promotion;
-import com.fashionsystem.fashion_system.entity.PromotionType;
+import com.fashionsystem.fashion_system.promotion.Promotion;
+import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.service.OrderPricingCalculator.LineInput;
 import com.fashionsystem.fashion_system.service.OrderPricingCalculator.ProductPromotion;
 import java.math.BigDecimal;

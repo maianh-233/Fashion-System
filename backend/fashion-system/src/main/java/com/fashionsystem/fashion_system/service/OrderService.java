@@ -15,7 +15,7 @@ import com.fashionsystem.fashion_system.entity.OrderPromotion;
 import com.fashionsystem.fashion_system.entity.OrderStatusHistory;
 import com.fashionsystem.fashion_system.entity.Product;
 import com.fashionsystem.fashion_system.entity.ProductVariant;
-import com.fashionsystem.fashion_system.entity.Promotion;
+import com.fashionsystem.fashion_system.promotion.Promotion;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.mapper.OrderAddressMapper;
 import com.fashionsystem.fashion_system.mapper.OrderItemMapper;
@@ -30,7 +30,7 @@ import com.fashionsystem.fashion_system.repository.OrderRepository;
 import com.fashionsystem.fashion_system.repository.OrderStatusHistoryRepository;
 import com.fashionsystem.fashion_system.repository.ProductRepository;
 import com.fashionsystem.fashion_system.repository.ProductVariantRepository;
-import com.fashionsystem.fashion_system.repository.PromotionRepository;
+import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import java.math.BigDecimal;
@@ -45,6 +45,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.promotion.PromotionService;
 
 /** Quản lý aggregate đơn hàng, dòng hàng, địa chỉ, khuyến mãi và lịch sử trạng thái. */
 @Service
