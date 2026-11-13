@@ -1,9 +1,9 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.filestorage;
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 import com.fashionsystem.fashion_system.config.StorageProperties;
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.io.IOException;
 import java.net.URI;

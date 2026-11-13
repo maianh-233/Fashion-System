@@ -4,7 +4,7 @@ import com.fashionsystem.fashion_system.config.CacheNames;
 import com.fashionsystem.fashion_system.dto.BrandDto;
 import com.fashionsystem.fashion_system.dto.CollectionDto;
 import com.fashionsystem.fashion_system.dto.ProductDto;
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.mapper.BrandMapper;
 import com.fashionsystem.fashion_system.mapper.CollectionMapper;
@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
+import com.fashionsystem.fashion_system.filestorage.StorageService;
 
 /** Stores catalog media through the existing Cloudinary adapter. */
 @Service

@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.filestorage;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -12,7 +12,7 @@ import static org.mockito.Mockito.when;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.Uploader;
 import com.fashionsystem.fashion_system.config.StorageProperties;
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;

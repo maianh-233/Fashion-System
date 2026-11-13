@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.filestorage;
 
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import org.springframework.web.multipart.MultipartFile;
 
 /** Reusable boundary for validated image storage. */

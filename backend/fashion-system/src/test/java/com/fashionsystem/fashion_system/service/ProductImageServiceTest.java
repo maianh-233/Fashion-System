@@ -10,7 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.dto.ProductImageDto;
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import com.fashionsystem.fashion_system.entity.ProductImage;
 import com.fashionsystem.fashion_system.entity.ProductVariant;
 import com.fashionsystem.fashion_system.mapper.ProductImageMapper;
@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
 import org.springframework.mock.web.MockMultipartFile;
+import com.fashionsystem.fashion_system.filestorage.StorageService;
 
 /** Catches persistence of client-owned image metadata and missing Cloudinary compensation. */
 class ProductImageServiceTest {

@@ -8,7 +8,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import com.fashionsystem.fashion_system.dto.storefront.ReviewDtos;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import java.math.BigDecimal;
@@ -25,6 +25,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.filestorage.StorageService;
 
 /** Đánh giá sản phẩm trên cơ sở dữ liệu thật; mọi dữ liệu do test tạo và rollback sau mỗi test. */
 @SpringBootTest

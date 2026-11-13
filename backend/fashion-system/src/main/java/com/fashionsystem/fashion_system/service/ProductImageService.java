@@ -3,7 +3,7 @@ package com.fashionsystem.fashion_system.service;
 import com.fashionsystem.fashion_system.config.CacheKeys;
 import com.fashionsystem.fashion_system.config.CacheNames;
 import com.fashionsystem.fashion_system.dto.ProductImageDto;
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import com.fashionsystem.fashion_system.entity.ProductImage;
 import com.fashionsystem.fashion_system.entity.ProductVariant;
 import com.fashionsystem.fashion_system.exception.BusinessException;
@@ -18,6 +18,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import com.fashionsystem.fashion_system.filestorage.StorageService;
 
 /** Manages Product images whose URL and provider id originate only from Cloudinary. */
 @Service

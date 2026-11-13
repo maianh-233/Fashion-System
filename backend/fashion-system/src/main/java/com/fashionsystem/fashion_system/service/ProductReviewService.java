@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.service;
 
 import com.fashionsystem.fashion_system.audit.BusinessAudit;
-import com.fashionsystem.fashion_system.dto.StorageUploadResult;
+import com.fashionsystem.fashion_system.filestorage.StorageUploadResult;
 import com.fashionsystem.fashion_system.dto.storefront.ReviewDtos;
 import com.fashionsystem.fashion_system.entity.ProductReview;
 import com.fashionsystem.fashion_system.entity.ProductReviewImage;
@@ -31,6 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
+import com.fashionsystem.fashion_system.filestorage.StorageService;
 
 /**
  * Đánh giá sản phẩm. Ghi qua JPA (để business audit ghi lại việc tạo, ẩn, trả lời); đọc bằng SQL, không audit.
