@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.service;
 
 import com.fashionsystem.fashion_system.config.CacheNames;
 import com.fashionsystem.fashion_system.dto.BrandDto;
-import com.fashionsystem.fashion_system.dto.CachedPage;
+import com.fashionsystem.fashion_system.common.CachedPage;
 import com.fashionsystem.fashion_system.dto.CategoryDto;
 import com.fashionsystem.fashion_system.dto.CollectionDto;
 import com.fashionsystem.fashion_system.dto.CustomerTierDto;

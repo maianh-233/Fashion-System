@@ -7,6 +7,7 @@ import java.util.Collection;
 import java.util.List;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 /**
  * Cung cấp các thao tác CRUD cơ bản cho Role.

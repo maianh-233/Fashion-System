@@ -9,7 +9,7 @@ import com.fashionsystem.fashion_system.dto.AuthorizationAdministrationDto.Catal
 import com.fashionsystem.fashion_system.dto.AuthorizationAdministrationDto.CatalogPermission;
 import com.fashionsystem.fashion_system.dto.AuthorizationAdministrationDto.RoleDetails;
 import com.fashionsystem.fashion_system.dto.AuthorizationAdministrationDto.RolePermissionView;
-import com.fashionsystem.fashion_system.dto.CachedPage;
+import com.fashionsystem.fashion_system.common.CachedPage;
 import com.fashionsystem.fashion_system.dto.ModuleDto;
 import com.fashionsystem.fashion_system.dto.ProductDto;
 import com.fashionsystem.fashion_system.dto.PromotionDto;

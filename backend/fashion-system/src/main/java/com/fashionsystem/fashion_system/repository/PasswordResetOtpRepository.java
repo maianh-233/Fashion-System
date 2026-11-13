@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import jakarta.persistence.LockModeType;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 /** Truy cập OTP quên mật khẩu. */
 public interface PasswordResetOtpRepository extends BaseRepository<PasswordResetOtp, UUID> {

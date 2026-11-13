@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 /**
  * Cung cấp các thao tác CRUD cơ bản cho GoodsIssueItem.

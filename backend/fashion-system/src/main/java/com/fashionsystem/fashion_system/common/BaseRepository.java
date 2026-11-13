@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.common;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.NoRepositoryBean;

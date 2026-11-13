@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 public interface CustomerRepository extends BaseRepository<Customer, UUID> {
     Optional<Customer> findByNormalizedPhone(String normalizedPhone);

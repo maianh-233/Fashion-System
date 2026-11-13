@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 public interface UserDepartmentRepository extends BaseRepository<UserDepartment, UserDepartmentId> {
     List<UserDepartment> findAllByUserId(UUID userId);

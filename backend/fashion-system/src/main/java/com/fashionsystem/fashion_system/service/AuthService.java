@@ -16,7 +16,7 @@ import com.fashionsystem.fashion_system.config.AuthProperties;
 import com.fashionsystem.fashion_system.dto.auth.AuthResponse;
 import com.fashionsystem.fashion_system.dto.auth.EmployeeRegistrationResponse;
 import com.fashionsystem.fashion_system.dto.auth.LoginRequest;
-import com.fashionsystem.fashion_system.dto.auth.MessageResponse;
+import com.fashionsystem.fashion_system.common.MessageResponse;
 import com.fashionsystem.fashion_system.dto.auth.RegisterAdminRequest;
 import com.fashionsystem.fashion_system.dto.auth.RegisterEmployeeRequest;
 import com.fashionsystem.fashion_system.entity.EmploymentStatus;

@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 public interface ReturnRequestRepository extends BaseRepository<ReturnRequest, UUID> {
     List<ReturnRequest> findAllByCustomerIdOrderByCreatedAtDesc(UUID customerId);

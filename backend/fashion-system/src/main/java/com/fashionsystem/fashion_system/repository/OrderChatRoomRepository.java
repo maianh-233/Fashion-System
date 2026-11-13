@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 /** Hội thoại hỗ trợ đơn hàng. */
 public interface OrderChatRoomRepository extends BaseRepository<OrderChatRoom, UUID> {

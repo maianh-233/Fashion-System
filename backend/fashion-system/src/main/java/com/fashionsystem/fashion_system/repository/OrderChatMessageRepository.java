@@ -4,6 +4,7 @@ import com.fashionsystem.fashion_system.entity.OrderChatMessage;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Pageable;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 /** Tin nhắn hội thoại hỗ trợ. */
 public interface OrderChatMessageRepository extends BaseRepository<OrderChatMessage, UUID> {

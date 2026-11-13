@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.dto;
+package com.fashionsystem.fashion_system.common;
 
 import java.util.ArrayList;
 import java.util.List;

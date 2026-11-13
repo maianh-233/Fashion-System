@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.dto.profile;
 
-import com.fashionsystem.fashion_system.entity.Gender;
+import com.fashionsystem.fashion_system.common.Gender;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 

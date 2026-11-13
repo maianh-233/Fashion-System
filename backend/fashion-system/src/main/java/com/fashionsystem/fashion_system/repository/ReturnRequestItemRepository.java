@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 public interface ReturnRequestItemRepository extends BaseRepository<ReturnRequestItem, UUID> {
     List<ReturnRequestItem> findAllByRequestIdIn(Collection<UUID> requestIds);

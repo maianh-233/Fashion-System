@@ -8,7 +8,7 @@ import com.fashionsystem.fashion_system.service.CustomerAuthService;
 import com.fashionsystem.fashion_system.service.CustomerRefreshTokenService;
 import com.fashionsystem.fashion_system.config.CustomerRefreshTokenCookieService;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.dto.auth.MessageResponse;
+import com.fashionsystem.fashion_system.common.MessageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

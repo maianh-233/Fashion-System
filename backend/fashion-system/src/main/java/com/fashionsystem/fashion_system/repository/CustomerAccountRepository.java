@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 /** Persistence riêng của tài khoản đăng nhập Customer. */
 public interface CustomerAccountRepository extends BaseRepository<CustomerAccount, UUID> {

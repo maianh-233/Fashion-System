@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.service;
 
 import com.fashionsystem.fashion_system.config.PasswordResetProperties;
-import com.fashionsystem.fashion_system.dto.auth.MessageResponse;
+import com.fashionsystem.fashion_system.common.MessageResponse;
 import com.fashionsystem.fashion_system.dto.auth.PasswordResetOtpRequest;
 import com.fashionsystem.fashion_system.dto.auth.ResetPasswordRequest;
 import com.fashionsystem.fashion_system.dto.auth.VerifyPasswordResetOtpRequest;

@@ -130,7 +130,7 @@ public class CustomerAuthService {
     }
 
     @Transactional
-    public com.fashionsystem.fashion_system.dto.auth.MessageResponse logout(String token) {
+    public com.fashionsystem.fashion_system.common.MessageResponse logout(String token) {
         if (token != null && !token.isBlank()) {
             try {
                 if (JwtService.ACCOUNT_TYPE_CUSTOMER.equals(jwtService.extractAccountType(token))) {
@@ -146,7 +146,7 @@ public class CustomerAuthService {
                 // Refresh revocation remains authoritative when the access token is expired or malformed.
             }
         }
-        return new com.fashionsystem.fashion_system.dto.auth.MessageResponse(
+        return new com.fashionsystem.fashion_system.common.MessageResponse(
                 "Đăng xuất khách hàng thành công");
     }
 

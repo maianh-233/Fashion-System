@@ -4,6 +4,7 @@ import com.fashionsystem.fashion_system.entity.Module;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 public interface ModuleRepository extends BaseRepository<Module, UUID> {
     Optional<Module> findByCode(String code);

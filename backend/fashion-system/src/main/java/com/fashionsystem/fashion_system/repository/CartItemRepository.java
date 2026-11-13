@@ -8,6 +8,7 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.fashionsystem.fashion_system.common.BaseRepository;
 
 public interface CartItemRepository extends BaseRepository<CartItem, UUID> {
     List<CartItem> findAllByCustomerIdOrderByCreatedAtAsc(UUID customerId);
