@@ -10,7 +10,7 @@ import com.fashionsystem.fashion_system.inventory.StockReservationDto;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.inventory.StockReservationMapper;
 import com.fashionsystem.fashion_system.order.OrderRepository;
-import com.fashionsystem.fashion_system.repository.ProductVariantRepository;
+import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.inventory.StockReservationRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
 import java.util.UUID;

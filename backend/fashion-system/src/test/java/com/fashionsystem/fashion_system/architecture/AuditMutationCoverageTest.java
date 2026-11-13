@@ -13,9 +13,9 @@ class AuditMutationCoverageTest {
     @Test
     void businessBulkRepositoriesUseEntityCallbacksExceptRecordedInventoryInitialization() {
         for (Class<?> repository : new Class<?>[]{
-                com.fashionsystem.fashion_system.repository.ProductRepository.class,
-                com.fashionsystem.fashion_system.repository.ProductVariantRepository.class,
-                com.fashionsystem.fashion_system.repository.ProductImageRepository.class,
+                com.fashionsystem.fashion_system.catalog.ProductRepository.class,
+                com.fashionsystem.fashion_system.catalog.ProductVariantRepository.class,
+                com.fashionsystem.fashion_system.catalog.ProductImageRepository.class,
                 com.fashionsystem.fashion_system.repository.RolePermissionRepository.class,
                 com.fashionsystem.fashion_system.repository.UserRoleRepository.class,
                 com.fashionsystem.fashion_system.repository.UserPermissionRepository.class,

@@ -13,8 +13,11 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.CatalogReadCacheService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.catalog.CategoryRepository;
+import com.fashionsystem.fashion_system.catalog.ProductRepository;
+import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 
 /** Minimal catalog projections for warehouse operators; never grants catalog editing privileges. */
 @Service

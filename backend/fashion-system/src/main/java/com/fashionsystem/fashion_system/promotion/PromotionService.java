@@ -5,7 +5,7 @@ import com.fashionsystem.fashion_system.config.CacheNames;
 import com.fashionsystem.fashion_system.promotion.PromotionDto;
 import com.fashionsystem.fashion_system.promotion.PromotionRequest;
 import com.fashionsystem.fashion_system.customer.CustomerTier;
-import com.fashionsystem.fashion_system.entity.Product;
+import com.fashionsystem.fashion_system.catalog.Product;
 import com.fashionsystem.fashion_system.promotion.Promotion;
 import com.fashionsystem.fashion_system.promotion.PromotionProduct;
 import com.fashionsystem.fashion_system.promotion.PromotionStatus;
@@ -15,7 +15,7 @@ import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.promotion.PromotionMapper;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
 import com.fashionsystem.fashion_system.customer.CustomerTierRepository;
-import com.fashionsystem.fashion_system.repository.ProductRepository;
+import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;
@@ -43,7 +43,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.CatalogReadCacheService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 /** Cung cấp nghiệp vụ cấu hình, vòng đời và tính giá trị khuyến mãi. */
 @Service

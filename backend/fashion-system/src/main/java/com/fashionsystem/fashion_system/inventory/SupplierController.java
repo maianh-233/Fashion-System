@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.inventory;
 
 import com.fashionsystem.fashion_system.inventory.SupplierDto;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.ProductAuthorizationService;
+import com.fashionsystem.fashion_system.catalog.ProductAuthorizationService;
 import com.fashionsystem.fashion_system.inventory.SupplierService;
 import jakarta.validation.Valid;
 import java.util.UUID;

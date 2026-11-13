@@ -27,6 +27,7 @@ import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 @Service
 @com.fashionsystem.fashion_system.audit.BusinessAudit("POSITION")

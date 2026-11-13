@@ -38,6 +38,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 @ExtendWith(MockitoExtension.class)
 class PositionServiceTest {

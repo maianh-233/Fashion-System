@@ -6,7 +6,7 @@ import com.fashionsystem.fashion_system.promotion.PromotionStatus;
 import com.fashionsystem.fashion_system.promotion.PromotionType;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.ProductAuthorizationService;
+import com.fashionsystem.fashion_system.catalog.ProductAuthorizationService;
 import com.fashionsystem.fashion_system.promotion.PromotionService;
 import com.fashionsystem.fashion_system.service.UserScopeService;
 import jakarta.validation.Valid;

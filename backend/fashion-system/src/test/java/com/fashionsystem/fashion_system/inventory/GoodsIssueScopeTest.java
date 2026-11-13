@@ -15,6 +15,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.catalog.ProductRepository;
+import com.fashionsystem.fashion_system.catalog.ProductVariant;
+import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 @ExtendWith(MockitoExtension.class)
 class GoodsIssueScopeTest {
  @Mock GoodsIssueRepository repository;

@@ -32,6 +32,9 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.transaction.support.TransactionTemplate;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.catalog.ProductRepository;
+import com.fashionsystem.fashion_system.catalog.ProductVariant;
+import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 
 /** Opt-in against a disposable PostgreSQL server; each run owns a uniquely named schema. */
 @SpringJUnitConfig(GoodsMovementTransactionTest.Config.class)

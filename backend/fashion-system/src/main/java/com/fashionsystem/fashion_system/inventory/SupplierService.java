@@ -21,8 +21,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.CatalogIdentityService;
-import com.fashionsystem.fashion_system.service.CatalogReadCacheService;
+import com.fashionsystem.fashion_system.catalog.CatalogIdentityService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 /** Cung cấp nghiệp vụ quản lý nhà cung cấp. */
 @Service

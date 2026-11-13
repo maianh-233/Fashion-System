@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.storefront;
 
-import com.fashionsystem.fashion_system.dto.storefront.SizeAdvisorDtos;
-import com.fashionsystem.fashion_system.service.SizeAdvisorService;
+import com.fashionsystem.fashion_system.catalog.SizeAdvisorDtos;
+import com.fashionsystem.fashion_system.catalog.SizeAdvisorService;
 import java.math.BigDecimal;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;

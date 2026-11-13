@@ -24,7 +24,7 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.SizeAdvisorService;
+import com.fashionsystem.fashion_system.catalog.SizeAdvisorService;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 /**

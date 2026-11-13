@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.storefront;
 
-import com.fashionsystem.fashion_system.dto.storefront.ReviewDtos;
-import com.fashionsystem.fashion_system.service.ProductReviewService;
+import com.fashionsystem.fashion_system.catalog.ReviewDtos;
+import com.fashionsystem.fashion_system.catalog.ProductReviewService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

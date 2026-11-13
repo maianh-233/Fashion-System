@@ -19,8 +19,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import com.fashionsystem.fashion_system.service.CatalogIdentityService;
-import com.fashionsystem.fashion_system.service.CatalogReadCacheService;
+import com.fashionsystem.fashion_system.catalog.CatalogIdentityService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 class SupplierServiceTest {
     private SupplierRepository repository;

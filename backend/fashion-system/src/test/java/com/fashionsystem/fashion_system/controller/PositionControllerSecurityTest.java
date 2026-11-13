@@ -17,7 +17,7 @@ import com.fashionsystem.fashion_system.repository.PositionRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import com.fashionsystem.fashion_system.service.OrganizationHierarchyService;
 import com.fashionsystem.fashion_system.service.PositionService;
-import com.fashionsystem.fashion_system.service.CatalogReadCacheService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

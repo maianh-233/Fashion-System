@@ -29,6 +29,7 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = DepartmentReadCacheServiceTest.CacheTestConfiguration.class)

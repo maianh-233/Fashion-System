@@ -11,12 +11,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.config.CacheNames;
-import com.fashionsystem.fashion_system.entity.Product;
+import com.fashionsystem.fashion_system.catalog.Product;
 import com.fashionsystem.fashion_system.inventory.WarehouseLookupDto;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.CategoryRepository;
-import com.fashionsystem.fashion_system.repository.ProductRepository;
-import com.fashionsystem.fashion_system.repository.ProductVariantRepository;
+import com.fashionsystem.fashion_system.catalog.CategoryRepository;
+import com.fashionsystem.fashion_system.catalog.ProductRepository;
+import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.inventory.SupplierRepository;
 import java.util.List;
 import java.util.UUID;
@@ -35,7 +35,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import com.fashionsystem.fashion_system.service.CatalogReadCacheService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 @ExtendWith(SpringExtension.class)

@@ -13,7 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fashionsystem.fashion_system.inventory.SupplierDto;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.ProductAuthorizationService;
+import com.fashionsystem.fashion_system.catalog.ProductAuthorizationService;
 import com.fashionsystem.fashion_system.inventory.SupplierService;
 import java.util.List;
 import java.util.UUID;

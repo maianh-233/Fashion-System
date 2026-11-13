@@ -17,7 +17,7 @@ import com.fashionsystem.fashion_system.promotion.PromotionUsageMapper;
 import com.fashionsystem.fashion_system.promotion.CustomerPromotionRepository;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
 import com.fashionsystem.fashion_system.customer.CustomerTierRepository;
-import com.fashionsystem.fashion_system.repository.ProductRepository;
+import com.fashionsystem.fashion_system.catalog.ProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;
 import com.fashionsystem.fashion_system.order.OrderRepository;
@@ -28,7 +28,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
-import com.fashionsystem.fashion_system.service.CatalogReadCacheService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 class PromotionServiceTest {
     @Test

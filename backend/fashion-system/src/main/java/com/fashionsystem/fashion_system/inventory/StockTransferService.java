@@ -2,7 +2,7 @@ package com.fashionsystem.fashion_system.inventory;
 
 import com.fashionsystem.fashion_system.audit.BusinessAudit;
 import com.fashionsystem.fashion_system.inventory.StockTransferDtos;
-import com.fashionsystem.fashion_system.entity.ProductVariant;
+import com.fashionsystem.fashion_system.catalog.ProductVariant;
 import com.fashionsystem.fashion_system.inventory.StockTransfer;
 import com.fashionsystem.fashion_system.inventory.StockTransferItem;
 import com.fashionsystem.fashion_system.entity.Store;
@@ -12,7 +12,7 @@ import com.fashionsystem.fashion_system.notification.NotificationRequest;
 import com.fashionsystem.fashion_system.notification.NotificationType;
 import com.fashionsystem.fashion_system.notification.PermissionRecipientResolver;
 import com.fashionsystem.fashion_system.realtime.RealtimeIdentity;
-import com.fashionsystem.fashion_system.repository.ProductVariantRepository;
+import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 import com.fashionsystem.fashion_system.inventory.StockTransferItemRepository;
 import com.fashionsystem.fashion_system.inventory.StockTransferRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;

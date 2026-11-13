@@ -28,6 +28,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 import com.fashionsystem.fashion_system.filestorage.StorageService;
+import com.fashionsystem.fashion_system.catalog.CatalogReadCacheService;
 
 /** Cung cấp nghiệp vụ quản lý cửa hàng. */
 @Service

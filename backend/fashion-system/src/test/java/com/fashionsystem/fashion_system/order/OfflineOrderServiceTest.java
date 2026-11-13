@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.order;
 
 import com.fashionsystem.fashion_system.order.OfflineCartRequest;
-import com.fashionsystem.fashion_system.dto.order.PosVariantRow;
+import com.fashionsystem.fashion_system.catalog.PosVariantRow;
 import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.repository.*;
@@ -31,6 +31,7 @@ import com.fashionsystem.fashion_system.inventory.InventoryService;
 import com.fashionsystem.fashion_system.customer.LoyaltyEarningService;
 import com.fashionsystem.fashion_system.customer.Customer;
 import com.fashionsystem.fashion_system.customer.CustomerRepository;
+import com.fashionsystem.fashion_system.catalog.PosCatalogRepository;
 
 class OfflineOrderServiceTest {
     final OrderAccessService access = mock(OrderAccessService.class);

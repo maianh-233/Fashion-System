@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.storefront;
 
 import com.fashionsystem.fashion_system.storefront.StorefrontDtos;
-import com.fashionsystem.fashion_system.service.ProductRecommendationService;
+import com.fashionsystem.fashion_system.catalog.ProductRecommendationService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -15,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
 import com.fashionsystem.fashion_system.service.UserScopeService;
+import com.fashionsystem.fashion_system.catalog.ProductRepository;
+import com.fashionsystem.fashion_system.catalog.ProductVariantRepository;
 
 @Service
 @com.fashionsystem.fashion_system.audit.BusinessAudit("INVENTORY")
