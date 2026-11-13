@@ -239,7 +239,7 @@ public class SizeAdvisorService {
     }
 
     /** Theo thứ tự trong bảng size, rồi XS…XXXL, rồi số (size quần/giày), rồi chữ cái. */
-    static List<String> sortSizes(List<String> sizes, List<ChartEntry> entries) {
+    public static List<String> sortSizes(List<String> sizes, List<ChartEntry> entries) {
         List<String> chartOrder = entries.stream().map(e -> e.size().trim().toLowerCase(Locale.ROOT)).toList();
         List<String> sorted = new ArrayList<>(sizes);
         sorted.sort(Comparator.<String>comparingInt(s -> rank(chartOrder, s.toLowerCase(Locale.ROOT)))
