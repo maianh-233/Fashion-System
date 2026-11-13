@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.entity;
+package com.fashionsystem.fashion_system.supportchat;
 
 /** Trạng thái hội thoại hỗ trợ đơn hàng. */
 public enum SupportChatStatus {

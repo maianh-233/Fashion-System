@@ -1,7 +1,7 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.dto.order.SupportChatDtos;
-import com.fashionsystem.fashion_system.entity.ChatSenderType;
+import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
+import com.fashionsystem.fashion_system.supportchat.ChatSenderType;
 import java.util.List;
 import java.util.UUID;
 

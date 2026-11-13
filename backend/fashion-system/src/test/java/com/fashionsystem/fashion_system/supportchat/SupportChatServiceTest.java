@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.dto.order.SupportChatDtos;
+import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
 import com.fashionsystem.fashion_system.entity.*;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.repository.*;
@@ -17,6 +17,8 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
+import com.fashionsystem.fashion_system.service.OrderPermissions;
+import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 class SupportChatServiceTest {
     final OrderChatRoomRepository rooms = mock(OrderChatRoomRepository.class);

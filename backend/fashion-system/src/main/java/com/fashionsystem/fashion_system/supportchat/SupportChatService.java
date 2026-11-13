@@ -1,14 +1,14 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.supportchat;
 
 import com.fashionsystem.fashion_system.dto.order.OrderDetailResponse;
-import com.fashionsystem.fashion_system.dto.order.SupportChatDtos;
-import com.fashionsystem.fashion_system.entity.ChatSenderType;
+import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
+import com.fashionsystem.fashion_system.supportchat.ChatSenderType;
 import com.fashionsystem.fashion_system.entity.Order;
 import com.fashionsystem.fashion_system.entity.OrderChatMessage;
 import com.fashionsystem.fashion_system.entity.OrderChatRoom;
 import com.fashionsystem.fashion_system.shipping.Shipment;
 import com.fashionsystem.fashion_system.entity.Store;
-import com.fashionsystem.fashion_system.entity.SupportChatStatus;
+import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.repository.CustomerRepository;
@@ -17,7 +17,7 @@ import com.fashionsystem.fashion_system.repository.OrderChatRoomRepository;
 import com.fashionsystem.fashion_system.repository.OrderRepository;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
-import com.fashionsystem.fashion_system.repository.SupportFaqRepository;
+import com.fashionsystem.fashion_system.supportchat.SupportFaqRepository;
 import com.fashionsystem.fashion_system.repository.UserRepository;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -38,6 +38,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
+import com.fashionsystem.fashion_system.service.OrderPermissions;
+import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 /**
  * Hội thoại hỗ trợ đơn hàng: bot theo kịch bản trả lời trước, khi khách cần (hoặc bot không trả lời được) thì
@@ -260,8 +262,8 @@ public class SupportChatService {
                     part.getStatus(), latest == null ? null : new SupportBot.Shipment(latest.getShippingProvider(),
                     latest.getStatus(), latest.getTrackingUrl(), latest.getDriverName(), latest.getDriverPlate())));
         }
-        Map<com.fashionsystem.fashion_system.entity.SupportTopic, SupportBot.Faq> faqMap =
-                new EnumMap<>(com.fashionsystem.fashion_system.entity.SupportTopic.class);
+        Map<com.fashionsystem.fashion_system.supportchat.SupportTopic, SupportBot.Faq> faqMap =
+                new EnumMap<>(com.fashionsystem.fashion_system.supportchat.SupportTopic.class);
         faqs.findAllByOrderBySortOrderAsc().stream().filter(f -> Boolean.TRUE.equals(f.getActive()))
                 .forEach(f -> faqMap.put(f.getTopic(), new SupportBot.Faq(f.getTopic(), f.getTitle(), f.getAnswer(), f.getKeywords())));
         return new SupportBot.Context(top.getOrderCode(), botParts, faqMap);

@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.entity.ChatAttachment;
+import com.fashionsystem.fashion_system.supportchat.ChatAttachment;
 import java.util.UUID;
 import com.fashionsystem.fashion_system.common.BaseRepository;
 

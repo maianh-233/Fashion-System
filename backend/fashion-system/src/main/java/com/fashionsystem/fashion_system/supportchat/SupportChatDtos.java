@@ -1,13 +1,14 @@
-package com.fashionsystem.fashion_system.dto.order;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.entity.ChatSenderType;
-import com.fashionsystem.fashion_system.entity.SupportChatStatus;
-import com.fashionsystem.fashion_system.entity.SupportTopic;
+import com.fashionsystem.fashion_system.supportchat.ChatSenderType;
+import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
+import com.fashionsystem.fashion_system.supportchat.SupportTopic;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import com.fashionsystem.fashion_system.dto.order.OrderDetailResponse;
 
 /** Request/response của hội thoại hỗ trợ đơn hàng. */
 public final class SupportChatDtos {

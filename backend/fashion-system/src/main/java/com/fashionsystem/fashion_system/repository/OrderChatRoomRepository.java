@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.repository;
 
 import com.fashionsystem.fashion_system.entity.OrderChatRoom;
-import com.fashionsystem.fashion_system.entity.SupportChatStatus;
+import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
 import jakarta.persistence.LockModeType;
 import java.util.Collection;
 import java.util.Optional;
@@ -30,7 +30,7 @@ public interface OrderChatRoomRepository extends BaseRepository<OrderChatRoom, U
             where r.status in :statuses
               and (exists (select 1 from Order o where o.id = r.orderId and o.storeId = :storeId)
                    or exists (select 1 from Order c where c.parentOrderId = r.orderId and c.storeId = :storeId))
-            order by case when r.status = com.fashionsystem.fashion_system.entity.SupportChatStatus.WAITING_STAFF then 0 else 1 end,
+            order by case when r.status = com.fashionsystem.fashion_system.supportchat.SupportChatStatus.WAITING_STAFF then 0 else 1 end,
                      r.escalatedAt asc, r.lastMessageAt desc
             """,
             countQuery = """

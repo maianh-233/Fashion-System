@@ -1,7 +1,7 @@
-package com.fashionsystem.fashion_system.mapper;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.dto.ChatAttachmentDto;
-import com.fashionsystem.fashion_system.entity.ChatAttachment;
+import com.fashionsystem.fashion_system.supportchat.ChatAttachmentDto;
+import com.fashionsystem.fashion_system.supportchat.ChatAttachment;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Component;
 

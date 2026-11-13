@@ -1,8 +1,8 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.dto.order.SupportChatDtos;
+import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
 import com.fashionsystem.fashion_system.security.AuthenticatedCustomer;
-import com.fashionsystem.fashion_system.service.SupportChatService;
+import com.fashionsystem.fashion_system.supportchat.SupportChatService;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;

@@ -1,15 +1,16 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.dto.order.SupportChatDtos;
-import com.fashionsystem.fashion_system.entity.SupportFaq;
+import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
+import com.fashionsystem.fashion_system.supportchat.SupportFaq;
 import com.fashionsystem.fashion_system.exception.BusinessException;
-import com.fashionsystem.fashion_system.repository.SupportFaqRepository;
+import com.fashionsystem.fashion_system.supportchat.SupportFaqRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.service.UserScopeService;
 
 /** Câu trả lời chính sách của bot hỗ trợ; áp dụng cho toàn chuỗi nên chỉ nhân viên cấp chuỗi được sửa. */
 @Service

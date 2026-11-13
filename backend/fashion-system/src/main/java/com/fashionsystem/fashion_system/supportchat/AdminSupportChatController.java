@@ -1,10 +1,10 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.dto.order.SupportChatDtos;
-import com.fashionsystem.fashion_system.entity.SupportChatStatus;
+import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
+import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.SupportChatService;
-import com.fashionsystem.fashion_system.service.SupportFaqService;
+import com.fashionsystem.fashion_system.supportchat.SupportChatService;
+import com.fashionsystem.fashion_system.supportchat.SupportFaqService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;

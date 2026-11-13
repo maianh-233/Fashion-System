@@ -8,6 +8,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
 
 /** Hội thoại hỗ trợ của khách về một đơn (đơn khách nhìn thấy, tức đơn tổng nếu đơn bị tách). */
 @Entity
