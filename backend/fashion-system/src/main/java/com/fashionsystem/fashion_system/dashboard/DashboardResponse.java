@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.dto.dashboard;
+package com.fashionsystem.fashion_system.dashboard;
 
 import com.fashionsystem.fashion_system.entity.OrderStatus;
 import com.fashionsystem.fashion_system.entity.OrderType;

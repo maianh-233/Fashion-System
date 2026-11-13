@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.dashboard;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

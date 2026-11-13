@@ -42,6 +42,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import com.fashionsystem.fashion_system.security.Permissions;
+import com.fashionsystem.fashion_system.dashboard.DashboardService;
 
 /**
  * Điều chuyển tồn tại quầy giữa cửa hàng: cửa hàng nhận tạo yêu cầu → cửa hàng gửi duyệt và xuất (trừ tồn, hàng

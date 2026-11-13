@@ -1,14 +1,14 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.dashboard;
 
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.MonthCount;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.Overview;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.Retention;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.SeriesPoint;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.MonthCount;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Overview;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Retention;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.SeriesPoint;
 import com.fashionsystem.fashion_system.entity.OrderType;
-import com.fashionsystem.fashion_system.repository.DashboardQueryRepository;
-import com.fashionsystem.fashion_system.repository.StatisticsQueryRepository;
-import com.fashionsystem.fashion_system.repository.StatisticsQueryRepository.Scope;
+import com.fashionsystem.fashion_system.dashboard.DashboardQueryRepository;
+import com.fashionsystem.fashion_system.dashboard.StatisticsQueryRepository;
+import com.fashionsystem.fashion_system.dashboard.StatisticsQueryRepository.Scope;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -22,6 +22,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
+import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 /** Báo cáo thống kê theo kỳ, cửa hàng và loại đơn; phạm vi cửa hàng do backend xác định theo nhân viên. */
 @Service

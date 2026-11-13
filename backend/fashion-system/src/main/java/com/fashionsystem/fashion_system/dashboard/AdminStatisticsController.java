@@ -1,10 +1,10 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.dashboard;
 
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse;
 import com.fashionsystem.fashion_system.entity.OrderType;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.StatisticsPeriod;
-import com.fashionsystem.fashion_system.service.StatisticsService;
+import com.fashionsystem.fashion_system.dashboard.StatisticsPeriod;
+import com.fashionsystem.fashion_system.dashboard.StatisticsService;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
 import java.util.List;
 import java.util.UUID;

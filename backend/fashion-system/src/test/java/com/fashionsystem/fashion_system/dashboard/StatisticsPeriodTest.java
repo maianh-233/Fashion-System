@@ -1,9 +1,9 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.dashboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fashionsystem.fashion_system.service.StatisticsPeriod.Granularity;
-import com.fashionsystem.fashion_system.service.StatisticsPeriod.Range;
+import com.fashionsystem.fashion_system.dashboard.StatisticsPeriod.Granularity;
+import com.fashionsystem.fashion_system.dashboard.StatisticsPeriod.Range;
 import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 

@@ -1,6 +1,6 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.dashboard;
 
-import com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse;
+import com.fashionsystem.fashion_system.dashboard.DashboardResponse;
 import com.fashionsystem.fashion_system.entity.Order;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -57,7 +57,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
                       @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
 
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse$BestSeller(
+            select new com.fashionsystem.fashion_system.dashboard.DashboardResponse$BestSeller(
                 i.productId, i.productName, max(i.imageUrl), sum(i.quantity), sum(i.total))
             from OrderItem i join Order o on o.id = i.orderId
             where o.status = com.fashionsystem.fashion_system.entity.OrderStatus.COMPLETED
@@ -71,7 +71,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
                                                    @Param("to") LocalDateTime to, Pageable pageable);
 
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse$RecentOrder(
+            select new com.fashionsystem.fashion_system.dashboard.DashboardResponse$RecentOrder(
                 o.id, o.orderCode, o.orderType, o.status, o.totalAmount, o.createdAt,
                 coalesce(c.fullName, a.receiverName), s.name)
             from Order o
@@ -87,7 +87,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
 
     /** Sắp hết hàng: cùng ngưỡng với bộ lọc LOW ở trang kho (còn 1..threshold); hết hẳn không tính. */
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse$LowStockItem(
+            select new com.fashionsystem.fashion_system.dashboard.DashboardResponse$LowStockItem(
                 v.id, p.name, v.sku, v.color, v.size, s.id, s.name, b.availableQuantity + b.onlineQuantity)
             from InventoryBalance b
             join ProductVariant v on v.id = b.productVariantId
@@ -101,7 +101,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
                                                   @Param("threshold") int threshold, Pageable pageable);
 
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse$RecentReceipt(
+            select new com.fashionsystem.fashion_system.dashboard.DashboardResponse$RecentReceipt(
                 r.id, r.receiptCode, sp.name, s.name, r.totalQuantity, r.totalAmount, r.status, r.createdAt)
             from GoodsReceipt r
             join Store s on s.id = r.storeId
@@ -113,7 +113,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
                                                         Pageable pageable);
 
     @Query("""
-            select new com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse$RecentIssue(
+            select new com.fashionsystem.fashion_system.dashboard.DashboardResponse$RecentIssue(
                 g.id, g.issueCode, g.issueType, s.name, g.totalQuantity, g.status, g.createdAt)
             from GoodsIssue g
             join Store s on s.id = g.storeId

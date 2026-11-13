@@ -1,8 +1,8 @@
-package com.fashionsystem.fashion_system.dto.statistics;
+package com.fashionsystem.fashion_system.dashboard;
 
-import com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse;
+import com.fashionsystem.fashion_system.dashboard.DashboardResponse;
 import com.fashionsystem.fashion_system.entity.OrderType;
-import com.fashionsystem.fashion_system.service.StatisticsPeriod;
+import com.fashionsystem.fashion_system.dashboard.StatisticsPeriod;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;

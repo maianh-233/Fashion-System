@@ -1,8 +1,8 @@
-package com.fashionsystem.fashion_system.controller;
+package com.fashionsystem.fashion_system.dashboard;
 
-import com.fashionsystem.fashion_system.dto.dashboard.DashboardResponse;
+import com.fashionsystem.fashion_system.dashboard.DashboardResponse;
 import com.fashionsystem.fashion_system.security.AuthenticatedUser;
-import com.fashionsystem.fashion_system.service.DashboardService;
+import com.fashionsystem.fashion_system.dashboard.DashboardService;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
 import java.util.List;
 import java.util.UUID;

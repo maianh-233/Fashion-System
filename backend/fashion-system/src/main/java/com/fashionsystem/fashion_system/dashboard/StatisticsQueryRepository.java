@@ -1,9 +1,9 @@
-package com.fashionsystem.fashion_system.repository;
+package com.fashionsystem.fashion_system.dashboard;
 
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.Breakdown;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.Inventory;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.TopProduct;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.VipCustomer;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Breakdown;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Inventory;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.TopProduct;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.VipCustomer;
 import com.fashionsystem.fashion_system.entity.OrderType;
 import java.math.BigDecimal;
 import java.time.LocalDate;

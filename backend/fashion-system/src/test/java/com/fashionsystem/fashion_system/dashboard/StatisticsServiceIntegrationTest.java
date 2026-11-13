@@ -1,4 +1,4 @@
-package com.fashionsystem.fashion_system.service;
+package com.fashionsystem.fashion_system.dashboard;
 
 import com.fashionsystem.fashion_system.support.BaselineCatalogFixture;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -7,9 +7,9 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.Breakdown;
-import com.fashionsystem.fashion_system.dto.statistics.StatisticsResponse.SeriesPoint;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Breakdown;
+import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.SeriesPoint;
 import com.fashionsystem.fashion_system.entity.OrderType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -27,6 +27,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 /**
  * Báo cáo thống kê trên cơ sở dữ liệu thật; so sánh chênh lệch trước/sau khi thêm dữ liệu mẫu nên không phụ thuộc
