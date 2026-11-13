@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.shipping;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
-import com.fashionsystem.fashion_system.service.OrderShippingService;
+import com.fashionsystem.fashion_system.order.OrderShippingService;
 import com.fashionsystem.fashion_system.shipping.InvalidWebhookException;
 import com.fashionsystem.fashion_system.shipping.ShippingModels;
 import com.fashionsystem.fashion_system.shipping.ShippingProperties;

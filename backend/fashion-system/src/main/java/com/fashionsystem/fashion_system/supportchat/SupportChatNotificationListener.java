@@ -18,7 +18,7 @@ import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
-import com.fashionsystem.fashion_system.service.OrderPermissions;
+import com.fashionsystem.fashion_system.order.OrderPermissions;
 
 /**
  * Đẩy tin hội thoại realtime (kênh SUPPORT_CHAT) tới khách và nhân viên liên quan, và tạo thông báo cho nhân viên

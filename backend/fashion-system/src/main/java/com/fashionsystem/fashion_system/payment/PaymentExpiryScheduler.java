@@ -1,14 +1,14 @@
 package com.fashionsystem.fashion_system.payment;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
-import com.fashionsystem.fashion_system.repository.OrderRepository;
+import com.fashionsystem.fashion_system.order.OrderRepository;
 import java.time.LocalDateTime;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import com.fashionsystem.fashion_system.service.OrderPaymentService;
+import com.fashionsystem.fashion_system.order.OrderPaymentService;
 
 /** Mỗi phút hủy các đơn trả qua cổng đã quá hạn thanh toán (mỗi đơn một transaction). */
 @Slf4j

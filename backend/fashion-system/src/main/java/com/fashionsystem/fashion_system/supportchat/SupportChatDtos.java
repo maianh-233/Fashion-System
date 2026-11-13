@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
-import com.fashionsystem.fashion_system.dto.order.OrderDetailResponse;
+import com.fashionsystem.fashion_system.order.OrderDetailResponse;
 
 /** Request/response của hội thoại hỗ trợ đơn hàng. */
 public final class SupportChatDtos {

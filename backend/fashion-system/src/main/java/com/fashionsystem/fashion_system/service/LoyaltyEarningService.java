@@ -4,15 +4,15 @@ import com.fashionsystem.fashion_system.entity.CustomerTier;
 import com.fashionsystem.fashion_system.entity.CustomerTierAssignment;
 import com.fashionsystem.fashion_system.entity.LoyaltyAccount;
 import com.fashionsystem.fashion_system.entity.LoyaltyTransaction;
-import com.fashionsystem.fashion_system.entity.Order;
-import com.fashionsystem.fashion_system.entity.OrderStatus;
+import com.fashionsystem.fashion_system.order.Order;
+import com.fashionsystem.fashion_system.order.OrderStatus;
 import com.fashionsystem.fashion_system.payment.Payment;
-import com.fashionsystem.fashion_system.entity.Refund;
+import com.fashionsystem.fashion_system.order.Refund;
 import com.fashionsystem.fashion_system.repository.CustomerTierAssignmentRepository;
 import com.fashionsystem.fashion_system.repository.CustomerTierRepository;
 import com.fashionsystem.fashion_system.repository.LoyaltyAccountRepository;
 import com.fashionsystem.fashion_system.repository.LoyaltyTransactionRepository;
-import com.fashionsystem.fashion_system.repository.OrderRepository;
+import com.fashionsystem.fashion_system.order.OrderRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
@@ -29,6 +29,8 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fashionsystem.fashion_system.order.OrderAmountCalculator;
+import com.fashionsystem.fashion_system.order.OrderCartPricer;
 
 /**
  * Tích điểm theo đơn hàng và trừ lại khi hoàn tiền.

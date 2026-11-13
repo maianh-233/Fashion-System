@@ -32,8 +32,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
-import com.fashionsystem.fashion_system.service.OrderCartPricer;
-import com.fashionsystem.fashion_system.service.OrderVoucherService;
+import com.fashionsystem.fashion_system.order.OrderCartPricer;
+import com.fashionsystem.fashion_system.order.OrderVoucherService;
 
 /** Voucher sinh nhật trên cơ sở dữ liệu thật; dữ liệu do test tạo và rollback sau mỗi test. */
 @SpringBootTest

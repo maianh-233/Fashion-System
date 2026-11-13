@@ -8,7 +8,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fashionsystem.fashion_system.entity.Order;
+import com.fashionsystem.fashion_system.order.Order;
 import com.fashionsystem.fashion_system.promotion.Promotion;
 import com.fashionsystem.fashion_system.promotion.PromotionStatus;
 import com.fashionsystem.fashion_system.exception.BusinessException;
@@ -20,7 +20,7 @@ import com.fashionsystem.fashion_system.repository.CustomerTierRepository;
 import com.fashionsystem.fashion_system.repository.ProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionProductRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionTierRepository;
-import com.fashionsystem.fashion_system.repository.OrderRepository;
+import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionRepository;
 import com.fashionsystem.fashion_system.promotion.PromotionUsageRepository;
 import java.math.BigDecimal;

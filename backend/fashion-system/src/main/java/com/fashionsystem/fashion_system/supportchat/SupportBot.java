@@ -1,6 +1,6 @@
 package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.entity.OrderStatus;
+import com.fashionsystem.fashion_system.order.OrderStatus;
 import com.fashionsystem.fashion_system.shipping.ShipmentStatus;
 import com.fashionsystem.fashion_system.supportchat.SupportTopic;
 import java.text.Normalizer;

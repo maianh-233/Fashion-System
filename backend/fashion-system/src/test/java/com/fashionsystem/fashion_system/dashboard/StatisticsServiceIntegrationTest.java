@@ -10,7 +10,7 @@ import static org.mockito.Mockito.when;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Breakdown;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.SeriesPoint;
-import com.fashionsystem.fashion_system.entity.OrderType;
+import com.fashionsystem.fashion_system.order.OrderType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

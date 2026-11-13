@@ -5,9 +5,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
 import com.fashionsystem.fashion_system.promotion.FlashSaleDtos;
-import com.fashionsystem.fashion_system.dto.order.OfflineCartRequest;
-import com.fashionsystem.fashion_system.dto.order.OnlineCheckoutRequest;
-import com.fashionsystem.fashion_system.dto.order.OnlineOrderPlacedResponse;
+import com.fashionsystem.fashion_system.order.OfflineCartRequest;
+import com.fashionsystem.fashion_system.order.OnlineCheckoutRequest;
+import com.fashionsystem.fashion_system.order.OnlineOrderPlacedResponse;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
@@ -21,7 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
-import com.fashionsystem.fashion_system.service.OnlineOrderService;
+import com.fashionsystem.fashion_system.order.OnlineOrderService;
 
 /** Flash sale với luồng đặt đơn online thật; dữ liệu do test tạo và rollback sau mỗi test. */
 @SpringBootTest

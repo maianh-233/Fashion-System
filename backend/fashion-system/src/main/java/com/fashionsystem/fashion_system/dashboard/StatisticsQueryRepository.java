@@ -4,7 +4,7 @@ import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Breakdown;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Inventory;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.TopProduct;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.VipCustomer;
-import com.fashionsystem.fashion_system.entity.OrderType;
+import com.fashionsystem.fashion_system.order.OrderType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

@@ -1,20 +1,20 @@
 package com.fashionsystem.fashion_system.supportchat;
 
-import com.fashionsystem.fashion_system.dto.order.OrderDetailResponse;
+import com.fashionsystem.fashion_system.order.OrderDetailResponse;
 import com.fashionsystem.fashion_system.supportchat.SupportChatDtos;
 import com.fashionsystem.fashion_system.supportchat.ChatSenderType;
-import com.fashionsystem.fashion_system.entity.Order;
-import com.fashionsystem.fashion_system.entity.OrderChatMessage;
-import com.fashionsystem.fashion_system.entity.OrderChatRoom;
+import com.fashionsystem.fashion_system.order.Order;
+import com.fashionsystem.fashion_system.order.OrderChatMessage;
+import com.fashionsystem.fashion_system.order.OrderChatRoom;
 import com.fashionsystem.fashion_system.shipping.Shipment;
 import com.fashionsystem.fashion_system.entity.Store;
 import com.fashionsystem.fashion_system.supportchat.SupportChatStatus;
 import com.fashionsystem.fashion_system.entity.User;
 import com.fashionsystem.fashion_system.exception.BusinessException;
 import com.fashionsystem.fashion_system.repository.CustomerRepository;
-import com.fashionsystem.fashion_system.repository.OrderChatMessageRepository;
-import com.fashionsystem.fashion_system.repository.OrderChatRoomRepository;
-import com.fashionsystem.fashion_system.repository.OrderRepository;
+import com.fashionsystem.fashion_system.order.OrderChatMessageRepository;
+import com.fashionsystem.fashion_system.order.OrderChatRoomRepository;
+import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
 import com.fashionsystem.fashion_system.repository.StoreRepository;
 import com.fashionsystem.fashion_system.supportchat.SupportFaqRepository;
@@ -38,7 +38,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
-import com.fashionsystem.fashion_system.service.OrderPermissions;
+import com.fashionsystem.fashion_system.order.OrderPermissions;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 /**

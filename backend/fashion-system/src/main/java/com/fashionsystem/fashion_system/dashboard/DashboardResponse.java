@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.dashboard;
 
-import com.fashionsystem.fashion_system.entity.OrderStatus;
-import com.fashionsystem.fashion_system.entity.OrderType;
+import com.fashionsystem.fashion_system.order.OrderStatus;
+import com.fashionsystem.fashion_system.order.OrderType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

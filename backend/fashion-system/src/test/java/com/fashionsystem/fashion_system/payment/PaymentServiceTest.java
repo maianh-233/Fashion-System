@@ -7,11 +7,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.fashionsystem.fashion_system.payment.PaymentDto;
-import com.fashionsystem.fashion_system.entity.Order;
+import com.fashionsystem.fashion_system.order.Order;
 import com.fashionsystem.fashion_system.payment.Payment;
 import com.fashionsystem.fashion_system.payment.PaymentMapper;
 import com.fashionsystem.fashion_system.payment.PaymentTransactionMapper;
-import com.fashionsystem.fashion_system.repository.OrderRepository;
+import com.fashionsystem.fashion_system.order.OrderRepository;
 import com.fashionsystem.fashion_system.payment.PaymentRepository;
 import com.fashionsystem.fashion_system.payment.PaymentTransactionRepository;
 import java.math.BigDecimal;

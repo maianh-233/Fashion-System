@@ -308,8 +308,8 @@ public class StorefrontCatalogService {
      * Thông tin hiện tại của các biến thể cho giỏ hàng: giá bán, tồn online (như lúc phân đơn) và còn bán được
      * hay không (sản phẩm ACTIVE và biến thể đang hoạt động).
      */
-    public Map<UUID, com.fashionsystem.fashion_system.dto.storefront.CartDtos.VariantInfo> variants(Collection<UUID> variantIds) {
-        Map<UUID, com.fashionsystem.fashion_system.dto.storefront.CartDtos.VariantInfo> result = new LinkedHashMap<>();
+    public Map<UUID, com.fashionsystem.fashion_system.order.CartDtos.VariantInfo> variants(Collection<UUID> variantIds) {
+        Map<UUID, com.fashionsystem.fashion_system.order.CartDtos.VariantInfo> result = new LinkedHashMap<>();
         if (variantIds.isEmpty()) return result;
         jdbc.query("with " + STOCK_CTE + """
                  select v.id, p.id as product_id, p.slug, p.name, br.name as brand_name, v.sku, v.color, v.size,
@@ -325,7 +325,7 @@ public class StorefrontCatalogService {
                  where v.id in (:ids)
                 """, new MapSqlParameterSource("ids", variantIds), rs -> {
             UUID id = rs.getObject("id", UUID.class);
-            result.put(id, new com.fashionsystem.fashion_system.dto.storefront.CartDtos.VariantInfo(id,
+            result.put(id, new com.fashionsystem.fashion_system.order.CartDtos.VariantInfo(id,
                     rs.getObject("product_id", UUID.class), rs.getString("slug"), rs.getString("name"),
                     rs.getString("brand_name"), rs.getString("sku"), rs.getString("color"), rs.getString("size"),
                     rs.getString("image_url"), rs.getBigDecimal("price"), rs.getBigDecimal("sale_price"),

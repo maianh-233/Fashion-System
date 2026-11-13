@@ -15,7 +15,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.security.Permissions;
-import com.fashionsystem.fashion_system.service.OrderPermissions;
+import com.fashionsystem.fashion_system.order.OrderPermissions;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
 
 /** Trang tổng quan quản trị: chỉ số tháng, biểu đồ doanh thu và các danh sách gần đây theo phạm vi nhân viên. */

@@ -4,10 +4,10 @@ import com.fashionsystem.fashion_system.support.BaselineCatalogFixture;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fashionsystem.fashion_system.audit.BusinessAuditContextFactory;
-import com.fashionsystem.fashion_system.entity.OrderStatus;
+import com.fashionsystem.fashion_system.order.OrderStatus;
 import com.fashionsystem.fashion_system.payment.Payment;
-import com.fashionsystem.fashion_system.entity.Refund;
-import com.fashionsystem.fashion_system.repository.OrderRepository;
+import com.fashionsystem.fashion_system.order.Refund;
+import com.fashionsystem.fashion_system.order.OrderRepository;
 import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -20,6 +20,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 import com.fashionsystem.fashion_system.promotion.PromotionService;
+import com.fashionsystem.fashion_system.order.OrderActor;
+import com.fashionsystem.fashion_system.order.OrderStatusService;
+import com.fashionsystem.fashion_system.order.RefundService;
 
 /** Tích điểm theo đơn và trừ khi hoàn tiền trên cơ sở dữ liệu thật; dữ liệu mẫu rollback sau mỗi test. */
 @SpringBootTest

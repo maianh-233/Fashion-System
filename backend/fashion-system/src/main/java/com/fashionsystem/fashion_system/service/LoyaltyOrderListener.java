@@ -1,10 +1,11 @@
 package com.fashionsystem.fashion_system.service;
 
-import com.fashionsystem.fashion_system.entity.OrderStatus;
-import com.fashionsystem.fashion_system.repository.OrderRepository;
+import com.fashionsystem.fashion_system.order.OrderStatus;
+import com.fashionsystem.fashion_system.order.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+import com.fashionsystem.fashion_system.order.OrderEvents;
 
 /**
  * Tích điểm khi đơn cửa hàng chuyển sang hoàn tất. Chạy đồng bộ trong cùng giao dịch đổi trạng thái để điểm và trạng

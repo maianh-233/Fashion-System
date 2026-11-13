@@ -5,7 +5,7 @@ import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.MonthCount;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Overview;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.Retention;
 import com.fashionsystem.fashion_system.dashboard.StatisticsResponse.SeriesPoint;
-import com.fashionsystem.fashion_system.entity.OrderType;
+import com.fashionsystem.fashion_system.order.OrderType;
 import com.fashionsystem.fashion_system.dashboard.DashboardQueryRepository;
 import com.fashionsystem.fashion_system.dashboard.StatisticsQueryRepository;
 import com.fashionsystem.fashion_system.dashboard.StatisticsQueryRepository.Scope;

@@ -1,7 +1,7 @@
 package com.fashionsystem.fashion_system.dashboard;
 
 import com.fashionsystem.fashion_system.dashboard.DashboardResponse;
-import com.fashionsystem.fashion_system.entity.Order;
+import com.fashionsystem.fashion_system.order.Order;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -27,7 +27,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
 
     @Query("""
             select coalesce(sum(o.totalAmount), 0) from Order o
-            where o.status = com.fashionsystem.fashion_system.entity.OrderStatus.COMPLETED
+            where o.status = com.fashionsystem.fashion_system.order.OrderStatus.COMPLETED
               and o.createdAt >= :from and o.createdAt < :to and
             """ + STORE_ORDER)
     BigDecimal revenue(@Param("all") boolean all, @Param("storeId") UUID storeId,
@@ -35,7 +35,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
 
     @Query("""
             select count(o) from Order o
-            where o.status <> com.fashionsystem.fashion_system.entity.OrderStatus.CANCELLED
+            where o.status <> com.fashionsystem.fashion_system.order.OrderStatus.CANCELLED
               and o.createdAt >= :from and o.createdAt < :to and
             """ + STORE_ORDER)
     long orderCount(@Param("all") boolean all, @Param("storeId") UUID storeId,
@@ -43,7 +43,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
 
     @Query("""
             select coalesce(sum(i.quantity), 0) from OrderItem i join Order o on o.id = i.orderId
-            where o.status = com.fashionsystem.fashion_system.entity.OrderStatus.COMPLETED
+            where o.status = com.fashionsystem.fashion_system.order.OrderStatus.COMPLETED
               and o.createdAt >= :from and o.createdAt < :to and
             """ + STORE_ORDER)
     long itemsSold(@Param("all") boolean all, @Param("storeId") UUID storeId,
@@ -60,7 +60,7 @@ public interface DashboardQueryRepository extends Repository<Order, UUID> {
             select new com.fashionsystem.fashion_system.dashboard.DashboardResponse$BestSeller(
                 i.productId, i.productName, max(i.imageUrl), sum(i.quantity), sum(i.total))
             from OrderItem i join Order o on o.id = i.orderId
-            where o.status = com.fashionsystem.fashion_system.entity.OrderStatus.COMPLETED
+            where o.status = com.fashionsystem.fashion_system.order.OrderStatus.COMPLETED
               and o.createdAt >= :from and o.createdAt < :to and
             """ + STORE_ORDER + """
             group by i.productId, i.productName

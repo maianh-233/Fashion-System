@@ -17,8 +17,15 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import com.fashionsystem.fashion_system.shipping.ShipmentRepository;
-import com.fashionsystem.fashion_system.service.OrderPermissions;
+import com.fashionsystem.fashion_system.order.OrderPermissions;
 import com.fashionsystem.fashion_system.service.StoreAccessService;
+import com.fashionsystem.fashion_system.order.Order;
+import com.fashionsystem.fashion_system.order.OrderChatMessage;
+import com.fashionsystem.fashion_system.order.OrderChatMessageRepository;
+import com.fashionsystem.fashion_system.order.OrderChatRoom;
+import com.fashionsystem.fashion_system.order.OrderChatRoomRepository;
+import com.fashionsystem.fashion_system.order.OrderRepository;
+import com.fashionsystem.fashion_system.order.OrderStatus;
 
 class SupportChatServiceTest {
     final OrderChatRoomRepository rooms = mock(OrderChatRoomRepository.class);
