@@ -50,6 +50,8 @@ pnpm-debug.log*
 *.pid.lock
 uploads/
 storage/
+# ...but not Java source packages that happen to be named "storage"
+!**/src/**/storage/
 tmp/
 temp/
 
