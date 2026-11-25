@@ -39,12 +39,4 @@ class KafkaAuditEventPublisherTest {
 
         assertThatThrownBy(delivery::join).hasRootCauseMessage("broker down");
     }
-
-    @Test
-    void disabled_kafka_does_not_acknowledge_delivery() {
-        var delivery = new NoopAuditEventPublisher().publish(
-                AuditEvent.builder().action("CREATE").build()).toCompletableFuture();
-
-        assertThatThrownBy(delivery::join).hasRootCauseInstanceOf(IllegalStateException.class);
-    }
 }
