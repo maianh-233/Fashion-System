@@ -49,11 +49,13 @@ export const PAGE_GUIDES = {
       { title: "Tạo giao diện mùa lễ hội", text: "Chọn mẫu Tết, Valentine, Trung thu, Giáng sinh hoặc Black Friday; chỉnh màu nhấn, hiệu ứng, dải thông báo. Bấm “Xem trước trên trang khách” để thử." },
       { title: "Gửi duyệt", text: "Marketing gửi duyệt; Admin duyệt hoặc từ chối kèm lý do. Admin có thể “Duyệt & đăng” thẳng từ Nháp." },
       { title: "Tự lên, tự xuống", text: "Nội dung đã duyệt tự hiện từ giờ bắt đầu và tự ẩn khi hết giờ. Muốn sửa nội dung đang chạy thì “Gỡ xuống”, sửa rồi duyệt lại." },
+      { title: "Viết bài", text: "Tab Bài viết: soạn tin tức hoặc mẹo phối đồ, chèn ảnh, chèn thẻ sản phẩm vào giữa bài và chọn sản phẩm “Mua theo bài viết”. Hẹn giờ đăng bằng ô Thời gian đăng." },
     ],
     tips: [
       "Mỗi thời điểm chỉ chạy một giao diện mùa lễ hội; duyệt giao diện trùng lịch sẽ bị chặn.",
       "Không có banner chính nào đang chạy thì trang chủ dùng banner tự sinh từ bộ sưu tập mới nhất.",
       "Đường dẫn chỉ nhận trang trong cửa hàng (bắt đầu bằng /) hoặc https://.",
+      "Bài viết cần ảnh bìa và ít nhất 50 ký tự nội dung trước khi gửi duyệt; mã độc / script trong nội dung luôn bị loại bỏ khi lưu.",
     ],
   },
   shiftSchedule: {

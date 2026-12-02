@@ -6,9 +6,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
-/** DTO của module nội dung trang khách hàng (banner, giao diện mùa lễ hội). */
+/** DTO của module nội dung trang khách hàng (banner, giao diện mùa lễ hội, bài viết). */
 public final class ContentDtos {
     private ContentDtos() {
     }
@@ -73,6 +74,35 @@ public final class ContentDtos {
             @NotNull LocalDateTime endsAt) {
     }
 
+    // ------------------------------------------------------------------ bài viết
+
+    /** Sản phẩm gắn với bài viết (gợi ý cuối bài hoặc nhúng trong nội dung). */
+    public record ProductRef(UUID id, String name, String imageUrl, boolean active) {
+    }
+
+    public record Article(UUID id, String category, String title, String slug, String excerpt, String authorName,
+                          String coverImageUrl, String coverImagePublicId, String bodyHtml, int readingMinutes,
+                          String seoTitle, String seoDescription, boolean featured, LocalDateTime startsAt,
+                          LocalDateTime endsAt, List<ProductRef> products, Workflow workflow, Actions actions) {
+    }
+
+    public record ArticleRequest(
+            @NotBlank String category,
+            @NotBlank @Size(max = 200) String title,
+            @Size(max = 160) String slug,
+            @Size(max = 300) String excerpt,
+            @Size(max = 100) String authorName,
+            @Size(max = 1000) String coverImageUrl,
+            @Size(max = 500) String coverImagePublicId,
+            @Size(max = 200_000) String bodyHtml,
+            @Size(max = 160) String seoTitle,
+            @Size(max = 300) String seoDescription,
+            Boolean featured,
+            @NotNull LocalDateTime startsAt,
+            LocalDateTime endsAt,
+            @Size(max = 12) List<UUID> productIds) {
+    }
+
     // ------------------------------------------------------------------ thao tác chung
 
     public record NoteRequest(@Size(max = 500) String note) {
@@ -88,6 +118,18 @@ public final class ContentDtos {
 
     public record PublicBanner(UUID id, String placement, String eyebrow, String title, String description,
                                String ctaLabel, String linkUrl, String imageUrl, String mobileImageUrl, String textTone) {
+    }
+
+    public record PublicArticleSummary(UUID id, String category, String title, String slug, String excerpt,
+                                       String authorName, String coverImageUrl, int readingMinutes, boolean featured,
+                                       LocalDateTime publishedAt) {
+    }
+
+    /** Bài viết cho trang khách: nội dung đã lọc, sản phẩm gợi ý (id theo thứ tự), bài liên quan cùng chuyên mục. */
+    public record PublicArticle(UUID id, String category, String title, String slug, String excerpt, String authorName,
+                                String coverImageUrl, String bodyHtml, int readingMinutes, String seoTitle,
+                                String seoDescription, LocalDateTime publishedAt, List<UUID> productIds,
+                                List<PublicArticleSummary> related) {
     }
 
     public record PublicTheme(UUID id, String name, String preset, String accentColor, String effect,

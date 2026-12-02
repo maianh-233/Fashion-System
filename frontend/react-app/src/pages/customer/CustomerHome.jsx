@@ -5,6 +5,7 @@ import CategoryGrid from "../../components/customer/CategoryGrid";
 import ExpertSection from "../../components/customer/ExpertSection";
 import FlashSaleSection from "../../components/customer/FlashSaleSection";
 import HeroSlider from "../../components/customer/HeroSlider";
+import LatestArticlesSection from "../../components/customer/LatestArticlesSection";
 import PromoBannerStrip from "../../components/customer/PromoBannerStrip";
 import ValuesSection from "../../components/customer/ValuesSection";
 import VideoSection from "../../components/customer/VideoSection";
@@ -56,6 +57,7 @@ export default function CustomerHome() {
         <BestSellerSection />
         <BrandsSection />
         <VideoSection />
+        <LatestArticlesSection />
         <ValuesSection values={values} />
         <ExpertSection experts={experts} />
       </main>

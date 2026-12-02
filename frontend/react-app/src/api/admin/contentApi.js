@@ -32,7 +32,7 @@ function resource(kind) {
 /** Nội dung trang khách hàng: banner và giao diện mùa lễ hội (quyền CONTENT_VIEW / MANAGE / PUBLISH). */
 export const contentApi = {
   lookups: (options = {}) => requestAdmin(`${BASE}/lookups`, options),
-  /** Tải ảnh lên trước khi lưu form; trả về {url, publicId}. kind: "BANNER" | "THEME". */
+  /** Tải ảnh lên trước khi lưu form; trả về {url, publicId}. kind: "BANNER" | "THEME" | "ARTICLE". */
   uploadImage: (kind, file) => {
     const body = new FormData();
     body.append("file", file);
@@ -40,4 +40,5 @@ export const contentApi = {
   },
   banners: resource("banners"),
   themes: resource("themes"),
+  articles: resource("articles"),
 };

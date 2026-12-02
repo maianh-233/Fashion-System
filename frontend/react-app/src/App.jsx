@@ -98,6 +98,8 @@ import TaskManagement from "./pages/admin/task/TaskManagement";
 import MarketingCampaignManagement from "./pages/admin/marketing/MarketingCampaignManagement";
 import MarketingCampaignDetail from "./pages/admin/marketing/MarketingCampaignDetail";
 import StorefrontContentManagement from "./pages/admin/content/StorefrontContentManagement";
+import BlogPage from "./pages/customer/BlogPage";
+import ArticlePage from "./pages/customer/ArticlePage";
 import UnsubscribePage from "./pages/customer/UnsubscribePage";
 import MyShifts from "./pages/admin/me/MyShifts";
 import PayrollLayout from "./pages/admin/payroll/PayrollLayout";
@@ -140,6 +142,8 @@ function App() {
           <Route path="branddetail" element={<BrandDetail />} />
           <Route path="stores" element={<StorePage />} />
           <Route path="about" element={<AboutPage />} />
+          <Route path="blog" element={<BlogPage />} />
+          <Route path="blog/:slug" element={<ArticlePage />} />
           <Route path="careers" element={<CareersPage />} />
           <Route path="careers/:code" element={<CareerDetailPage />} />
           <Route path="unsubscribe" element={<UnsubscribePage />} />

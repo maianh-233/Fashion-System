@@ -1,13 +1,18 @@
 package com.fashionsystem.fashion_system.content;
 
+import com.fashionsystem.fashion_system.content.ContentDtos.PublicArticle;
+import com.fashionsystem.fashion_system.content.ContentDtos.PublicArticleSummary;
 import com.fashionsystem.fashion_system.content.ContentDtos.PublicBanner;
 import com.fashionsystem.fashion_system.content.ContentDtos.PublicTheme;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,6 +27,7 @@ public class StorefrontContentController {
 
     private final ContentBannerService banners;
     private final ContentThemeService themes;
+    private final ContentArticleService articles;
 
     @GetMapping("/banners")
     public ResponseEntity<List<PublicBanner>> banners(@RequestParam String placement) {
@@ -33,5 +39,19 @@ public class StorefrontContentController {
     public ResponseEntity<PublicTheme> theme() {
         return themes.live().map(t -> ResponseEntity.ok().cacheControl(SHORT).body(t))
                 .orElseGet(() -> ResponseEntity.noContent().cacheControl(SHORT).build());
+    }
+
+    /** Bài viết đang hiển thị (chuyên mục NEWS | STYLING_TIPS, bỏ trống = tất cả). */
+    @GetMapping("/articles")
+    public ResponseEntity<Page<PublicArticleSummary>> articles(@RequestParam(required = false) String category,
+                                                               @RequestParam(defaultValue = "0") int page,
+                                                               @RequestParam(defaultValue = "9") int size) {
+        PageRequest request = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 24));
+        return ResponseEntity.ok().cacheControl(SHORT).body(articles.published(category, request));
+    }
+
+    @GetMapping("/articles/{slug}")
+    public ResponseEntity<PublicArticle> article(@PathVariable String slug) {
+        return ResponseEntity.ok().cacheControl(SHORT).body(articles.publishedBySlug(slug));
     }
 }

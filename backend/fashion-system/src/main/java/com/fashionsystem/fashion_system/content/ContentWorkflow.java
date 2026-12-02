@@ -47,7 +47,8 @@ class ContentWorkflow {
     /** Bảng của từng loại nội dung; tên bảng chỉ lấy từ đây, không bao giờ từ input. */
     enum Kind {
         BANNER("cms_banners", "Banner"),
-        THEME("cms_themes", "Giao diện mùa lễ hội");
+        THEME("cms_themes", "Giao diện mùa lễ hội"),
+        ARTICLE("cms_articles", "Bài viết");
 
         final String table;
         final String label;
@@ -97,7 +98,7 @@ class ContentWorkflow {
             p.addValue("now", DbTimes.toDb(now));
             where.append(" and c.status = 'APPROVED' and ").append(switch (value) {
                 case "UPCOMING" -> "c.starts_at > :now";
-                case "RUNNING" -> "c.starts_at <= :now and c.ends_at > :now";
+                case "RUNNING" -> "c.starts_at <= :now and (c.ends_at is null or c.ends_at > :now)";
                 default -> "c.ends_at <= :now";
             });
         }
@@ -118,14 +119,14 @@ class ContentWorkflow {
     static String phase(String status, LocalDateTime starts, LocalDateTime ends, LocalDateTime now) {
         if (!APPROVED.equals(status)) return null;
         if (now.isBefore(starts)) return "UPCOMING";
-        return now.isBefore(ends) ? "RUNNING" : "ENDED";
+        return ends == null || now.isBefore(ends) ? "RUNNING" : "ENDED";
     }
 
     static Actions actions(ContentActor actor, String status, LocalDateTime ends, LocalDateTime now) {
         boolean manage = actor.canManage();
         boolean publish = actor.canPublish();
         boolean editable = EDITABLE.contains(status);
-        boolean notOver = ends.isAfter(now);
+        boolean notOver = ends == null || ends.isAfter(now);
         return new Actions(
                 manage && editable,
                 manage && editable && notOver,
@@ -223,7 +224,7 @@ class ContentWorkflow {
     }
 
     static void requireWindow(LocalDateTime starts, LocalDateTime ends) {
-        if (!ends.isAfter(starts)) throw BusinessException.badRequest("Thời gian kết thúc phải sau thời gian bắt đầu");
+        if (ends != null && !ends.isAfter(starts)) throw BusinessException.badRequest("Thời gian kết thúc phải sau thời gian bắt đầu");
     }
 
     static String safeLink(String value, String field) {
@@ -268,7 +269,7 @@ class ContentWorkflow {
     }
 
     private static void requireNotOver(Locked c) {
-        if (!c.endsAt().isAfter(LocalDateTime.now()))
+        if (c.endsAt() != null && !c.endsAt().isAfter(LocalDateTime.now()))
             throw BusinessException.conflict("Đã qua thời gian kết thúc, hãy sửa lại thời gian trước");
     }
 

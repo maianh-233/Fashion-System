@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ExternalLink, Image as ImageIcon, Palette, Plus, Search } from "lucide-react";
+import { ExternalLink, Image as ImageIcon, Newspaper, Palette, Plus, Search } from "lucide-react";
 import PageGuide from "../../../components/admin/common/PageGuide";
 import AdminCatalogPageHeader from "../../../components/admin/common/AdminCatalogPageHeader";
 import Pagination from "../../../components/common/Pagination";
@@ -9,15 +9,16 @@ import {
 } from "../../../components/admin/recruitment/RecruitmentUi";
 import { contentApi } from "../../../api/admin/contentApi";
 import { SEASON_EFFECTS, SEASON_PRESETS } from "../../../config/seasonalThemes";
+import ArticleList from "./ArticleList";
 import BannerFormDialog from "./BannerFormDialog";
 import ThemeFormDialog, { ThemeSwatch } from "./ThemeFormDialog";
 import { DecisionNote, WorkflowActions } from "./ContentParts";
 import { CONTENT_PHASE, CONTENT_STATUS, PLACEMENTS, formatWindow, themePreviewData } from "./contentLogic";
 import { openThemePreview } from "./themePreview";
 
-const TABS = [["banners", "Banner", ImageIcon], ["themes", "Giao diện mùa lễ hội", Palette]];
+const TABS = [["banners", "Banner", ImageIcon], ["themes", "Giao diện mùa lễ hội", Palette], ["articles", "Bài viết", Newspaper]];
 
-/** Nội dung trang khách hàng: banner theo vị trí và giao diện theo mùa lễ hội, có quy trình duyệt. */
+/** Nội dung trang khách hàng: banner theo vị trí, giao diện theo mùa lễ hội và bài viết, có quy trình duyệt. */
 export default function StorefrontContentManagement() {
   const [params, setParams] = useSearchParams();
   const lookups = useLoader((signal) => contentApi.lookups({ signal }), []);
@@ -27,7 +28,7 @@ export default function StorefrontContentManagement() {
   return (
     <div className="admin-catalog-page space-y-5 text-zinc-100 [&>*]:min-w-0">
       <AdminCatalogPageHeader icon={Palette} eyebrow="Marketing" title="Nội dung trang khách"
-        description="Đổi banner theo chiến dịch quảng bá và khoác áo mới cho trang khách vào dịp lễ, Tết. Nội dung chỉ hiện sau khi được duyệt."
+        description="Đổi banner theo chiến dịch, khoác áo mới cho trang khách dịp lễ Tết, đăng tin tức thời trang và mẹo phối đồ. Nội dung chỉ hiện sau khi được duyệt."
         status={can ? (can.canPublish ? "Soạn và duyệt" : can.canManage ? "Soạn, cần Admin duyệt" : "Chỉ xem") : ""} />
       <PageGuide id="storefrontContent" />
       <ErrorText>{lookups.error}</ErrorText>
@@ -40,7 +41,7 @@ export default function StorefrontContentManagement() {
           </button>
         ))}
       </div>
-      {tab === "themes" ? <ThemeList can={can} /> : <BannerList can={can} />}
+      {tab === "themes" ? <ThemeList can={can} /> : tab === "articles" ? <ArticleList can={can} /> : <BannerList can={can} />}
     </div>
   );
 }

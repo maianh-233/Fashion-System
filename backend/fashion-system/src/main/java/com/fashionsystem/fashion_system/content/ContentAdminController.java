@@ -1,5 +1,7 @@
 package com.fashionsystem.fashion_system.content;
 
+import com.fashionsystem.fashion_system.content.ContentDtos.Article;
+import com.fashionsystem.fashion_system.content.ContentDtos.ArticleRequest;
 import com.fashionsystem.fashion_system.content.ContentDtos.Banner;
 import com.fashionsystem.fashion_system.content.ContentDtos.BannerRequest;
 import com.fashionsystem.fashion_system.content.ContentDtos.Lookups;
@@ -33,7 +35,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * Nội dung trang khách hàng: banner và giao diện mùa lễ hội. CONTENT_MANAGE soạn / gửi duyệt / gỡ;
+ * Nội dung trang khách hàng: banner, giao diện mùa lễ hội và bài viết. CONTENT_MANAGE soạn / gửi duyệt / gỡ;
  * CONTENT_PUBLISH duyệt (kể cả duyệt thẳng từ Nháp), từ chối và gỡ. Trạng thái kiểm tra trong {@link ContentWorkflow}.
  */
 @RestController
@@ -50,6 +52,7 @@ public class ContentAdminController {
 
     private final ContentBannerService banners;
     private final ContentThemeService themes;
+    private final ContentArticleService articles;
     private final ContentImages images;
 
     @GetMapping("/lookups")
@@ -198,5 +201,72 @@ public class ContentAdminController {
     @PreAuthorize(MANAGE)
     public void deleteTheme(@PathVariable UUID id) {
         themes.delete(id);
+    }
+
+    // ------------------------------------------------------------------ bài viết
+
+    @GetMapping("/articles")
+    @PreAuthorize(READ)
+    public Page<Article> articles(Authentication auth, @RequestParam(required = false) String category,
+                                  @RequestParam(required = false) String status, @RequestParam(required = false) String phase,
+                                  @RequestParam(required = false) String q, @PageableDefault(size = 20) Pageable pageable) {
+        return articles.list(ContentActor.of(auth), category, status, phase, q, pageable);
+    }
+
+    @GetMapping("/articles/{id}")
+    @PreAuthorize(READ)
+    public Article article(Authentication auth, @PathVariable UUID id) {
+        return articles.detail(ContentActor.of(auth), id);
+    }
+
+    @PostMapping("/articles")
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize(MANAGE)
+    public Article createArticle(Authentication auth, @Valid @RequestBody ArticleRequest request) {
+        return articles.create(ContentActor.of(auth), request);
+    }
+
+    @PutMapping("/articles/{id}")
+    @PreAuthorize(MANAGE)
+    public Article updateArticle(Authentication auth, @PathVariable UUID id, @Valid @RequestBody ArticleRequest request) {
+        return articles.update(ContentActor.of(auth), id, request);
+    }
+
+    @PostMapping("/articles/{id}/submit")
+    @PreAuthorize(MANAGE)
+    public Article submitArticle(Authentication auth, @PathVariable UUID id) {
+        return articles.submit(ContentActor.of(auth), id);
+    }
+
+    @PostMapping("/articles/{id}/withdraw")
+    @PreAuthorize(MANAGE)
+    public Article withdrawArticle(Authentication auth, @PathVariable UUID id) {
+        return articles.withdraw(ContentActor.of(auth), id);
+    }
+
+    @PostMapping("/articles/{id}/approve")
+    @PreAuthorize(PUBLISH)
+    public Article approveArticle(Authentication auth, @PathVariable UUID id,
+                                  @Valid @RequestBody(required = false) NoteRequest request) {
+        return articles.approve(ContentActor.of(auth), id, request == null ? null : request.note());
+    }
+
+    @PostMapping("/articles/{id}/reject")
+    @PreAuthorize(PUBLISH)
+    public Article rejectArticle(Authentication auth, @PathVariable UUID id, @Valid @RequestBody ReasonRequest request) {
+        return articles.reject(ContentActor.of(auth), id, request.reason());
+    }
+
+    @PostMapping("/articles/{id}/unpublish")
+    @PreAuthorize(MANAGE_OR_PUBLISH)
+    public Article unpublishArticle(Authentication auth, @PathVariable UUID id, @Valid @RequestBody ReasonRequest request) {
+        return articles.unpublish(ContentActor.of(auth), id, request.reason());
+    }
+
+    @DeleteMapping("/articles/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize(MANAGE)
+    public void deleteArticle(@PathVariable UUID id) {
+        articles.delete(id);
     }
 }

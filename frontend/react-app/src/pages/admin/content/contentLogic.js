@@ -1,5 +1,6 @@
-// Logic thuần cho trang quản lý nội dung trang khách (banner, giao diện mùa lễ hội): nhãn, form ↔ payload, kiểm tra.
+// Logic thuần cho trang quản lý nội dung trang khách (banner, giao diện mùa lễ hội, bài viết): nhãn, form ↔ payload, kiểm tra.
 import { SEASON_PRESETS, isHexColor, safeHref } from "../../../config/seasonalThemes.js";
+import { isSlug, slugify } from "../../../config/articleCategories.js";
 
 export const CONTENT_STATUS = {
   DRAFT: { label: "Nháp", tone: "zinc" },
@@ -219,4 +220,72 @@ export function themePreviewData(source) {
     announcementLink: payload.announcementLink,
     decorImageUrl: payload.decorImageUrl,
   };
+}
+
+// ------------------------------------------------------------------ bài viết
+
+export function emptyArticleForm(now = new Date(), category = "STYLING_TIPS") {
+  const start = new Date(now);
+  start.setSeconds(0, 0);
+  return {
+    category, title: "", slug: "", slugTouched: false, excerpt: "", authorName: "", cover: null, bodyHtml: "",
+    seoTitle: "", seoDescription: "", featured: false, startsAt: toInputValue(start), endsAt: "", products: [],
+  };
+}
+
+export function articleToForm(article) {
+  return {
+    category: article.category,
+    title: article.title || "",
+    slug: article.slug || "",
+    slugTouched: true,
+    excerpt: article.excerpt || "",
+    authorName: article.authorName || "",
+    cover: imageOf(article.coverImageUrl, article.coverImagePublicId),
+    bodyHtml: article.bodyHtml || "",
+    seoTitle: article.seoTitle || "",
+    seoDescription: article.seoDescription || "",
+    featured: Boolean(article.featured),
+    startsAt: fromApiDateTime(article.startsAt),
+    endsAt: fromApiDateTime(article.endsAt),
+    products: (article.products || []).map((p) => ({ id: p.id, name: p.name, imageUrl: p.imageUrl })),
+  };
+}
+
+/** Văn bản thuần của HTML (đếm độ dài nội dung, không cần DOM). */
+export function htmlText(html) {
+  return String(html || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+}
+
+export function validateArticleForm(form) {
+  if (!text(form.title)) return "Nhập tiêu đề bài viết";
+  if (text(form.slug) && !isSlug(text(form.slug))) return "Đường dẫn chỉ gồm chữ thường không dấu, số và dấu gạch ngang";
+  if (!form.startsAt) return "Chọn thời gian đăng";
+  if (form.endsAt && form.endsAt <= form.startsAt) return "Thời gian ẩn bài phải sau thời gian đăng";
+  if (form.products.length > 12) return "Tối đa 12 sản phẩm gợi ý";
+  return "";
+}
+
+export function articlePayload(form) {
+  return {
+    category: form.category,
+    title: text(form.title),
+    slug: orNull(form.slug),
+    excerpt: orNull(form.excerpt),
+    authorName: orNull(form.authorName),
+    coverImageUrl: form.cover?.url || null,
+    coverImagePublicId: form.cover?.publicId || null,
+    bodyHtml: form.bodyHtml || "",
+    seoTitle: orNull(form.seoTitle),
+    seoDescription: orNull(form.seoDescription),
+    featured: Boolean(form.featured),
+    startsAt: form.startsAt,
+    endsAt: form.endsAt || null,
+    productIds: form.products.map((p) => p.id),
+  };
+}
+
+/** Đổi tiêu đề: slug tự theo tiêu đề cho tới khi người dùng tự sửa slug. */
+export function withTitle(form, title) {
+  return { ...form, title, slug: form.slugTouched ? form.slug : slugify(title) };
 }

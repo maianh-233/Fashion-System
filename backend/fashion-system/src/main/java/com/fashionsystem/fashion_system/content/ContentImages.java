@@ -18,7 +18,8 @@ import org.springframework.web.multipart.MultipartFile;
 class ContentImages {
     /** Tiền tố public id do CloudinaryStorageService sinh ra ("fashion-system/" + thư mục). */
     static final String FOLDER_PREFIX = "fashion-system/cms/";
-    private static final Map<String, String> FOLDERS = Map.of("BANNER", "cms/banners", "THEME", "cms/themes");
+    private static final Map<String, String> FOLDERS = Map.of("BANNER", "cms/banners", "THEME", "cms/themes",
+            "ARTICLE", "cms/articles");
 
     private final StorageService storage;
 

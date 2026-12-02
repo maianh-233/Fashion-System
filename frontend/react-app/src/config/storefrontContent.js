@@ -5,6 +5,7 @@ export const navLinks = [
   { id: "brand", label: "Hãng", href: "/brand" },
   { id: "promotion", label: "Khuyến Mãi", href: "/promotions" },
   { id: "store", label: "Cửa Hàng", href: "/stores" },
+  { id: "blog", label: "Tạp Chí", href: "/blog" },
   { id: "about", label: "Giới Thiệu", href: "/about" },
 ];
 
