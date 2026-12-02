@@ -80,3 +80,6 @@ hs_err_pid*
 
 # Runtime audit spool written by the backend (local business-audit events)
 backend/fashion-system/var/
+
+# Snapshot / screenshot do Playwright MCP sinh ra khi kiểm tra giao diện
+.playwright-mcp/
