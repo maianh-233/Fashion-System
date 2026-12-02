@@ -4,6 +4,8 @@ import com.fashionsystem.fashion_system.content.ContentDtos.PublicArticle;
 import com.fashionsystem.fashion_system.content.ContentDtos.PublicArticleSummary;
 import com.fashionsystem.fashion_system.content.ContentDtos.PublicBanner;
 import com.fashionsystem.fashion_system.content.ContentDtos.PublicTheme;
+import com.fashionsystem.fashion_system.content.ContentDtos.TrackRequest;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +15,8 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,6 +32,7 @@ public class StorefrontContentController {
     private final ContentBannerService banners;
     private final ContentThemeService themes;
     private final ContentArticleService articles;
+    private final ContentStatsService stats;
 
     @GetMapping("/banners")
     public ResponseEntity<List<PublicBanner>> banners(@RequestParam String placement) {
@@ -48,6 +53,13 @@ public class StorefrontContentController {
                                                                @RequestParam(defaultValue = "9") int size) {
         PageRequest request = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 24));
         return ResponseEntity.ok().cacheControl(SHORT).body(articles.published(category, request));
+    }
+
+    /** Lượt xem / click từ trình duyệt (tối đa 20 sự kiện mỗi lần); công khai, chịu rate limit chung của /api. */
+    @PostMapping("/events")
+    public ResponseEntity<Void> events(@Valid @RequestBody TrackRequest request) {
+        stats.record(request.events());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/articles/{slug}")

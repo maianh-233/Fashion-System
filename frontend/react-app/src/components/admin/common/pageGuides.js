@@ -53,6 +53,7 @@ export const PAGE_GUIDES = {
     ],
     tips: [
       "Mỗi thời điểm chỉ chạy một giao diện mùa lễ hội; duyệt giao diện trùng lịch sẽ bị chặn.",
+      "Gắn nội dung vào chiến dịch marketing trong form để xem lượt xem / click ở trang chiến dịch; tab Hiệu quả xếp hạng nội dung theo click.",
       "Không có banner chính nào đang chạy thì trang chủ dùng banner tự sinh từ bộ sưu tập mới nhất.",
       "Đường dẫn chỉ nhận trang trong cửa hàng (bắt đầu bằng /) hoặc https://.",
       "Bài viết cần ảnh bìa và ít nhất 50 ký tự nội dung trước khi gửi duyệt; mã độc / script trong nội dung luôn bị loại bỏ khi lưu.",

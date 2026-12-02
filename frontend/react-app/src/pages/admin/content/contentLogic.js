@@ -49,6 +49,33 @@ export function formatWindow(from, to) {
 }
 
 const text = (value) => String(value ?? "").trim();
+
+// ------------------------------------------------------------------ hiệu quả
+
+export const CONTENT_TYPES = {
+  BANNER: { label: "Banner", views: "Lượt hiển thị", clicks: "Lượt bấm" },
+  THEME: { label: "Giao diện mùa", views: "Phiên xem", clicks: "Bấm dải thông báo" },
+  ARTICLE: { label: "Bài viết", views: "Lượt đọc", clicks: "Bấm sang sản phẩm" },
+};
+
+/** Tỉ lệ click / xem dạng "4,5%"; chưa có lượt xem thì "—". */
+export function formatCtr(clicks, views) {
+  const v = Number(views) || 0;
+  if (v <= 0) return "—";
+  const pct = (Number(clicks) || 0) * 100 / v;
+  return `${pct.toLocaleString("vi-VN", { maximumFractionDigits: pct < 10 ? 1 : 0 })}%`;
+}
+
+export const formatCount = (n) => (Number(n) || 0).toLocaleString("vi-VN");
+
+/** Khoảng ngày [from, to] dạng yyyy-MM-dd kết thúc hôm nay, dài {@code days} ngày. */
+export function lastDays(days, today = new Date()) {
+  const end = new Date(today);
+  const start = new Date(today);
+  start.setDate(start.getDate() - (days - 1));
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return { from: iso(start), to: iso(end) };
+}
 const orNull = (value) => text(value) || null;
 
 /** Mặc định: bắt đầu từ giờ tròn kế tiếp, chạy 14 ngày. */
@@ -77,7 +104,7 @@ function validateLink(link, field) {
 export function emptyBannerForm(now = new Date(), placement = "HOME_HERO") {
   return {
     placement, eyebrow: "", title: "", description: "", ctaLabel: "", linkUrl: "",
-    image: null, mobileImage: null, textTone: "LIGHT", sortOrder: "0", ...defaultWindow(now),
+    image: null, mobileImage: null, textTone: "LIGHT", sortOrder: "0", campaignId: "", ...defaultWindow(now),
   };
 }
 
@@ -97,6 +124,7 @@ export function bannerToForm(banner) {
     sortOrder: String(banner.sortOrder ?? 0),
     startsAt: fromApiDateTime(banner.startsAt),
     endsAt: fromApiDateTime(banner.endsAt),
+    campaignId: banner.campaign?.id || "",
   };
 }
 
@@ -124,6 +152,7 @@ export function bannerPayload(form) {
     sortOrder: Number(form.sortOrder) || 0,
     startsAt: form.startsAt,
     endsAt: form.endsAt,
+    marketingCampaignId: form.campaignId || null,
   };
 }
 
@@ -148,7 +177,7 @@ export function emptyThemeForm(now = new Date(), preset = "TET") {
   const p = SEASON_PRESETS[preset];
   return {
     name: p.label, preset, customAccent: false, accentColor: p.accent, effect: p.effect,
-    announcementText: p.announcement, announcementLink: "", decorImage: null, ...defaultWindow(now),
+    announcementText: p.announcement, announcementLink: "", decorImage: null, campaignId: "", ...defaultWindow(now),
   };
 }
 
@@ -181,6 +210,7 @@ export function themeToForm(theme) {
     decorImage: imageOf(theme.decorImageUrl, theme.decorImagePublicId),
     startsAt: fromApiDateTime(theme.startsAt),
     endsAt: fromApiDateTime(theme.endsAt),
+    campaignId: theme.campaign?.id || "",
   };
 }
 
@@ -204,6 +234,7 @@ export function themePayload(form) {
     decorImagePublicId: form.decorImage?.publicId || null,
     startsAt: form.startsAt,
     endsAt: form.endsAt,
+    marketingCampaignId: form.campaignId || null,
   };
 }
 
@@ -229,7 +260,7 @@ export function emptyArticleForm(now = new Date(), category = "STYLING_TIPS") {
   start.setSeconds(0, 0);
   return {
     category, title: "", slug: "", slugTouched: false, excerpt: "", authorName: "", cover: null, bodyHtml: "",
-    seoTitle: "", seoDescription: "", featured: false, startsAt: toInputValue(start), endsAt: "", products: [],
+    seoTitle: "", seoDescription: "", featured: false, startsAt: toInputValue(start), endsAt: "", products: [], campaignId: "",
   };
 }
 
@@ -249,6 +280,7 @@ export function articleToForm(article) {
     startsAt: fromApiDateTime(article.startsAt),
     endsAt: fromApiDateTime(article.endsAt),
     products: (article.products || []).map((p) => ({ id: p.id, name: p.name, imageUrl: p.imageUrl })),
+    campaignId: article.campaign?.id || "",
   };
 }
 
@@ -282,6 +314,7 @@ export function articlePayload(form) {
     startsAt: form.startsAt,
     endsAt: form.endsAt || null,
     productIds: form.products.map((p) => p.id),
+    marketingCampaignId: form.campaignId || null,
   };
 }
 

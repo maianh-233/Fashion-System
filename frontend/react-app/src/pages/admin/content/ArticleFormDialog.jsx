@@ -5,7 +5,7 @@ import { ErrorText, Field, btnGhost, btnPrimary, control, textarea } from "../..
 import ArticleBody from "../../../components/customer/Article/ArticleBody";
 import { contentApi } from "../../../api/admin/contentApi";
 import { ARTICLE_CATEGORIES, formatArticleDate, slugify } from "../../../config/articleCategories";
-import { ImageField } from "./ContentParts";
+import { CampaignSelect, ImageField } from "./ContentParts";
 import ProductPicker from "./ProductPicker";
 import RichTextEditor from "./RichTextEditor";
 import { articlePayload, articleToForm, emptyArticleForm, htmlText, validateArticleForm, withTitle } from "./contentLogic";
@@ -123,6 +123,7 @@ export default function ArticleFormDialog({ article, defaultCategory, onClose, o
                   <input type="checkbox" className="mt-1" checked={form.featured} onChange={(e) => setForm((f) => ({ ...f, featured: e.target.checked }))} />
                   <span>Bài nổi bật<span className="block text-xs text-zinc-500">Ghim lên đầu trang Tạp chí</span></span>
                 </label>
+                <CampaignSelect value={form.campaignId} current={article?.campaign} onChange={(campaignId) => setForm((f) => ({ ...f, campaignId }))} />
                 <Field label="Tác giả hiển thị">
                   <input className={control} value={form.authorName} maxLength={100} onChange={set("authorName")} placeholder="Lunaria Stylist" />
                 </Field>

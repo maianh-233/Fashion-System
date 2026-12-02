@@ -6,7 +6,7 @@ import {
 } from "../../../components/admin/recruitment/RecruitmentUi";
 import { contentApi } from "../../../api/admin/contentApi";
 import { ARTICLE_CATEGORIES } from "../../../config/articleCategories";
-import { DecisionNote, WorkflowActions } from "./ContentParts";
+import { DecisionNote, InsightLine, WorkflowActions } from "./ContentParts";
 import { CONTENT_PHASE, CONTENT_STATUS, formatDateTime } from "./contentLogic";
 
 // Trình soạn TipTap khá nặng: chỉ tải khi mở form, để trang khách không phải tải theo.
@@ -102,6 +102,7 @@ export default function ArticleList({ can }) {
                   Đăng {formatDateTime(article.startsAt)}{article.endsAt ? ` · ẩn ${formatDateTime(article.endsAt)}` : ""} · {article.readingMinutes} phút đọc
                 </p>
                 <p className="text-xs text-zinc-500">Soạn bởi {article.workflow.createdByName || "—"}</p>
+                <InsightLine type="ARTICLE" item={article} />
               </div>
               <DecisionNote workflow={article.workflow} />
               <div className="mt-auto">

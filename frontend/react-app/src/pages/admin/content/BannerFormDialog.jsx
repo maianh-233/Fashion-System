@@ -5,7 +5,7 @@ import { ErrorText, Field, btnGhost, btnPrimary, control, textarea } from "../..
 import HeroSlider from "../../../components/customer/HeroSlider";
 import { PromoBannerCard } from "../../../components/customer/PromoBannerStrip";
 import { contentApi } from "../../../api/admin/contentApi";
-import { ImageField } from "./ContentParts";
+import { CampaignSelect, ImageField } from "./ContentParts";
 import {
   PLACEMENTS, TEXT_TONES, bannerPayload, bannerPreviewSlide, bannerToForm, emptyBannerForm, validateBannerForm,
 } from "./contentLogic";
@@ -119,6 +119,7 @@ export default function BannerFormDialog({ banner, defaultPlacement, onClose, on
                 <input type="number" min="0" max="999" step="1" className={control} value={form.sortOrder} onChange={set("sortOrder")} />
               </Field>
             </div>
+            <CampaignSelect value={form.campaignId} current={banner?.campaign} onChange={setValue("campaignId")} />
           </div>
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">

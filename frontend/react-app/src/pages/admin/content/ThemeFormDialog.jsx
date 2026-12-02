@@ -4,7 +4,7 @@ import AdminDialog, { AdminDialogBody, AdminDialogFooter, AdminDialogHeader } fr
 import { ErrorText, Field, btnGhost, btnPrimary, control } from "../../../components/admin/recruitment/RecruitmentUi";
 import { SEASON_EFFECTS, SEASON_PRESETS, contrast, seasonVariables } from "../../../config/seasonalThemes";
 import { contentApi } from "../../../api/admin/contentApi";
-import { ImageField } from "./ContentParts";
+import { CampaignSelect, ImageField } from "./ContentParts";
 import { applyPreset, emptyThemeForm, themePayload, themePreviewData, themeToForm, validateThemeForm } from "./contentLogic";
 import { openThemePreview } from "./themePreview";
 
@@ -110,6 +110,7 @@ export default function ThemeFormDialog({ theme, onClose, onSaved }) {
                 <input type="datetime-local" className={control} value={form.endsAt} min={form.startsAt || undefined} onChange={set("endsAt")} />
               </Field>
             </div>
+            <CampaignSelect value={form.campaignId} current={theme?.campaign} onChange={(campaignId) => setForm((f) => ({ ...f, campaignId }))} />
           </div>
           <div className="space-y-4">
             <ImageField kind="THEME" label="Ảnh trang trí (tùy chọn)" value={form.decorImage}

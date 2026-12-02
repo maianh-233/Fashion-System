@@ -8,6 +8,7 @@ import { resolveSeason, safeHref, seasonCss } from "../../config/seasonalThemes"
 import { clearSeasonPreview, readSeasonPreview } from "./seasonPreview";
 import { SeasonContext } from "./seasonContext";
 import { SeasonBarIcon, SeasonEffect } from "./SeasonDecor";
+import { disableContentTracking, trackContent } from "../../api/storefront/contentTracker";
 
 
 const DISMISS_KEY = "lunaria-season-bar-dismissed";
@@ -17,7 +18,12 @@ const DISMISS_KEY = "lunaria-season-bar-dismissed";
  * gán biến màu cho .customer-shell, hiện dải thông báo và hiệu ứng trang trí. Lỗi API thì giữ giao diện mặc định.
  */
 export function SeasonalThemeProvider({ children }) {
-  const [preview] = useState(() => readSeasonPreview(window.location.search));
+  const [preview] = useState(() => {
+    const draft = readSeasonPreview(window.location.search);
+    // Tab xem trước của admin không được tính vào số liệu khách.
+    if (draft) disableContentTracking();
+    return draft;
+  });
   const [live, setLive] = useState(null);
 
   useEffect(() => {
@@ -30,6 +36,9 @@ export function SeasonalThemeProvider({ children }) {
   }, [preview]);
 
   const season = useMemo(() => resolveSeason(preview || live), [preview, live]);
+  useEffect(() => {
+    if (!preview && live?.id) trackContent("THEME", live.id);
+  }, [preview, live?.id]);
   const value = useMemo(() => ({ season, preview: Boolean(preview) }), [season, preview]);
   return <SeasonContext.Provider value={value}>{children}</SeasonContext.Provider>;
 }
@@ -72,8 +81,8 @@ export function SeasonalChrome() {
           <span className="season-bar__icon" aria-hidden="true"><SeasonBarIcon preset={season.preset} /></span>
           {link
             ? (link.external
-              ? <a href={link.href} target="_blank" rel="noopener noreferrer">{season.announcementText}</a>
-              : <Link to={link.href}>{season.announcementText}</Link>)
+              ? <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => trackContent("THEME", season.id, "CLICK")}>{season.announcementText}</a>
+              : <Link to={link.href} onClick={() => trackContent("THEME", season.id, "CLICK")}>{season.announcementText}</Link>)
             : <span>{season.announcementText}</span>}
           <span className="season-bar__icon" aria-hidden="true"><SeasonBarIcon preset={season.preset} /></span>
           <button type="button" className="season-bar__close" onClick={dismiss} aria-label="Ẩn thông báo">

@@ -48,8 +48,8 @@ public class ContentArticleService {
     private static final Pattern BODY_IMAGE = Pattern.compile("(" + Pattern.quote(ContentImages.FOLDER_PREFIX) + "articles/[0-9a-fA-F-]{36})");
     private static final int RELATED_LIMIT = 3;
 
-    private static final String SELECT = "select c.*" + ContentWorkflow.actorColumns()
-            + " from cms_articles c" + ContentWorkflow.actorJoins();
+    private static final String SELECT = "select c.*" + ContentWorkflow.actorColumns() + ContentWorkflow.insightColumns(Kind.ARTICLE)
+            + " from cms_articles c" + ContentWorkflow.actorJoins() + ContentWorkflow.insightJoins();
     private static final String LIVE = " status = 'APPROVED' and starts_at <= :now and (ends_at is null or ends_at > :now)";
     private static final String SUMMARY_COLUMNS = "id, category, title, slug, excerpt, author_name, cover_image_url, "
             + "reading_minutes, featured, starts_at, body_html";
@@ -99,9 +99,9 @@ public class ContentArticleService {
         UUID id = jdbc.queryForObject("""
                 insert into cms_articles(category, title, slug, excerpt, author_name, cover_image_url, cover_image_public_id,
                                          body_html, reading_minutes, seo_title, seo_description, featured, starts_at, ends_at,
-                                         created_by)
+                                         marketing_campaign_id, created_by)
                 values (:category, :title, :slug, :excerpt, :authorName, :coverUrl, :coverId, :bodyHtml, :readingMinutes,
-                        :seoTitle, :seoDescription, :featured, :startsAt, :endsAt, :actor)
+                        :seoTitle, :seoDescription, :featured, :startsAt, :endsAt, :campaign, :actor)
                 returning id""", f.params().addValue("actor", actor.id()), UUID.class);
         saveProducts(id, f.productIds());
         return detail(actor, id);
@@ -119,7 +119,7 @@ public class ContentArticleService {
                        author_name = :authorName, cover_image_url = :coverUrl, cover_image_public_id = :coverId,
                        body_html = :bodyHtml, reading_minutes = :readingMinutes, seo_title = :seoTitle,
                        seo_description = :seoDescription, featured = :featured, starts_at = :startsAt, ends_at = :endsAt,
-                       updated_by = :actor, updated_at = (now() at time zone 'UTC')
+                       marketing_campaign_id = :campaign, updated_by = :actor, updated_at = (now() at time zone 'UTC')
                 where id = :id""", f.params().addValue("id", id).addValue("actor", actor.id()));
         saveProducts(id, f.productIds());
         Set<String> kept = images(id);
@@ -250,7 +250,8 @@ public class ContentArticleService {
                 .addValue("seoDescription", trim(r.seoDescription()))
                 .addValue("featured", Boolean.TRUE.equals(r.featured()))
                 .addValue("startsAt", DbTimes.toDb(r.startsAt()))
-                .addValue("endsAt", DbTimes.toDb(r.endsAt()));
+                .addValue("endsAt", DbTimes.toDb(r.endsAt()))
+                .addValue("campaign", workflow.linkableCampaign(r.marketingCampaignId()));
         return new Fields(p, productIds);
     }
 
@@ -355,6 +356,7 @@ public class ContentArticleService {
                 rs.getString("cover_image_public_id"), withBody ? rs.getString("body_html") : null, rs.getInt("reading_minutes"),
                 rs.getString("seo_title"), rs.getString("seo_description"), rs.getBoolean("featured"),
                 DbTimes.fromDb(rs.getObject("starts_at")), ends, products, ContentWorkflow.workflow(rs, now),
-                ContentWorkflow.actions(actor, rs.getString("status"), ends, now));
+                ContentWorkflow.actions(actor, rs.getString("status"), ends, now), ContentWorkflow.campaign(rs),
+                ContentWorkflow.stats(rs));
     }
 }

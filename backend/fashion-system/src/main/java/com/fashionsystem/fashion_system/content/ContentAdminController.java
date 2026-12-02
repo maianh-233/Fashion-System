@@ -3,6 +3,9 @@ package com.fashionsystem.fashion_system.content;
 import com.fashionsystem.fashion_system.content.ContentDtos.Article;
 import com.fashionsystem.fashion_system.content.ContentDtos.ArticleRequest;
 import com.fashionsystem.fashion_system.content.ContentDtos.Banner;
+import com.fashionsystem.fashion_system.content.ContentDtos.CampaignOption;
+import com.fashionsystem.fashion_system.content.ContentDtos.Performance;
+import com.fashionsystem.fashion_system.content.ContentDtos.PerformanceRow;
 import com.fashionsystem.fashion_system.content.ContentDtos.BannerRequest;
 import com.fashionsystem.fashion_system.content.ContentDtos.Lookups;
 import com.fashionsystem.fashion_system.content.ContentDtos.NoteRequest;
@@ -12,11 +15,14 @@ import com.fashionsystem.fashion_system.content.ContentDtos.ThemeRequest;
 import com.fashionsystem.fashion_system.content.ContentDtos.UploadedImage;
 import com.fashionsystem.fashion_system.security.Permissions;
 import jakarta.validation.Valid;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -47,12 +53,17 @@ public class ContentAdminController {
             + "', '" + Permissions.CONTENT_PUBLISH + "')";
     private static final String MANAGE = "hasAuthority('" + Permissions.CONTENT_MANAGE + "')";
     private static final String PUBLISH = "hasAuthority('" + Permissions.CONTENT_PUBLISH + "')";
+    /** Trang chi tiết chiến dịch marketing cũng hiện nội dung đã gắn, nên người xem chiến dịch được đọc. */
+    private static final String READ_OR_CAMPAIGN = "hasAnyAuthority('" + Permissions.CONTENT_VIEW + "', '" + Permissions.CONTENT_MANAGE
+            + "', '" + Permissions.CONTENT_PUBLISH + "', '" + Permissions.MARKETING_CAMPAIGN_VIEW + "', '"
+            + Permissions.MARKETING_CAMPAIGN_MANAGE + "', '" + Permissions.MARKETING_CAMPAIGN_APPROVE + "')";
     private static final String MANAGE_OR_PUBLISH = "hasAnyAuthority('" + Permissions.CONTENT_MANAGE + "', '"
             + Permissions.CONTENT_PUBLISH + "')";
 
     private final ContentBannerService banners;
     private final ContentThemeService themes;
     private final ContentArticleService articles;
+    private final ContentStatsService stats;
     private final ContentImages images;
 
     @GetMapping("/lookups")
@@ -60,6 +71,30 @@ public class ContentAdminController {
     public Lookups lookups(Authentication auth) {
         ContentActor actor = ContentActor.of(auth);
         return new Lookups(actor.canManage(), actor.canPublish());
+    }
+
+    /** Chiến dịch marketing có thể gắn nội dung (mã, tên, trạng thái, thời gian — không kèm tài chính). */
+    @GetMapping("/campaigns")
+    @PreAuthorize(READ)
+    public List<CampaignOption> campaigns() {
+        return stats.campaignOptions();
+    }
+
+    /** Hiệu quả nội dung trong khoảng ngày (mặc định 30 ngày gần nhất). */
+    @GetMapping("/performance")
+    @PreAuthorize(READ)
+    public Performance performance(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                                   @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+                                   @RequestParam(required = false) String type,
+                                   @RequestParam(required = false) UUID campaignId) {
+        return stats.performance(from, to, type, campaignId);
+    }
+
+    /** Nội dung gắn với một chiến dịch marketing, kèm tổng lượt xem / click. */
+    @GetMapping("/by-campaign/{campaignId}")
+    @PreAuthorize(READ_OR_CAMPAIGN)
+    public List<PerformanceRow> byCampaign(@PathVariable UUID campaignId) {
+        return stats.forCampaign(campaignId);
     }
 
     @PostMapping(path = "/images", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

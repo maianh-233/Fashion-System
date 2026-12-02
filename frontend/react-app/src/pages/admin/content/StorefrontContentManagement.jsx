@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ExternalLink, Image as ImageIcon, Newspaper, Palette, Plus, Search } from "lucide-react";
+import { ChartColumn, ExternalLink, Image as ImageIcon, Newspaper, Palette, Plus, Search } from "lucide-react";
 import PageGuide from "../../../components/admin/common/PageGuide";
 import AdminCatalogPageHeader from "../../../components/admin/common/AdminCatalogPageHeader";
 import Pagination from "../../../components/common/Pagination";
@@ -10,13 +10,15 @@ import {
 import { contentApi } from "../../../api/admin/contentApi";
 import { SEASON_EFFECTS, SEASON_PRESETS } from "../../../config/seasonalThemes";
 import ArticleList from "./ArticleList";
+import ContentPerformance from "./ContentPerformance";
 import BannerFormDialog from "./BannerFormDialog";
 import ThemeFormDialog, { ThemeSwatch } from "./ThemeFormDialog";
-import { DecisionNote, WorkflowActions } from "./ContentParts";
+import { DecisionNote, InsightLine, WorkflowActions } from "./ContentParts";
 import { CONTENT_PHASE, CONTENT_STATUS, PLACEMENTS, formatWindow, themePreviewData } from "./contentLogic";
 import { openThemePreview } from "./themePreview";
 
-const TABS = [["banners", "Banner", ImageIcon], ["themes", "Giao diện mùa lễ hội", Palette], ["articles", "Bài viết", Newspaper]];
+const TABS = [["banners", "Banner", ImageIcon], ["themes", "Giao diện mùa lễ hội", Palette], ["articles", "Bài viết", Newspaper],
+  ["performance", "Hiệu quả", ChartColumn]];
 
 /** Nội dung trang khách hàng: banner theo vị trí, giao diện theo mùa lễ hội và bài viết, có quy trình duyệt. */
 export default function StorefrontContentManagement() {
@@ -41,7 +43,10 @@ export default function StorefrontContentManagement() {
           </button>
         ))}
       </div>
-      {tab === "themes" ? <ThemeList can={can} /> : tab === "articles" ? <ArticleList can={can} /> : <BannerList can={can} />}
+      {tab === "themes" ? <ThemeList can={can} />
+        : tab === "articles" ? <ArticleList can={can} />
+          : tab === "performance" ? <ContentPerformance />
+            : <BannerList can={can} />}
     </div>
   );
 }
@@ -138,6 +143,7 @@ function BannerList({ can }) {
                 <p className="text-xs text-zinc-400">{PLACEMENTS[banner.placement]?.label} · thứ tự {banner.sortOrder}</p>
                 <p className="text-xs text-zinc-500">{formatWindow(banner.startsAt, banner.endsAt)}</p>
                 <p className="text-xs text-zinc-500">Soạn bởi {banner.workflow.createdByName || "—"}</p>
+                <InsightLine type="BANNER" item={banner} />
               </div>
               <DecisionNote workflow={banner.workflow} />
               <div className="mt-auto">
@@ -189,6 +195,7 @@ function ThemeList({ can }) {
                       {theme.accentColor ? ` · màu ${theme.accentColor}` : ""}
                     </p>
                     <p className="text-xs text-zinc-500">{formatWindow(theme.startsAt, theme.endsAt)}</p>
+                    <InsightLine type="THEME" item={theme} />
                   </div>
                 </div>
                 <ThemeSwatch accent={theme.accentColor || preset?.accent} announcement={theme.announcementText} decorImageUrl={theme.decorImageUrl} />

@@ -77,6 +77,42 @@ class ContentWorkflow {
                 """;
     }
 
+    /** Cột chiến dịch gắn kèm và tổng lượt xem / click (alias bảng chính là {@code c}). */
+    static String insightColumns(Kind kind) {
+        String type = kind.name();
+        return """
+                , mc.code as campaign_code, mc.name as campaign_name,
+                  coalesce((select sum(s.views) from cms_content_stats s where s.content_type = '%s' and s.content_id = c.id), 0) as total_views,
+                  coalesce((select sum(s.clicks) from cms_content_stats s where s.content_type = '%s' and s.content_id = c.id), 0) as total_clicks
+                """.formatted(type, type);
+    }
+
+    static String insightJoins() {
+        return " left join marketing_campaigns mc on mc.id = c.marketing_campaign_id\n";
+    }
+
+    static ContentDtos.CampaignRef campaign(ResultSet rs) throws SQLException {
+        UUID id = rs.getObject("marketing_campaign_id", UUID.class);
+        return id == null ? null : new ContentDtos.CampaignRef(id, rs.getString("campaign_code"), rs.getString("campaign_name"));
+    }
+
+    static ContentDtos.Stats stats(ResultSet rs) throws SQLException {
+        return new ContentDtos.Stats(rs.getLong("total_views"), rs.getLong("total_clicks"));
+    }
+
+    /**
+     * Chiến dịch được gắn: phải tồn tại và chưa Hủy / Bị từ chối. Trả null khi bỏ trống.
+     */
+    UUID linkableCampaign(UUID campaignId) {
+        if (campaignId == null) return null;
+        List<String> status = jdbc.queryForList("select status from marketing_campaigns where id = :id",
+                new MapSqlParameterSource("id", campaignId), String.class);
+        if (status.isEmpty()) throw BusinessException.badRequest("Chiến dịch marketing không tồn tại");
+        if (Set.of("CANCELLED", "REJECTED").contains(status.get(0)))
+            throw BusinessException.badRequest("Không gắn được nội dung vào chiến dịch đã hủy hoặc bị từ chối");
+        return campaignId;
+    }
+
     static String actorJoins() {
         return """
                  left join users cb on cb.id = c.created_by
@@ -208,6 +244,8 @@ class ContentWorkflow {
         Locked c = lock(kind, id);
         if (!EDITABLE.contains(c.status())) throw BusinessException.conflict("Chỉ xóa được nội dung đang Nháp hoặc Bị từ chối");
         jdbc.update("delete from " + kind.table + " where id = :id", new MapSqlParameterSource("id", id));
+        jdbc.update("delete from cms_content_stats where content_type = :type and content_id = :id",
+                new MapSqlParameterSource("id", id).addValue("type", kind.name()));
         deleteImagesAfterCommit(imagePublicIds);
     }
 

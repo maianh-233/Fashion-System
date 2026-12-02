@@ -8,6 +8,7 @@ import { useProductCards } from "../../components/customer/Article/useProductCar
 import { storefrontContentApi } from "../../api/storefront/contentApi";
 import { ARTICLE_CATEGORIES, formatArticleDate } from "../../config/articleCategories";
 import { usePageMeta } from "../../hooks/usePageMeta";
+import { trackContent } from "../../api/storefront/contentTracker";
 
 /** Chi tiết bài viết: nội dung, "Mua theo bài viết" (sản phẩm gợi ý) và bài liên quan cùng chuyên mục. */
 export default function ArticlePage() {
@@ -29,6 +30,12 @@ export default function ArticlePage() {
   const article = state.slug === slug ? state.article : null;
   const products = useProductCards(article?.productIds || []);
   usePageMeta(article ? `${article.seoTitle || article.title} | Lunaria` : null, article?.seoDescription || article?.excerpt);
+  useEffect(() => {
+    if (article?.id) trackContent("ARTICLE", article.id);
+  }, [article?.id]);
+  const trackProductClick = (event) => {
+    if (article?.id && event.target.closest?.('a[href*="/productdetail"]')) trackContent("ARTICLE", article.id, "CLICK");
+  };
 
   if (state.slug === slug && state.error) {
     return (
@@ -42,7 +49,7 @@ export default function ArticlePage() {
 
   const category = ARTICLE_CATEGORIES[article.category];
   return (
-    <article className="article-page">
+    <article className="article-page" onClickCapture={trackProductClick}>
       <header className="article-hero">
         <p className="article-eyebrow">
           <Link to={`/blog?category=${article.category}`}>{category?.label || article.category}</Link>

@@ -1,6 +1,8 @@
-import { useRef, useState } from "react";
-import { ImagePlus, Loader2, Trash2 } from "lucide-react";
-import { ErrorText, ReasonDialog, btnDanger, btnGhost, btnPrimary } from "../../../components/admin/recruitment/RecruitmentUi";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { Eye, ImagePlus, Loader2, Megaphone, MousePointerClick, Trash2 } from "lucide-react";
+import { ErrorText, Field, ReasonDialog, btnDanger, btnGhost, btnPrimary, control } from "../../../components/admin/recruitment/RecruitmentUi";
+import { CONTENT_TYPES, formatCount, formatCtr } from "./contentLogic";
 import { contentApi } from "../../../api/admin/contentApi";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -118,4 +120,61 @@ export function DecisionNote({ workflow }) {
   if (!workflow?.decisionNote) return null;
   const tone = workflow.status === "REJECTED" ? "border-rose-500/30 bg-rose-500/10 text-rose-200" : "border-zinc-700 bg-zinc-800/50 text-zinc-300";
   return <p className={`rounded-lg border px-2.5 py-1.5 text-xs ${tone}`}>{workflow.decidedByName ? `${workflow.decidedByName}: ` : ""}{workflow.decisionNote}</p>;
+}
+
+// ------------------------------------------------------------------ chiến dịch & hiệu quả
+
+let campaignCache = null;
+
+/** Danh sách chiến dịch dùng chung cho mọi form trong phiên (ít đổi, tải một lần). */
+function loadCampaigns() {
+  if (!campaignCache) campaignCache = contentApi.campaigns().catch((e) => { campaignCache = null; throw e; });
+  return campaignCache;
+}
+
+const CAMPAIGN_STATUS_LABEL = { DRAFT: "Nháp", PENDING_APPROVAL: "Chờ duyệt", APPROVED: "Đã duyệt" };
+
+/** Chọn chiến dịch marketing đi kèm nội dung (tùy chọn). Giữ được lựa chọn cũ dù chiến dịch đã ra khỏi danh sách. */
+export function CampaignSelect({ value, current, onChange }) {
+  const [options, setOptions] = useState([]);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let alive = true;
+    loadCampaigns().then((rows) => { if (alive) setOptions(rows || []); }).catch((e) => { if (alive) setError(e.message); });
+    return () => { alive = false; };
+  }, []);
+  const missing = current && value === current.id && !options.some((o) => o.id === current.id);
+  return (
+    <Field label="Chiến dịch marketing" hint={error || "Gắn để xem hiệu quả nội dung trong báo cáo chiến dịch"}>
+      <select className={control} value={value || ""} onChange={(e) => onChange(e.target.value)}>
+        <option value="">Không gắn chiến dịch</option>
+        {missing && <option value={current.id}>{current.code} · {current.name}</option>}
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>{o.code} · {o.name} ({CAMPAIGN_STATUS_LABEL[o.status] || o.status})</option>
+        ))}
+      </select>
+    </Field>
+  );
+}
+
+/** Dòng số liệu trên thẻ nội dung: lượt xem, click, tỉ lệ click và chiến dịch gắn kèm. */
+export function InsightLine({ type, item }) {
+  const labels = CONTENT_TYPES[type];
+  const views = item.stats?.views || 0;
+  const clicks = item.stats?.clicks || 0;
+  return (
+    <div className="space-y-1 text-xs">
+      <p className="flex flex-wrap gap-x-3 gap-y-1 text-zinc-300">
+        <span title={labels.views}><Eye size={12} className="mr-1 inline" />{formatCount(views)} {labels.views.toLowerCase()}</span>
+        <span title={labels.clicks}><MousePointerClick size={12} className="mr-1 inline" />{formatCount(clicks)} click</span>
+        <span title="Tỉ lệ click trên lượt xem">CTR {formatCtr(clicks, views)}</span>
+      </p>
+      {item.campaign && (
+        <p className="truncate text-zinc-500">
+          <Megaphone size={12} className="mr-1 inline" />
+          <Link to={`/admin/marketing/campaigns/${item.campaign.id}`} className="hover:text-amber-300">{item.campaign.code} · {item.campaign.name}</Link>
+        </p>
+      )}
+    </div>
+  );
 }

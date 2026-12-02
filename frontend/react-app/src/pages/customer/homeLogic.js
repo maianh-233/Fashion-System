@@ -38,6 +38,7 @@ export function heroSlidesFrom(collections = [], limit = HERO_LIMIT) {
 export function bannerSlidesFrom(banners = []) {
   return (banners || []).map(banner => ({
     id: `cms-${banner.id}`,
+    bannerId: banner.id,
     eyebrow: banner.eyebrow || "",
     title: banner.title,
     description: banner.description || "",

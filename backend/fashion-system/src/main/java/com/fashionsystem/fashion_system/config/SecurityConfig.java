@@ -84,6 +84,8 @@ public class SecurityConfig {
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/storefront/**").permitAll()
                         // Xem trước giỏ trên trình duyệt của khách chưa đăng nhập (chỉ đọc, không lưu).
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/storefront/cart/preview").permitAll()
+                        // Lượt xem / click nội dung CMS từ khách chưa đăng nhập.
+                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/storefront/content/events").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

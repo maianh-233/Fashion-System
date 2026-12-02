@@ -41,4 +41,10 @@ export const contentApi = {
   banners: resource("banners"),
   themes: resource("themes"),
   articles: resource("articles"),
+  /** Chiến dịch marketing có thể gắn nội dung: [{id, code, name, status, startsAt, endsAt}]. */
+  campaigns: (options = {}) => requestAdmin(`${BASE}/campaigns`, options),
+  /** Hiệu quả trong khoảng ngày: {from, to, views, clicks, rows[]}; type BANNER | THEME | ARTICLE. */
+  performance: (params = {}, options = {}) => requestAdmin(`${BASE}/performance${qs(params)}`, options),
+  /** Nội dung gắn với một chiến dịch marketing, kèm tổng lượt xem / click. */
+  byCampaign: (campaignId, options = {}) => requestAdmin(`${BASE}/by-campaign/${campaignId}`, options),
 };

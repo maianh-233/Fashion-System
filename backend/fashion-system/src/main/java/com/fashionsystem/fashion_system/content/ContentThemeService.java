@@ -42,8 +42,8 @@ public class ContentThemeService {
     static final Set<String> EFFECTS = Set.of("NONE", "PETALS", "SNOW", "HEARTS", "LANTERNS", "CONFETTI");
     private static final Pattern COLOR = Pattern.compile("^#[0-9a-fA-F]{6}$");
 
-    private static final String SELECT = "select c.*" + ContentWorkflow.actorColumns()
-            + " from cms_themes c" + ContentWorkflow.actorJoins();
+    private static final String SELECT = "select c.*" + ContentWorkflow.actorColumns() + ContentWorkflow.insightColumns(Kind.THEME)
+            + " from cms_themes c" + ContentWorkflow.actorJoins() + ContentWorkflow.insightJoins();
 
     private final NamedParameterJdbcTemplate jdbc;
     private final ContentWorkflow workflow;
@@ -81,9 +81,9 @@ public class ContentThemeService {
     public Theme create(ContentActor actor, ThemeRequest request) {
         UUID id = jdbc.queryForObject("""
                 insert into cms_themes(name, preset, accent_color, effect, announcement_text, announcement_link,
-                                       decor_image_url, decor_image_public_id, starts_at, ends_at, created_by)
+                                       decor_image_url, decor_image_public_id, starts_at, ends_at, marketing_campaign_id, created_by)
                 values (:name, :preset, :accentColor, :effect, :announcementText, :announcementLink,
-                        :decorImageUrl, :decorImagePublicId, :startsAt, :endsAt, :actor)
+                        :decorImageUrl, :decorImagePublicId, :startsAt, :endsAt, :campaign, :actor)
                 returning id""", fields(request).addValue("actor", actor.id()), UUID.class);
         return detail(actor, id);
     }
@@ -99,7 +99,8 @@ public class ContentThemeService {
                 update cms_themes set name = :name, preset = :preset, accent_color = :accentColor, effect = :effect,
                        announcement_text = :announcementText, announcement_link = :announcementLink,
                        decor_image_url = :decorImageUrl, decor_image_public_id = :decorImagePublicId,
-                       starts_at = :startsAt, ends_at = :endsAt, updated_by = :actor, updated_at = (now() at time zone 'UTC')
+                       starts_at = :startsAt, ends_at = :endsAt, marketing_campaign_id = :campaign,
+                       updated_by = :actor, updated_at = (now() at time zone 'UTC')
                 where id = :id""", f.addValue("id", id).addValue("actor", actor.id()));
         if (oldImage != null && !oldImage.equals(f.getValue("decorImagePublicId")))
             workflow.deleteImagesAfterCommit(List.of(oldImage));
@@ -194,7 +195,8 @@ public class ContentThemeService {
                 .addValue("decorImageUrl", imageUrl)
                 .addValue("decorImagePublicId", imageId)
                 .addValue("startsAt", DbTimes.toDb(r.startsAt()))
-                .addValue("endsAt", DbTimes.toDb(r.endsAt()));
+                .addValue("endsAt", DbTimes.toDb(r.endsAt()))
+                .addValue("campaign", workflow.linkableCampaign(r.marketingCampaignId()));
     }
 
     private String image(UUID id) {
@@ -208,6 +210,7 @@ public class ContentThemeService {
                 rs.getString("accent_color"), rs.getString("effect"), rs.getString("announcement_text"),
                 rs.getString("announcement_link"), rs.getString("decor_image_url"), rs.getString("decor_image_public_id"),
                 DbTimes.fromDb(rs.getObject("starts_at")), ends, ContentWorkflow.workflow(rs, now),
-                ContentWorkflow.actions(actor, rs.getString("status"), ends, now));
+                ContentWorkflow.actions(actor, rs.getString("status"), ends, now), ContentWorkflow.campaign(rs),
+                ContentWorkflow.stats(rs));
     }
 }

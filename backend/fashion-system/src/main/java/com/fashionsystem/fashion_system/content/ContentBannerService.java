@@ -44,8 +44,8 @@ public class ContentBannerService {
     /** Giới hạn số banner trả cho trang khách mỗi vị trí, để một vị trí không bị kéo quá dài. */
     private static final int PUBLIC_LIMIT = 8;
 
-    private static final String SELECT = "select c.*" + ContentWorkflow.actorColumns()
-            + " from cms_banners c" + ContentWorkflow.actorJoins();
+    private static final String SELECT = "select c.*" + ContentWorkflow.actorColumns() + ContentWorkflow.insightColumns(Kind.BANNER)
+            + " from cms_banners c" + ContentWorkflow.actorJoins() + ContentWorkflow.insightJoins();
 
     private final NamedParameterJdbcTemplate jdbc;
     private final ContentWorkflow workflow;
@@ -90,9 +90,9 @@ public class ContentBannerService {
         UUID id = jdbc.queryForObject("""
                 insert into cms_banners(placement, eyebrow, title, description, cta_label, link_url, image_url, image_public_id,
                                         mobile_image_url, mobile_image_public_id, text_tone, sort_order, starts_at, ends_at,
-                                        created_by)
+                                        marketing_campaign_id, created_by)
                 values (:placement, :eyebrow, :title, :description, :ctaLabel, :linkUrl, :imageUrl, :imagePublicId,
-                        :mobileImageUrl, :mobileImagePublicId, :textTone, :sortOrder, :startsAt, :endsAt, :actor)
+                        :mobileImageUrl, :mobileImagePublicId, :textTone, :sortOrder, :startsAt, :endsAt, :campaign, :actor)
                 returning id""", fields(request).addValue("actor", actor.id()), UUID.class);
         return detail(actor, id);
     }
@@ -109,7 +109,7 @@ public class ContentBannerService {
                        cta_label = :ctaLabel, link_url = :linkUrl, image_url = :imageUrl, image_public_id = :imagePublicId,
                        mobile_image_url = :mobileImageUrl, mobile_image_public_id = :mobileImagePublicId,
                        text_tone = :textTone, sort_order = :sortOrder, starts_at = :startsAt, ends_at = :endsAt,
-                       updated_by = :actor, updated_at = (now() at time zone 'UTC')
+                       marketing_campaign_id = :campaign, updated_by = :actor, updated_at = (now() at time zone 'UTC')
                 where id = :id""", f.addValue("id", id).addValue("actor", actor.id()));
         List<String> kept = List.of(Objects.toString(f.getValue("imagePublicId"), ""),
                 Objects.toString(f.getValue("mobileImagePublicId"), ""));
@@ -203,7 +203,8 @@ public class ContentBannerService {
                 .addValue("imageUrl", imageUrl)
                 .addValue("imagePublicId", imageId)
                 .addValue("mobileImageUrl", mobileUrl)
-                .addValue("mobileImagePublicId", mobileId);
+                .addValue("mobileImagePublicId", mobileId)
+                .addValue("campaign", workflow.linkableCampaign(r.marketingCampaignId()));
     }
 
     private void requireImage(UUID id) {
@@ -230,6 +231,7 @@ public class ContentBannerService {
                 rs.getString("image_url"), rs.getString("image_public_id"), rs.getString("mobile_image_url"),
                 rs.getString("mobile_image_public_id"), rs.getString("text_tone"), rs.getInt("sort_order"),
                 DbTimes.fromDb(rs.getObject("starts_at")), ends, ContentWorkflow.workflow(rs, now),
-                ContentWorkflow.actions(actor, rs.getString("status"), ends, now));
+                ContentWorkflow.actions(actor, rs.getString("status"), ends, now), ContentWorkflow.campaign(rs),
+                ContentWorkflow.stats(rs));
     }
 }

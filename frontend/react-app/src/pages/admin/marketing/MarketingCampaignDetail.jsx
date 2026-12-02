@@ -14,6 +14,7 @@ import DispatchDialog from "./DispatchDialog";
 import ExpenseDialog from "./ExpenseDialog";
 import OfferLinkDialog from "./OfferLinkDialog";
 import PerformancePanel from "./PerformancePanel";
+import CampaignContentSection from "./CampaignContentSection";
 import RecipientsDialog from "./RecipientsDialog";
 import {
   CAMPAIGN_PHASE, CAMPAIGN_STATUS, CHANNELS, DISPATCH_STATUS, EXPENSE_CATEGORIES, HISTORY_LABEL, OBJECTIVES, OFFER_STATUS, OFFER_TYPES,
@@ -109,6 +110,8 @@ export default function MarketingCampaignDetail() {
           )}
 
           {actions.viewFinancials && <PerformancePanel campaignId={id} campaignCode={c.code} />}
+
+          <CampaignContentSection campaignId={id} />
 
           <Section title={`Ưu đãi liên kết (${offers.length})`}
             action={actions.linkOffers && <button type="button" className={btnGhost} disabled={busy} onClick={() => setDialog("link")}><Link2 size={15} />Liên kết ưu đãi</button>}>
