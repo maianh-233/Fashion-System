@@ -1,11 +1,13 @@
 import { useContext, useEffect, useMemo, useState } from "react";
 import "./storefrontContent.css";
+import "./seasonDecor.css";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { storefrontContentApi } from "../../api/storefront/contentApi";
 import { resolveSeason, safeHref, seasonCss } from "../../config/seasonalThemes";
 import { clearSeasonPreview, readSeasonPreview } from "./seasonPreview";
 import { SeasonContext } from "./seasonContext";
+import { SeasonBarIcon, SeasonEffect } from "./SeasonDecor";
 
 
 const DISMISS_KEY = "lunaria-season-bar-dismissed";
@@ -66,12 +68,14 @@ export function SeasonalChrome() {
         </div>
       )}
       {showBar && (
-        <div className="season-bar">
+        <div className={`season-bar season-bar--${season.preset.toLowerCase()}`}>
+          <span className="season-bar__icon" aria-hidden="true"><SeasonBarIcon preset={season.preset} /></span>
           {link
             ? (link.external
               ? <a href={link.href} target="_blank" rel="noopener noreferrer">{season.announcementText}</a>
               : <Link to={link.href}>{season.announcementText}</Link>)
             : <span>{season.announcementText}</span>}
+          <span className="season-bar__icon" aria-hidden="true"><SeasonBarIcon preset={season.preset} /></span>
           <button type="button" className="season-bar__close" onClick={dismiss} aria-label="Ẩn thông báo">
             <X size={14} aria-hidden="true" />
           </button>
@@ -79,34 +83,5 @@ export function SeasonalChrome() {
       )}
       <SeasonEffect effect={season.effect} />
     </>
-  );
-}
-
-/** Số hạt và vị trí cố định (không random mỗi lần render) để hiệu ứng ổn định. */
-const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
-  left: (i * 61 + 7) % 100,
-  delay: -((i * 37) % 120) / 10,
-  duration: 9 + ((i * 13) % 7),
-  size: 0.7 + ((i * 7) % 5) / 10,
-  drift: ((i % 2) ? 1 : -1) * (12 + ((i * 11) % 24)),
-}));
-
-const GLYPHS = { PETALS: "✿", SNOW: "❄", HEARTS: "♥", LANTERNS: "", CONFETTI: "" };
-
-/** Hạt trang trí rơi / bay; ẩn hoàn toàn khi người dùng bật giảm chuyển động (CSS). */
-export function SeasonEffect({ effect }) {
-  if (!effect || effect === "NONE" || !(effect in GLYPHS)) return null;
-  return (
-    <div className={`season-effect season-effect--${effect.toLowerCase()}`} aria-hidden="true">
-      {PARTICLES.map((p, i) => (
-        <span key={i} className="season-effect__particle"
-          style={{
-            left: `${p.left}%`, animationDelay: `${p.delay}s`, animationDuration: `${p.duration}s`,
-            fontSize: `${p.size}rem`, "--drift": `${p.drift}px`,
-          }}>
-          {GLYPHS[effect]}
-        </span>
-      ))}
-    </div>
   );
 }

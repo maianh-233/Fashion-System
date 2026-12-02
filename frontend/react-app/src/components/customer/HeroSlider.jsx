@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Button from "../common/Button";
 import { safeHref } from "../../config/seasonalThemes";
 import { useSeason } from "./seasonContext";
+import { SeasonHeroDecor } from "./SeasonDecor";
 
 /** Nút / link của slide: link nội bộ dùng router, link https mở tab mới; link không hợp lệ thì không hiện nút. */
 function SlideCta({ slide, active }) {
@@ -60,7 +61,9 @@ export default function HeroSlider({
         ))}
       </div>
 
-      {decor && <img src={decor} alt="" aria-hidden="true" className="home-hero__decor" />}
+      {season
+        ? <SeasonHeroDecor preset={season.preset} decorImageUrl={decor} />
+        : decor && <img src={decor} alt="" aria-hidden="true" className="home-hero__decor" />}
 
       {slides.length > 1 && (
         <div className="home-hero__nav">

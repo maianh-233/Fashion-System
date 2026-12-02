@@ -1,0 +1,430 @@
+/* Giao diện mùa lễ hội: không khí chung, dải thông báo, trang trí banner, hiệu ứng toàn trang. */
+
+/* ---------- Không khí chung khi có theme mùa ---------- */
+/* Màu nhấn của các mục trang chủ theo mùa (ghi đè --home-accent của .customer-home). */
+.customer-shell[data-season] .customer-home { --home-accent: var(--shop-accent); }
+
+/* Viền dưới header ánh kim theo mùa. */
+.customer-shell[data-season] .storefront-header {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--season-fill) 20%, #f4c75a 50%, var(--season-fill) 80%, transparent) 1;
+}
+.customer-shell[data-season="christmas"] .storefront-header,
+.customer-shell[data-season="black_friday"] .storefront-header {
+  border-image: linear-gradient(90deg, transparent, var(--season-fill) 25%, var(--season-fill) 75%, transparent) 1;
+}
+
+/* ---------- Dải thông báo và dải xem trước ---------- */
+.season-bar {
+  position: relative;
+  display: flex;
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.45rem 2.75rem;
+  color: #fff8e6;
+  background:
+    radial-gradient(circle at 10px 10px, rgb(255 255 255 / 10%) 2px, transparent 2.5px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in srgb, var(--season-fill) 78%, #000), var(--season-fill) 50%, color-mix(in srgb, var(--season-fill) 78%, #000));
+  font-size: var(--shop-fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+}
+.season-bar a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.season-bar__icon { display: inline-flex; flex-shrink: 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 30%)); }
+.season-bar--tet {
+  color: #fff1c2;
+  background:
+    radial-gradient(circle at 11px 11px, rgb(255 214 102 / 22%) 2px, transparent 2.6px) 0 0 / 22px 22px,
+    linear-gradient(90deg, #a5140f, #d9261c 50%, #a5140f);
+  border-block: 1px solid #e8b93e;
+}
+.season-bar--black_friday {
+  color: #f5c518;
+  background:
+    repeating-linear-gradient(135deg, rgb(245 197 24 / 12%) 0 10px, transparent 10px 20px),
+    #0b0b0c;
+  text-shadow: none;
+  border-bottom: 1px solid #f5c518;
+}
+.season-bar__moon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbe6, #ffd76a);
+  box-shadow: 0 0 8px #ffd76a;
+}
+.season-bar__tag {
+  border-radius: 3px;
+  padding: 0 0.3rem;
+  color: #0b0b0c;
+  background: #f5c518;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-shadow: none;
+}
+.season-bar__close {
+  position: absolute;
+  right: 0.6rem;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+}
+.season-bar__close:hover { background: rgb(0 0 0 / 18%); }
+@media (max-width: 640px) {
+  .season-bar { justify-content: flex-start; padding-left: 1rem; text-align: left; }
+  .season-bar__icon:nth-of-type(2) { display: none; }
+}
+
+.season-preview-bar {
+  position: sticky;
+  z-index: 60;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 1rem;
+  color: #111;
+  background: repeating-linear-gradient(135deg, #fde68a 0 14px, #fcd34d 14px 28px);
+  font-size: var(--shop-fs-sm);
+  font-weight: 650;
+}
+.season-preview-bar button {
+  border: 1px solid #111;
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  color: #111;
+  background: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Trang trí banner trang chủ ---------- */
+.season-hero { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.season-hero__glow { position: absolute; inset: 0; }
+.season-hero--tet .season-hero__glow {
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 10%, rgb(217 38 28 / 32%), transparent 70%),
+    radial-gradient(ellipse 35% 45% at 70% 100%, rgb(232 185 62 / 20%), transparent 70%);
+}
+.season-hero--valentine .season-hero__glow {
+  background: radial-gradient(ellipse 60% 70% at 85% 20%, rgb(255 92 138 / 30%), transparent 70%);
+}
+.season-hero--mid_autumn .season-hero__glow {
+  background: linear-gradient(180deg, rgb(20 22 60 / 45%), transparent 70%);
+}
+.season-hero--christmas .season-hero__glow {
+  background:
+    radial-gradient(ellipse 50% 60% at 90% 0%, rgb(47 158 98 / 30%), transparent 70%),
+    linear-gradient(0deg, rgb(255 255 255 / 10%), transparent 18%);
+}
+.season-hero--black_friday .season-hero__glow {
+  background: radial-gradient(ellipse 55% 75% at 85% 35%, rgb(245 197 24 / 24%), transparent 70%);
+}
+
+/* Đồ treo (đèn lồng) lủng lẳng từ mép trên, đung đưa nhẹ. */
+.season-hang {
+  position: absolute;
+  top: -4px;
+  display: block;
+  transform-origin: 50% 0;
+  animation: season-swing 4.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 35%));
+}
+.season-hang--1 { right: 40%; }
+.season-hang--2 { right: 33%; top: -14px; animation-duration: 5.2s; animation-delay: -1.3s; }
+.season-hang--3 { right: 25%; top: -8px; animation-duration: 3.9s; animation-delay: -2.1s; }
+.season-hero--mid_autumn .season-hang--1 { right: 42%; top: 24px; }
+.season-hero--mid_autumn .season-hang--2 { right: 33%; top: -10px; }
+.season-hero--mid_autumn .season-hang--3 { right: 5%; top: 40px; }
+.season-hang svg { display: block; overflow: visible; }
+
+@keyframes season-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* Cành mai / đào / thông vắt từ góc. */
+.season-hero__corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(9rem, 22vw, 17rem);
+}
+.season-hero__corner--left {
+  top: auto;
+  right: auto;
+  bottom: -0.5rem;
+  left: 0;
+  width: clamp(6rem, 13vw, 10rem);
+  opacity: 0.9;
+  transform: scale(-1, -1);
+}
+.season-branch { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 25%)); }
+.season-hero--christmas .season-hero__corner { width: clamp(10rem, 24vw, 19rem); }
+.season-hero__corner-image { display: block; width: 100%; max-height: 14rem; object-fit: contain; }
+/* Khung chữ banner nằm bên trái nên cành ở góc trái chỉ hiện ở màn rộng. */
+@media (max-width: 1100px) { .season-hero__corner--left { display: none; } }
+
+/* Lời chúc theo mùa, chữ lớn ở nửa phải banner. */
+.season-greeting {
+  position: absolute;
+  right: max(1.5rem, calc((100vw - 74rem) / 2 + 1.5rem));
+  bottom: 5.25rem;
+  max-width: 46%;
+  color: #f6d27a;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.6rem, 3.6vw, 3.1rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: right;
+  text-shadow: 0 2px 0 rgb(120 20 10 / 55%), 0 0 24px rgb(246 210 122 / 45%);
+}
+.season-greeting small {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #fff1c2;
+  font-family: inherit;
+  font-size: 0.32em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.season-hero--christmas .season-greeting { color: #fff; text-shadow: 0 2px 0 rgb(20 80 50 / 70%), 0 0 22px rgb(255 255 255 / 45%); }
+.season-hero--christmas .season-greeting small { color: #c8f0d6; }
+.season-hero--valentine .season-greeting { color: #ffd0de; text-shadow: 0 2px 0 rgb(150 20 60 / 60%), 0 0 22px rgb(255 120 160 / 55%); }
+.season-hero--valentine .season-greeting small { color: #fff; }
+.season-hero--black_friday .season-greeting {
+  bottom: 6.5rem;
+  color: #f5c518;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 3px 3px 0 #0b0b0c, 0 0 28px rgb(245 197 24 / 40%);
+}
+.season-hero--black_friday .season-greeting small { color: #fff; }
+html[data-theme="light"] .season-hero--black_friday .season-greeting { color: #0b0b0c; text-shadow: 3px 3px 0 #f5c518; }
+html[data-theme="light"] .season-hero--black_friday .season-greeting small { color: #0b0b0c; }
+.season-hero--mid_autumn .season-greeting { color: #ffe08a; text-shadow: 0 2px 0 rgb(90 40 10 / 60%), 0 0 22px rgb(255 200 90 / 50%); }
+html[data-theme="light"] .season-greeting { text-shadow: 0 1px 0 rgb(255 255 255 / 70%), 0 2px 14px rgb(0 0 0 / 35%); }
+html[data-theme="light"] .season-hero--tet .season-greeting { color: #b3140c; }
+html[data-theme="light"] .season-hero--tet .season-greeting small { color: #8a5a00; }
+html[data-theme="light"] .season-hero--christmas .season-greeting { color: #1f6b42; }
+html[data-theme="light"] .season-hero--christmas .season-greeting small { color: #b3140c; }
+html[data-theme="light"] .season-hero--valentine .season-greeting { color: #c2185b; }
+html[data-theme="light"] .season-hero--valentine .season-greeting small { color: #7a1040; }
+html[data-theme="light"] .season-hero--mid_autumn .season-greeting { color: #b4501b; }
+html[data-theme="light"] .season-hero--mid_autumn .season-greeting small { color: #5a3a24; }
+@media (max-width: 900px) { .season-greeting { display: none; } }
+
+/* Trăng rằm. */
+.season-moon {
+  position: absolute;
+  top: 9%;
+  right: 16%;
+  width: clamp(6rem, 13vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 38%, rgb(214 180 90 / 45%) 0 7%, transparent 8%),
+    radial-gradient(circle at 62% 60%, rgb(214 180 90 / 35%) 0 10%, transparent 11%),
+    radial-gradient(circle at 58% 30%, rgb(214 180 90 / 30%) 0 5%, transparent 6%),
+    radial-gradient(circle at 42% 42%, #fffbe6, #ffe08a 70%, #f2c14e);
+  box-shadow: 0 0 40px 10px rgb(255 214 110 / 45%), 0 0 120px 40px rgb(255 214 110 / 18%);
+}
+
+/* Dây đèn Noel. */
+.season-garland {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 40px;
+  border-top: 3px solid #1f5e3a;
+}
+.season-garland i {
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px 2px var(--bulb);
+  animation: season-twinkle 1.8s ease-in-out infinite alternate;
+}
+@keyframes season-twinkle {
+  from { opacity: 1; filter: brightness(1.15); }
+  to { opacity: 0.35; filter: brightness(0.7); }
+}
+
+/* Tuyết phủ chân banner Noel. */
+.season-snowdrift {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 30px;
+  opacity: 0.95;
+  filter: drop-shadow(0 -2px 6px rgb(160 190 220 / 45%));
+}
+
+/* Trái tim treo Valentine. */
+.season-hanging-heart { display: flex; flex-direction: column; align-items: center; }
+.season-hanging-heart > span { display: block; width: 1.5px; background: #d9b45a; }
+.season-hanging-heart svg { margin-top: -4px; filter: drop-shadow(0 8px 14px rgb(224 36 94 / 35%)); }
+
+/* Cụm trái tim Valentine. */
+.season-hearts { display: flex; align-items: flex-start; justify-content: flex-end; gap: 0.4rem; padding: 1.25rem 2rem 0 0; }
+.season-hearts > span { animation: season-bob 3s ease-in-out infinite alternate; animation-delay: var(--d); }
+.season-hearts svg { filter: drop-shadow(0 6px 12px rgb(224 36 94 / 35%)); }
+@keyframes season-bob {
+  from { transform: translateY(0) rotate(-6deg); }
+  to { transform: translateY(-10px) rotate(6deg); }
+}
+
+/* Băng "SALE" chạy ngang chân banner Black Friday. */
+.season-tape {
+  position: absolute;
+  right: -5%;
+  bottom: 1.4rem;
+  left: -5%;
+  overflow: hidden;
+  border-block: 3px solid #0b0b0c;
+  padding: 0.35rem 0;
+  background: #f5c518;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+}
+.season-tape::before {
+  content: attr(data-text) attr(data-text) attr(data-text) attr(data-text) attr(data-text) attr(data-text);
+  display: block;
+  width: max-content;
+  color: #0b0b0c;
+  font-size: var(--shop-fs-sm);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  animation: season-marquee 22s linear infinite;
+}
+@keyframes season-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Chữ chìm lớn của banner mờ bớt để lời chúc nổi bật. */
+.customer-shell[data-season] .home-hero__art { opacity: 0.45; }
+
+/* Khung chữ banner nổi trên lớp trang trí. */
+.customer-shell[data-season] .home-hero__content { z-index: 2; }
+.customer-shell[data-season] .home-hero__nav { z-index: 3; }
+.customer-shell[data-season="tet"] .home-hero__content { border-color: rgb(232 185 62 / 55%); }
+.customer-shell[data-season="black_friday"] .home-hero__content {
+  border-color: #f5c518;
+  box-shadow: 0 0 0 1px #f5c518, 0 18px 50px rgb(0 0 0 / 40%);
+}
+
+@media (max-width: 640px) {
+  /* Trên điện thoại nút chuyển slide nằm góc trên bên phải: đồ treo dời sang trái, cành hạ xuống. */
+  .season-hang--2 { display: none; }
+  .season-hang--1 { right: auto; left: 6%; }
+  .season-hang--3 { right: auto; left: 28%; }
+  .season-hang svg { width: 40px; }
+  .season-hero__corner { top: 4.25rem; width: 7.5rem; opacity: 0.9; }
+  .season-hearts { padding: 0 1rem 0 0; }
+  .season-hearts svg { width: 34px; height: 34px; }
+  .season-moon { right: 6%; width: 5rem; }
+  .season-tape { bottom: 0.6rem; }
+}
+
+/* ---------- Hiệu ứng toàn trang ---------- */
+.season-effect {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.season-effect__fall {
+  position: absolute;
+  top: -3rem;
+  display: block;
+  animation-name: season-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.season-effect__fall--rise { top: auto; bottom: -3rem; animation-name: season-rise; }
+.season-effect__sway { display: block; animation: season-sway ease-in-out infinite alternate; }
+.season-effect__shape { display: block; }
+.season-effect__shape svg { display: block; }
+
+@keyframes season-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--drift, 20px), calc(100vh + 6rem), 0); }
+}
+@keyframes season-rise {
+  from { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 0.85; }
+  85% { opacity: 0.7; }
+  to { transform: translate3d(var(--drift, 20px), calc(-100vh - 6rem), 0); opacity: 0; }
+}
+@keyframes season-sway {
+  from { transform: translateX(-14px) rotate(-25deg); }
+  to { transform: translateX(14px) rotate(25deg); }
+}
+
+.season-effect--petals .season-effect__shape { opacity: 0.92; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 25%)); }
+.season-effect--snow .season-effect__shape { opacity: 0.85; filter: drop-shadow(0 0 3px rgb(140 180 220 / 80%)); }
+html[data-theme="light"] .season-effect--snow .season-effect__shape { filter: drop-shadow(0 0 2px rgb(60 100 150 / 90%)); }
+.season-dot { display: block; width: 9px; height: 9px; border-radius: 50%; background: #fff; filter: blur(0.5px); }
+.season-dot--1 { width: 6px; height: 6px; opacity: 0.8; }
+.season-dot--2 { width: 12px; height: 12px; opacity: 0.65; filter: blur(1.2px); }
+.season-effect--hearts .season-effect__shape { opacity: 0.7; }
+.season-sky-lantern {
+  display: block;
+  width: 16px;
+  height: 22px;
+  border-radius: 3px;
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #ffcf6b, #ff8a2b 70%, #d4401b);
+}
+.season-effect--lanterns .season-effect__shape { filter: drop-shadow(0 0 8px rgb(255 160 60 / 85%)); }
+.season-effect--lanterns .season-effect__sway { animation-name: season-drift; }
+@keyframes season-drift {
+  from { transform: translateX(-6px); }
+  to { transform: translateX(6px); }
+}
+.season-confetti { display: block; width: 8px; height: 14px; border-radius: 2px; background: #f5c518; }
+.season-effect--confetti .season-effect__fall:nth-child(3n) .season-confetti { background: #fff; }
+.season-effect--confetti .season-effect__fall:nth-child(3n + 1) .season-confetti { background: #ef4444; }
+.season-effect--confetti .season-effect__fall:nth-child(4n) .season-confetti { background: #0b0b0c; outline: 1px solid #f5c518; }
+.season-effect--confetti .season-effect__sway { animation-name: season-flip; }
+@keyframes season-flip {
+  from { transform: rotateX(0) rotateZ(-20deg); }
+  to { transform: rotateX(360deg) rotateZ(20deg); }
+}
+
+/* Ít hạt hơn trên điện thoại để không che nội dung. */
+@media (max-width: 640px) {
+  .season-effect__fall:nth-child(n + 11) { display: none; }
+}
+
+/* Người dùng bật giảm chuyển động: tắt hạt bay, đồ trang trí đứng yên. */
+@media (prefers-reduced-motion: reduce) {
+  .season-effect { display: none; }
+  .season-hang, .season-garland i, .season-hearts > span, .season-tape::before { animation: none; }
+}
