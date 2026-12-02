@@ -97,6 +97,7 @@ import TaskDetail from "./pages/admin/task/TaskDetail";
 import TaskManagement from "./pages/admin/task/TaskManagement";
 import MarketingCampaignManagement from "./pages/admin/marketing/MarketingCampaignManagement";
 import MarketingCampaignDetail from "./pages/admin/marketing/MarketingCampaignDetail";
+import StorefrontContentManagement from "./pages/admin/content/StorefrontContentManagement";
 import UnsubscribePage from "./pages/customer/UnsubscribePage";
 import MyShifts from "./pages/admin/me/MyShifts";
 import PayrollLayout from "./pages/admin/payroll/PayrollLayout";
@@ -109,6 +110,7 @@ import PayrollReports from "./pages/admin/payroll/PayrollReports";
 import PayrollSettings from "./pages/admin/payroll/PayrollSettings";
 
 const MARKETING_PERMISSIONS = ["MARKETING_CAMPAIGN_VIEW", "MARKETING_CAMPAIGN_MANAGE", "MARKETING_CAMPAIGN_APPROVE"];
+const CONTENT_PERMISSIONS = ["CONTENT_VIEW", "CONTENT_MANAGE", "CONTENT_PUBLISH"];
 
 function App() {
   return (
@@ -201,6 +203,7 @@ function App() {
           <Route path="tasks" element={<AdminPermissionRoute permission={["TASK_VIEW", "TASK_ASSIGN"]}><TaskManagement /></AdminPermissionRoute>} />
           <Route path="marketing/campaigns" element={<AdminPermissionRoute permission={MARKETING_PERMISSIONS}><MarketingCampaignManagement /></AdminPermissionRoute>} />
           <Route path="marketing/campaigns/:id" element={<AdminPermissionRoute permission={MARKETING_PERMISSIONS}><MarketingCampaignDetail /></AdminPermissionRoute>} />
+          <Route path="content" element={<AdminPermissionRoute permission={CONTENT_PERMISSIONS}><StorefrontContentManagement /></AdminPermissionRoute>} />
           <Route path="stores" element={<AdminOnlyRoute><AdminPermissionRoute permission="STORE_VIEW"><StoreManagement /></AdminPermissionRoute></AdminOnlyRoute>} />
           <Route path="customers" element={<AdminPermissionRoute permission="CUSTOMER_VIEW"><CustomerManagement /></AdminPermissionRoute>} />
           <Route path="orders" element={<AdminPermissionRoute permission="ORDER_VIEW"><OrderManagement /></AdminPermissionRoute>} />

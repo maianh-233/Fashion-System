@@ -35,6 +35,11 @@ public final class Permissions {
     public static final String COLLECTION_UPDATE = "COLLECTION_UPDATE";
     public static final String COLLECTION_VIEW = "COLLECTION_VIEW";
 
+    // CONTENT (nội dung trang khách hàng)
+    public static final String CONTENT_MANAGE = "CONTENT_MANAGE";
+    public static final String CONTENT_PUBLISH = "CONTENT_PUBLISH";
+    public static final String CONTENT_VIEW = "CONTENT_VIEW";
+
     // CUSTOMER
     public static final String CUSTOMER_CREATE = "CUSTOMER_CREATE";
     public static final String CUSTOMER_DELETE = "CUSTOMER_DELETE";

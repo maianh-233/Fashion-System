@@ -34,6 +34,21 @@ export function heroSlidesFrom(collections = [], limit = HERO_LIMIT) {
   return slides.length > 0 ? slides : [FALLBACK_SLIDE];
 }
 
+/** Banner do admin đăng (CMS) → slide của HeroSlider; rỗng thì trang chủ quay về banner tự sinh từ bộ sưu tập. */
+export function bannerSlidesFrom(banners = []) {
+  return (banners || []).map(banner => ({
+    id: `cms-${banner.id}`,
+    eyebrow: banner.eyebrow || "",
+    title: banner.title,
+    description: banner.description || "",
+    image: banner.imageUrl || null,
+    mobileImage: banner.mobileImageUrl || null,
+    link: banner.linkUrl || null,
+    cta: banner.ctaLabel || null,
+    tone: banner.textTone || "LIGHT",
+  }));
+}
+
 /** Danh mục gốc nhiều sản phẩm nhất, kèm vài danh mục con nổi bật; link mở trang sản phẩm đã lọc. */
 export function featuredCategories(filters, limit = CATEGORY_LIMIT, childLimit = 3) {
   return [...(filters?.categories || [])]

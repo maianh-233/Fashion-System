@@ -38,6 +38,7 @@ import {
   CalendarDays,
   ListChecks,
   Megaphone,
+  Palette,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -76,6 +77,7 @@ const groupIcons = {
   "calendar-days": CalendarDays,
   "list-checks": ListChecks,
   megaphone: Megaphone,
+  palette: Palette,
 };
 
 export default function AdminSidebar({ navigation, collapsed = false, onToggle }) {

@@ -70,6 +70,7 @@ export const legacyAdminModules = [
     icon: "megaphone",
     groups: [
       { code: "MARKETING_CAMPAIGN", name: "Chiến dịch marketing", icon: "megaphone", path: "/admin/marketing/campaigns" },
+      { code: "STOREFRONT_CONTENT", name: "Nội dung trang khách", icon: "palette", path: "/admin/content" },
     ],
   },
   {

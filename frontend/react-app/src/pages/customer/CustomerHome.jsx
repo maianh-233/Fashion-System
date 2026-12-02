@@ -5,12 +5,26 @@ import CategoryGrid from "../../components/customer/CategoryGrid";
 import ExpertSection from "../../components/customer/ExpertSection";
 import FlashSaleSection from "../../components/customer/FlashSaleSection";
 import HeroSlider from "../../components/customer/HeroSlider";
+import PromoBannerStrip from "../../components/customer/PromoBannerStrip";
 import ValuesSection from "../../components/customer/ValuesSection";
 import VideoSection from "../../components/customer/VideoSection";
 import { experts, values } from "../../config/storefrontContent";
 import { useHeroSlider } from "../../hooks/useHeroSlider";
 import { storefrontApi } from "../../api/storefront/storefrontApi";
-import { featuredCategories, heroSlidesFrom } from "./homeLogic";
+import { storefrontContentApi } from "../../api/storefront/contentApi";
+import { bannerSlidesFrom, featuredCategories, heroSlidesFrom } from "./homeLogic";
+
+/** Banner CMS đang chạy; không có (hoặc lỗi) thì dựng banner từ bộ sưu tập đang phát hành như trước. */
+async function loadHeroSlides(signal) {
+  const banners = await storefrontContentApi.banners("HOME_HERO", { signal }).catch(error => {
+    if (signal.aborted) throw error;
+    return [];
+  });
+  const fromCms = bannerSlidesFrom(banners);
+  if (fromCms.length > 0) return fromCms;
+  const page = await storefrontApi.collections("page=0&size=8", { signal });
+  return heroSlidesFrom(page?.content);
+}
 
 export default function CustomerHome() {
   // null khi đang tải; lỗi API vẫn hiện slide mặc định thay vì để trống banner.
@@ -20,8 +34,8 @@ export default function CustomerHome() {
 
   useEffect(() => {
     const controller = new AbortController();
-    storefrontApi.collections("page=0&size=8", { signal: controller.signal })
-      .then(page => setSlides(heroSlidesFrom(page?.content)))
+    loadHeroSlides(controller.signal)
+      .then(setSlides)
       .catch(() => { if (!controller.signal.aborted) setSlides(heroSlidesFrom([])); });
     storefrontApi.filters({ signal: controller.signal })
       .then(filters => setCategories(featuredCategories(filters)))
@@ -37,6 +51,7 @@ export default function CustomerHome() {
 
       <main className="customer-home__content">
         <FlashSaleSection />
+        <PromoBannerStrip placement="HOME_STRIP" />
         <CategoryGrid categories={categories} />
         <BestSellerSection />
         <BrandsSection />

@@ -42,6 +42,20 @@ export const PAGE_GUIDES = {
       "Đợt gửi thông báo: chọn nhóm khách, nội dung và giờ gửi. Danh sách người nhận được chốt đúng lúc gửi; đợt thêm sau khi chiến dịch đã duyệt cần duyệt riêng.",
     ],
   },
+  storefrontContent: {
+    title: "Nội dung trang khách",
+    steps: [
+      { title: "Tạo banner", text: "Chọn vị trí (banner chính, dải giữa trang chủ, trang ưu đãi), tải ảnh, nhập tiêu đề, nút bấm và thời gian hiển thị." },
+      { title: "Tạo giao diện mùa lễ hội", text: "Chọn mẫu Tết, Valentine, Trung thu, Giáng sinh hoặc Black Friday; chỉnh màu nhấn, hiệu ứng, dải thông báo. Bấm “Xem trước trên trang khách” để thử." },
+      { title: "Gửi duyệt", text: "Marketing gửi duyệt; Admin duyệt hoặc từ chối kèm lý do. Admin có thể “Duyệt & đăng” thẳng từ Nháp." },
+      { title: "Tự lên, tự xuống", text: "Nội dung đã duyệt tự hiện từ giờ bắt đầu và tự ẩn khi hết giờ. Muốn sửa nội dung đang chạy thì “Gỡ xuống”, sửa rồi duyệt lại." },
+    ],
+    tips: [
+      "Mỗi thời điểm chỉ chạy một giao diện mùa lễ hội; duyệt giao diện trùng lịch sẽ bị chặn.",
+      "Không có banner chính nào đang chạy thì trang chủ dùng banner tự sinh từ bộ sưu tập mới nhất.",
+      "Đường dẫn chỉ nhận trang trong cửa hàng (bắt đầu bằng /) hoặc https://.",
+    ],
+  },
   shiftSchedule: {
     title: "Xếp ca cho cửa hàng",
     steps: [

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { SlidersHorizontal, TicketPercent, X } from "lucide-react";
 import PromotionCard from "../../components/customer/Promotion/PromotionCard";
 import CustomerPageIntro from "../../components/customer/CustomerPageIntro";
+import PromoBannerStrip from "../../components/customer/PromoBannerStrip";
 import ServerPagedList from "../../components/customer/ServerPagedList";
 import { storefrontApi } from "../../api/storefront/storefrontApi";
 import { useDebouncedValue } from "../../hooks/useDebouncedValue";
@@ -89,6 +90,8 @@ export default function PromotionPage() {
         </div>
       </CustomerPageIntro>
       </div>
+
+      <PromoBannerStrip placement="PROMOTION_PAGE" />
 
       {/* OVERLAY MOBILE */}
       {filterOpen && (
